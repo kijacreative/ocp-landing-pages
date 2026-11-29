@@ -85,6 +85,8 @@ The root `/` redirects to oakcliffpilates.com. No build step: Vercel serves the 
 | `/emails/we-miss-you.html` | Win-back email for lapsed clients, with the $10 gift card offer |
 | `/emails/black-friday-early-access.html` | Black Friday early access, Tue Nov 17: all five offers with photos and their checkout links, plus a button to `/blackfriday`. Photos are `emails/img/bf-*.jpg` |
 | `/emails/black-friday-gifts.html` | Black Friday gifts send, Fri Nov 20: the $100 gift card bonus (with how it works) and the 20-class gift bundle, plus a link to all five offers. Hero is `emails/img/bf-gifts-hero.jpg` |
+| `/emails/black-friday-cyber-monday.html` | Black Friday Cyber Monday send, Mon Nov 30, to the full list: "One more day." The 10-class pack and gift bundle in full, then the other three offers as linked rows |
+| `/emails/black-friday-ends-tonight.html` | Black Friday last-day send, Tue Dec 1, to the full list: "Ends tonight." All five offers as linked rows, one Shop the deals button |
 | `/emails/black-friday-its-black-friday.html` | Black Friday day send, Fri Nov 27, to the full list: type-only hero ("It's Black Friday."), then all five offers with photos and checkout buttons |
 | `/emails/black-friday-friday.html` | Black Friday "Black Friday is Friday" send, Wed Nov 25, to the full list: all five offers as a compact linked list with one Shop the deals button. Hero is `emails/img/bf-friday-hero.jpg` |
 | `/emails/amanda-expired-pack.html` | Personal note from Amanda to clients with expired class packs: the Black Friday 10-class pack, $150 through Dec 1. Plain letter style with her signature photo. Uses the `{{clientFirstName}}` merge tag |
