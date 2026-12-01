@@ -13,6 +13,7 @@ Static landing pages served at `lp.oakcliffpilates.com`. Each page lives in its 
 | `/welcome` | First-timer landing page for the New Client Specials (3 classes for $25, 1-Week Unlimited for $59, 10 classes for $145): first-class tips, a class guide, the studios, and UPGRADE25 memberships plus class packs for after the intro |
 | `/cliffclub` | Cliff Club invite list sign-up plus every upcoming Cliff Club event, rendered from `cliffclub/events.json` |
 | `/signatures` | Team email signatures (Kiel, Isabel, Charley, Stephanie, Amanda, general OCP) to copy into Gmail, Apple Mail or Outlook. `?p=isabel` opens one person. Not indexed |
+| `/review` | Review request: pick your studio (Bishop Arts, Uptown, Lower Greenville) and go to its RevuBlast review link. `?studio=bishop`, `uptown` or `lower-greenville` outlines that studio |
 
 ### Email signatures
 
@@ -106,6 +107,7 @@ The root `/` redirects to oakcliffpilates.com. No build step: Vercel serves the 
 | `/emails/cliff-club-dj-unlimited-vip.html` | Unlimited members only: free spot at the Nov 20 DJ mat class as a thank-you, with code CLIFFCLUBVIP |
 | `/emails/shop-small.html` | Shop Small with OCP invite to local businesses: free spot in the Fri Nov 27 email and on Instagram, with a $0.00 receipt and a button to `/smallbusinesssaturday`. Form closes before Thu Nov 26 |
 | `/emails/shop-small-features.html` | Shop Small feature send, Fri Nov 27, to the list: all 27 businesses with photo, logo, offer, code and dates, grouped by neighborhood. Generated, see "Shop Small business features" |
+| `/emails/review.html` | Review request sent after a client's third class: a button to `/review`, plus each studio's direct review link. Built by `python3 tools/build-review-email.py` |
 | `/emails/img/` | Images the emails load, so they can use absolute URLs |
 
 The email HTML is generated. Edit `tools/build-trial-emails.py`, then run `python3 tools/build-trial-emails.py`.
