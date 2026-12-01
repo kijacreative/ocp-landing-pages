@@ -13,7 +13,33 @@ Static landing pages served at `lp.oakcliffpilates.com`. Each page lives in its 
 | `/welcome` | First-timer landing page for the New Client Specials (3 classes for $25, 1-Week Unlimited for $59, 10 classes for $145): first-class tips, a class guide, the studios, and UPGRADE25 memberships plus class packs for after the intro |
 | `/cliffclub` | Cliff Club invite list sign-up plus every upcoming Cliff Club event, rendered from `cliffclub/events.json` |
 | `/signatures` | Team email signatures (Kiel, Isabel, Charley, Stephanie, Amanda, general OCP) to copy into Gmail, Apple Mail or Outlook. `?p=isabel` opens one person. Not indexed |
+| `/newleadform` | Branded intro offer sign-up form, made to be embedded. Sends leads to the Arketa "New Client Offers" intake form (lead source `introoffer`), then goes to `/welcome#offers`. See "New lead form" below |
 | `/review` | Review request: pick your studio (Bishop Arts, Uptown, Lower Greenville) and go to its RevuBlast review link. `?studio=bishop`, `uptown` or `lower-greenville` outlines that studio |
+
+### New lead form
+
+`/newleadform` replaces the Arketa intake-form iframe. It sends the same request Arketa's hosted form sends (`app.arketa.co/oakcliffpilates/intake-form/1nyC2xRredbNALgaeru9`), so leads land in Arketa with the form's lead source and lifecycle stage. Arketa doesn't document that endpoint. If a submission fails, the form links to the hosted Arketa form, and GA4 gets a `lead_form_error` event.
+
+Embed it on any oakcliffpilates.com page (other sites are blocked by `vercel.json`):
+
+```html
+<iframe id="ocp-newleadform" src="https://lp.oakcliffpilates.com/newleadform" title="Get your intro offer" style="width:100%;border:0;display:block;height:640px" loading="lazy"></iframe>
+<script>
+window.addEventListener('message', function (e) {
+  if (e.origin !== 'https://lp.oakcliffpilates.com') return;
+  if (e.data && e.data.type === 'ocp-newleadform:height') document.getElementById('ocp-newleadform').style.height = e.data.height + 'px';
+});
+</script>
+```
+
+The script resizes the iframe to fit the form, so it never scrolls inside. Options, added to the `src` URL:
+
+- `?theme=light`: cream background and black button, for light pages (default is black and gold)
+- `?bg=transparent`: no background, so the host page shows through
+- `?compact=1`: hides the "Exclusive intro offers" heading, for pages that already have one
+- `?next=<url>`: where to go after signing up. Any oakcliffpilates.com URL; default `https://lp.oakcliffpilates.com/welcome#offers`
+
+Combine them with `&`, e.g. `/newleadform?theme=light&compact=1`. On a successful sign-up the form fires Meta `Lead` and GA4 `generate_lead`, and posts `{type: 'ocp-newleadform:lead'}` to the host page in case it wants its own tracking.
 
 ### Email signatures
 
