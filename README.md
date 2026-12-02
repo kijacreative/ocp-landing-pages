@@ -16,6 +16,7 @@ Static landing pages served at `lp.oakcliffpilates.com`. Each page lives in its 
 | `/newleadform` | Branded intro offer sign-up form, made to be embedded. Sends leads to the Arketa "New Client Offers" intake form (lead source `introoffer`), then goes to `oakcliffpilates.com/intro-offers`. See "New lead form" below |
 | `/newsletterform` | Homepage newsletter sign-up, made to be embedded below a CTA. Sends first name, last name and email to the Arketa "Newsletter Sign Up" intake form (lead source `newsletter`). See "Newsletter form" below |
 | `/holidaydrives` | Holiday 2026 give-back: the Dallas Youth Sports Christmas Toy Drive (with TAX SZN and partners, through Dec 11) and the Youth180 Holiday Board Game Drive (150 games + 50 hot chocolate kits, through Dec 14), drop-off spots, the Amazon wish list, both flyers and a share button |
+| `/snoop` | Snoop on the Stoop, 12 Days of OCP Christmas (Dec 12 to 23, 2026): the tree photo with the Snoop cutout on the title, and 12 day tiles. Fill in each day's studio and time in the `DAYS` object at the bottom of `snoop/index.html`; empty days show "Details soon". Today's tile is marked (preview a day with `?day=16`) |
 | `/review` | Review request: pick your studio (Bishop Arts, Uptown, Lower Greenville) and go to its RevuBlast review link. `?studio=bishop`, `uptown` or `lower-greenville` outlines that studio |
 
 ### New lead form
