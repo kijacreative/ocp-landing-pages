@@ -156,6 +156,7 @@ The root `/` redirects to oakcliffpilates.com. No build step: Vercel serves the 
 | `/emails/black-friday-bundle-pickup.html` | Black Friday: sends after the 20-class gift bundle is bought. Shows the grip socks, hoodie and tote and asks the buyer to email info@oakcliffpilates.com with their pickup studio and hoodie size |
 | `/emails/gift-card-delivery.html` | Follow-up to "We miss you": delivers the $10 gift card (code BOOKED) once a lapsed client books |
 | `/emails/holiday-drives.html` | Holiday drives send: the toy drive and the Youth180 board game drive, with drop-off details, the Amazon wish list and links to `/holidaydrives`. Hero is `emails/img/holiday-drives-hero.jpg` |
+| `/emails/december-at-ocp.html` | December events send: Pinkmas in the Park (Dec 6), Friday Night DJ Mat Class (Dec 11), Pilates & Rum Cocktails (Dec 17) and Ugly Sweater in the Park (Dec 20), each linking to its Arketa checkout. Event images are `emails/img/december-*.jpg` (the 1600x900 Arketa headers) |
 | `/emails/pilates-in-the-park.html` | Free mat Pilates with Daisy at Halperin Park, Sun Oct 25, 9 AM, with the Arketa RSVP link |
 | `/emails/pilates-and-pours.html` | Pilates + Pours evening edition with Amanda at Sixty Vines Uptown, Sun Nov 15, 5/6/7 PM, with the Triple Seat ticket links |
 | `/emails/cliff-club-dj-mat-class.html` | Blast for the first Cliff Club pop-up: DJ mat class with Amber and DJ IAMYU, Fri Nov 20, 6 PM, OCP Lower Greenville, with the Arketa booking link |
