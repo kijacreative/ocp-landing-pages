@@ -134,7 +134,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="eyebrow">You're on the list</div>
     <h2>Alright! <span style="color:#C9A24A">Let's get you in.</span></h2>
     <p>Now the fun part: pick your intro. Taking you there now.</p>
-    <a class="btn" id="next" href="https://lp.oakcliffpilates.com/welcome#offers" target="_top">See intro offers</a>
+    <a class="btn" id="next" href="https://www.oakcliffpilates.com/intro-offers" target="_top">See intro offers</a>
   </div>
 </main>
 
@@ -151,7 +151,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   var FIELD_TYPES = { _clientPhone: 'client-phone', _marketingOptIn: 'marketing-opt-in', _marketingOptInSms: 'marketing-opt-in-sms' };
 
   // Where to go after a sign-up. ?next= may point anywhere on oakcliffpilates.com.
-  var NEXT = 'https://lp.oakcliffpilates.com/welcome#offers';
+  var NEXT = 'https://www.oakcliffpilates.com/intro-offers';
   try {
     var n = new URL(new URLSearchParams(location.search).get('next') || '', location.href);
     if (n.protocol === 'https:' && /(^|\.)oakcliffpilates\.com$/.test(n.hostname)) NEXT = n.href;

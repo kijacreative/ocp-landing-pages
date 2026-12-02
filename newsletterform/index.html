@@ -123,9 +123,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="done" id="done" role="status" aria-live="polite">
     <div>
       <h2>You're <span>on the list.</span></h2>
-      <p>Watch your inbox. New to OCP? Grab an intro offer and come see what the noise is about.</p>
+      <p>Watch your inbox. Now the fun part: pick your intro. Taking you there now.</p>
     </div>
-    <a class="btn" id="next" href="https://lp.oakcliffpilates.com/welcome#offers" target="_top">See intro offers</a>
+    <a class="btn" id="next" href="https://www.oakcliffpilates.com/intro-offers" target="_top">See intro offers</a>
   </div>
 </main>
 
@@ -144,14 +144,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   var FIELD_TYPES = { _marketingOptIn: 'marketing-opt-in', _marketingOptInSms: 'marketing-opt-in-sms' };
 
   var q = new URLSearchParams(location.search);
-  // The thank-you button goes here. ?next= may point anywhere on oakcliffpilates.com.
-  // ?redirect=1 also sends the whole page there after a moment, like Arketa's hosted form.
-  var NEXT = 'https://lp.oakcliffpilates.com/welcome#offers';
+  // After a sign-up the whole page goes here, like Arketa's hosted form. ?next= may point anywhere on oakcliffpilates.com.
+  var NEXT = 'https://www.oakcliffpilates.com/intro-offers';
   try {
     var n = new URL(q.get('next') || '', location.href);
     if (n.protocol === 'https:' && /(^|\.)oakcliffpilates\.com$/.test(n.hostname)) NEXT = n.href;
   } catch (e) {}
-  var AUTO_REDIRECT = q.get('redirect') === '1';
   document.getElementById('next').href = NEXT;
 
   var form = document.getElementById('signup'), btn = document.getElementById('submit'), alertBox = document.getElementById('alert');
@@ -191,7 +189,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     try { if (window.gtag) gtag('event', 'sign_up', { method: 'newsletter_form' }); } catch (e) {}
     if (embedded) parent.postMessage({ type: 'ocp-newsletterform:signup' }, '*');
     postHeight();
-    if (AUTO_REDIRECT) setTimeout(function () { try { window.top.location.href = NEXT; } catch (e) { location.href = NEXT; } }, 1600);
+    // The See intro offers button covers browsers that block the redirect.
+    setTimeout(function () { try { window.top.location.href = NEXT; } catch (e) { location.href = NEXT; } }, 1600);
   }
 
   form.addEventListener('submit', function (ev) {

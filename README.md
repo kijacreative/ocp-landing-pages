@@ -13,7 +13,7 @@ Static landing pages served at `lp.oakcliffpilates.com`. Each page lives in its 
 | `/welcome` | First-timer landing page for the New Client Specials (3 classes for $25, 1-Week Unlimited for $59, 10 classes for $145): first-class tips, a class guide, the studios, and UPGRADE25 memberships plus class packs for after the intro |
 | `/cliffclub` | Cliff Club invite list sign-up plus every upcoming Cliff Club event, rendered from `cliffclub/events.json` |
 | `/signatures` | Team email signatures (Kiel, Isabel, Charley, Stephanie, Amanda, general OCP) to copy into Gmail, Apple Mail or Outlook. `?p=isabel` opens one person. Not indexed |
-| `/newleadform` | Branded intro offer sign-up form, made to be embedded. Sends leads to the Arketa "New Client Offers" intake form (lead source `introoffer`), then goes to `/welcome#offers`. See "New lead form" below |
+| `/newleadform` | Branded intro offer sign-up form, made to be embedded. Sends leads to the Arketa "New Client Offers" intake form (lead source `introoffer`), then goes to `oakcliffpilates.com/intro-offers`. See "New lead form" below |
 | `/newsletterform` | Homepage newsletter sign-up, made to be embedded below a CTA. Sends first name, last name and email to the Arketa "Newsletter Sign Up" intake form (lead source `newsletter`). See "Newsletter form" below |
 | `/review` | Review request: pick your studio (Bishop Arts, Uptown, Lower Greenville) and go to its RevuBlast review link. `?studio=bishop`, `uptown` or `lower-greenville` outlines that studio |
 
@@ -38,13 +38,13 @@ The script resizes the iframe to fit the form, so it never scrolls inside. Optio
 - `?theme=light`: cream background and black button, for light pages (default is black and gold)
 - `?bg=transparent`: no background, so the host page shows through
 - `?compact=1`: hides the "Exclusive intro offers" heading, for pages that already have one
-- `?next=<url>`: where to go after signing up. Any oakcliffpilates.com URL; default `https://lp.oakcliffpilates.com/welcome#offers`
+- `?next=<url>`: where to go after signing up. Any oakcliffpilates.com URL; default `https://www.oakcliffpilates.com/intro-offers`
 
 Combine them with `&`, e.g. `/newleadform?theme=light&compact=1`. On a successful sign-up the form fires Meta `Lead` and GA4 `generate_lead`, and posts `{type: 'ocp-newleadform:lead'}` to the host page in case it wants its own tracking.
 
 ### Newsletter form
 
-`/newsletterform` works like `/newleadform`, for the Arketa "Newsletter Sign Up" form (`app.arketa.co/oakcliffpilates/intake-form/sDlyg2aNzgykPPlIgjyh`). It's one row on desktop (first name, last name, email, Sign me up) and stacks on phones. Signing up counts as the email opt-in, which the fine print under the button says. On success it shows "You're on the list." with a See intro offers button, and stays on the page. Add `?redirect=1` to send the whole page to the intro offers afterward, the way Arketa's hosted form does.
+`/newsletterform` works like `/newleadform`, for the Arketa "Newsletter Sign Up" form (`app.arketa.co/oakcliffpilates/intake-form/sDlyg2aNzgykPPlIgjyh`). It's one row on desktop (first name, last name, email, Sign me up) and stacks on phones. Signing up counts as the email opt-in, which the fine print under the button says. On success it shows "You're on the list." for a moment, then sends the whole page to `oakcliffpilates.com/intro-offers`, the way Arketa's hosted form does. A See intro offers button covers browsers that block the redirect.
 
 To slide it open below a CTA, put the iframe in a box that starts closed and opens on click. The script keeps the box sized to the form:
 
@@ -66,7 +66,7 @@ To slide it open below a CTA, put the iframe in a box that starts closed and ope
 </script>
 ```
 
-Same options as the lead form: `?theme=light`, `?bg=transparent`, `?compact=1` and `?next=<oakcliffpilates.com URL>` (where See intro offers goes). On success it fires Meta `CompleteRegistration` and GA4 `sign_up`, and posts `{type: 'ocp-newsletterform:signup'}` to the host page. If Arketa rejects a submission, it links to the hosted form and GA4 gets `newsletter_form_error`.
+Same options as the lead form: `?theme=light`, `?bg=transparent`, `?compact=1` and `?next=<oakcliffpilates.com URL>` (where it goes after signing up). On success it fires Meta `CompleteRegistration` and GA4 `sign_up`, and posts `{type: 'ocp-newsletterform:signup'}` to the host page. If Arketa rejects a submission, it links to the hosted form and GA4 gets `newsletter_form_error`.
 
 ### Email signatures
 
