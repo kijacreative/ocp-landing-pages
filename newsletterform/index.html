@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KZWDNT3');</script>
+<!-- End Google Tag Manager -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YD9XD8TM7M"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  // GTM-KZWDNT3 already sends the GA4 page_view for this ID; this tag only carries the sign_up event.
+  gtag('config', 'G-YD9XD8TM7M', { send_page_view: false });
+</script>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '788246499083696');
+// No PageView here: the page hosting this iframe already sends one. Only the CompleteRegistration event fires.
+</script>
+<!-- End Meta Pixel Code -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Newsletter Sign-up | Oak Cliff Pilates</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B0B0B">
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Khand:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap">
+<link rel="preconnect" href="https://apiv2-tkaeguucxq-uc.a.run.app">
+<link rel="stylesheet" href="/newsletterform/css/tokens.css">
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+/* Dark by default. ?theme=light for light host pages, ?bg=transparent to show the host page behind it. */
+:root{--bg:#0B0B0B;--fg:#F4EFE6;--sub:#C9C2B6;--dim:#A39C90;--field:rgba(22,21,20,.92);--field-bd:rgba(244,239,230,.22);--field-bd-hover:rgba(201,162,74,.7);--accent:#C9A24A;--accent-hover:#E9C977;--accent-fg:#0B0B0B;--gold-text:#C9A24A;--error:#FF8A80;--error-bd:#E5675C}
+:root[data-theme="light"]{--bg:#F4EFE6;--fg:#0B0B0B;--sub:#3A372F;--dim:#57534A;--field:#FFFFFF;--field-bd:rgba(11,11,11,.2);--field-bd-hover:#8E6B2A;--accent:#0B0B0B;--accent-hover:#26241F;--accent-fg:#F4EFE6;--gold-text:#6E5320;--error:#B3261E;--error-bd:#B3261E}
+:root[data-bg="transparent"]{--bg:transparent}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body)}
+a{color:var(--gold-text)}
+.wrap{max-width:880px;margin:0 auto;padding:20px}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:0 0 14px}
+h1{margin:0;font:700 clamp(30px,6vw,40px)/.9 var(--font-display);letter-spacing:-.01em;text-transform:uppercase}
+h1 span{color:var(--gold-text)}
+.head p{margin:0;font:500 14px/1.4 var(--font-body);color:var(--sub)}
+form{display:grid;grid-template-columns:1fr 1fr 1.6fr auto;gap:10px;align-items:start}
+@media (max-width:720px){form{grid-template-columns:1fr 1fr}.email,.go{grid-column:1/-1}}
+@media (max-width:360px){form{grid-template-columns:1fr}}
+label.f{display:flex;flex-direction:column;gap:6px;min-width:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+input{width:100%;height:50px;padding:0 14px;background:var(--field);color:var(--fg);border:1px solid var(--field-bd);border-radius:2px;font:500 16px/1 var(--font-body);transition:border-color var(--dur) var(--ease-out)}
+input::placeholder{color:var(--dim);opacity:1}
+input:hover{border-color:var(--field-bd-hover)}
+input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+[aria-invalid="true"]{border-color:var(--error-bd)!important}
+.err{font:500 12px/1.35 var(--font-body);font-style:normal;color:var(--error)}
+.err:empty{display:none}
+.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+button{height:50px;padding:0 26px;border:1px solid var(--accent);border-radius:2px;background:var(--accent);color:var(--accent-fg);font:600 16px/1 var(--font-display);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;cursor:pointer;transition:background var(--dur) var(--ease-out),transform var(--dur-fast) var(--ease-out)}
+button:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
+button:active{transform:scale(var(--press-scale))}
+button[disabled]{opacity:.65;cursor:progress}
+.go button{width:100%}
+.fine{grid-column:1/-1;margin:2px 0 0;font:400 11px/1.5 var(--font-body);color:var(--dim)}
+.alert{grid-column:1/-1;padding:10px 12px;border:1px solid var(--error-bd);border-radius:2px;font:500 13px/1.5 var(--font-body)}
+.alert:empty{display:none}
+.done{display:none;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
+.done h2{margin:0 0 4px;font:700 clamp(28px,6vw,38px)/.9 var(--font-display);text-transform:uppercase}
+.done h2 span{color:var(--gold-text)}
+.done p{margin:0;font:400 14px/1.55 var(--font-body);color:var(--sub);max-width:52ch}
+.done a.btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 22px;background:var(--accent);color:var(--accent-fg);border-radius:2px;font:600 15px/1 var(--font-display);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.is-done form,.is-done .head{display:none}
+.is-done .done{display:flex}
+/* ?compact=1 drops the heading when the host page already has one. */
+:root[data-compact] .head{display:none}
+/* Slide down when the host page opens it. */
+@media (prefers-reduced-motion:no-preference){.wrap{animation:in var(--dur-slow) var(--ease-out) both}@keyframes in{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}}
+</style>
+<script>
+// Apply display options before first paint.
+(function () {
+  var q = new URLSearchParams(location.search), r = document.documentElement;
+  if (q.get('theme') === 'light') r.dataset.theme = 'light';
+  if (q.get('bg') === 'transparent') r.dataset.bg = 'transparent';
+  if (q.get('compact') === '1') r.dataset.compact = '';
+})();
+</script>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KZWDNT3"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<main class="wrap" id="card">
+  <div class="head">
+    <h1>You down with <span>OCP?</span></h1>
+    <p>Yeah you know me. Classes, offers and OCP news in your inbox.</p>
+  </div>
+
+  <form id="signup" novalidate>
+    <label class="f"><span class="sr">First name</span><input type="text" name="firstName" placeholder="First name" autocomplete="given-name" required aria-describedby="e-firstName"><em class="err" id="e-firstName" aria-live="polite"></em></label>
+    <label class="f"><span class="sr">Last name</span><input type="text" name="lastName" placeholder="Last name" autocomplete="family-name" required aria-describedby="e-lastName"><em class="err" id="e-lastName" aria-live="polite"></em></label>
+    <label class="f email"><span class="sr">Email</span><input type="email" name="email" placeholder="Email" autocomplete="email" inputmode="email" required aria-describedby="e-email"><em class="err" id="e-email" aria-live="polite"></em></label>
+    <label class="hp" aria-hidden="true">Company<input type="text" name="company" tabindex="-1" autocomplete="off"></label>
+    <div class="go"><button type="submit" id="submit">Sign me up</button></div>
+    <div class="alert" id="alert" role="alert"></div>
+    <p class="fine">By signing up you agree to get emails from Oak Cliff Pilates about classes, offers and news. Unsubscribe anytime.</p>
+  </form>
+
+  <div class="done" id="done" role="status" aria-live="polite">
+    <div>
+      <h2>You're <span>on the list.</span></h2>
+      <p>Watch your inbox. New to OCP? Grab an intro offer and come see what the noise is about.</p>
+    </div>
+    <a class="btn" id="next" href="https://lp.oakcliffpilates.com/welcome#offers" target="_top">See intro offers</a>
+  </div>
+</main>
+
+<script>
+(function () {
+  // ── Arketa "Newsletter Sign Up" intake form ─────────────────────────────
+  // Same request the hosted form at app.arketa.co/oakcliffpilates/intake-form/<FORM_ID>
+  // makes, so sign-ups keep its lead source (newsletter) and lifecycle stage.
+  // This endpoint is not documented by Arketa: if it changes, failures fall back to the hosted form.
+  var PARTNER_ID = 'HiHvvbKZTDTGB69mbyWp5hX3PkL2';
+  var FORM_ID = 'sDlyg2aNzgykPPlIgjyh';
+  var SUBMIT_URL = 'https://apiv2-tkaeguucxq-uc.a.run.app/mass_campaigns_public/submit/' + FORM_ID;
+  var HOSTED_FORM = 'https://app.arketa.co/oakcliffpilates/intake-form/' + FORM_ID;
+  // Arketa turns SMS opt-in ON when the field is missing (seen on a test sign-up), so send an explicit no:
+  // this form never asks about texts.
+  var FIELD_TYPES = { _marketingOptIn: 'marketing-opt-in', _marketingOptInSms: 'marketing-opt-in-sms' };
+
+  var q = new URLSearchParams(location.search);
+  // The thank-you button goes here. ?next= may point anywhere on oakcliffpilates.com.
+  // ?redirect=1 also sends the whole page there after a moment, like Arketa's hosted form.
+  var NEXT = 'https://lp.oakcliffpilates.com/welcome#offers';
+  try {
+    var n = new URL(q.get('next') || '', location.href);
+    if (n.protocol === 'https:' && /(^|\.)oakcliffpilates\.com$/.test(n.hostname)) NEXT = n.href;
+  } catch (e) {}
+  var AUTO_REDIRECT = q.get('redirect') === '1';
+  document.getElementById('next').href = NEXT;
+
+  var form = document.getElementById('signup'), btn = document.getElementById('submit'), alertBox = document.getElementById('alert');
+  var embedded = window.parent !== window;
+
+  // Tell the host page our height so its iframe never scrolls (see README for the snippet).
+  function postHeight() {
+    if (!embedded) return;
+    parent.postMessage({ type: 'ocp-newsletterform:height', height: Math.ceil(card.getBoundingClientRect().height) }, '*');
+  }
+  // Measure the form itself: the document is never shorter than the iframe, so it can't report a shrink.
+  var card = document.getElementById('card');
+  if ('ResizeObserver' in window) new ResizeObserver(postHeight).observe(card);
+  window.addEventListener('load', postHeight);
+
+  var checks = {
+    firstName: function (v) { return v.trim() ? '' : 'Add your first name.'; },
+    lastName: function (v) { return v.trim() ? '' : 'Add your last name.'; },
+    email: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? '' : 'Add a valid email.'; }
+  };
+  function validate(name) {
+    var el = form.elements[name], msg = checks[name](el.value);
+    el.setAttribute('aria-invalid', msg ? 'true' : 'false');
+    document.getElementById('e-' + name).textContent = msg;
+    return !msg;
+  }
+  Object.keys(checks).forEach(function (name) {
+    form.elements[name].addEventListener('blur', function () { if (this.value) validate(name); });
+    form.elements[name].addEventListener('input', function () { if (this.getAttribute('aria-invalid') === 'true') validate(name); });
+  });
+
+  function uuid() { return (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : Date.now() + '-' + Math.random().toString(16).slice(2); }
+
+  function succeed() {
+    document.getElementById('card').classList.add('is-done');
+    try { if (window.fbq) fbq('track', 'CompleteRegistration', { content_name: 'Newsletter Sign Up' }); } catch (e) {}
+    try { if (window.gtag) gtag('event', 'sign_up', { method: 'newsletter_form' }); } catch (e) {}
+    if (embedded) parent.postMessage({ type: 'ocp-newsletterform:signup' }, '*');
+    postHeight();
+    if (AUTO_REDIRECT) setTimeout(function () { try { window.top.location.href = NEXT; } catch (e) { location.href = NEXT; } }, 1600);
+  }
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    alertBox.textContent = '';
+    var ok = Object.keys(checks).map(validate).every(Boolean);
+    if (!ok) { var bad = form.querySelector('[aria-invalid="true"]'); if (bad) bad.focus(); postHeight(); return; }
+    if (form.elements.company.value) { succeed(); return; } // honeypot: bots get a quiet "success"
+
+    // Field names match Arketa's hosted form state. Signing up is the email opt-in, so it is always true.
+    var payload = {
+      _first_name: form.elements.firstName.value.trim(),
+      _last_name: form.elements.lastName.value.trim(),
+      _email: form.elements.email.value.trim().toLowerCase(),
+      _marketingOptIn: true,
+      _marketingOptInSms: false,
+      fieldTypes: FIELD_TYPES,
+      requestId: uuid(),
+      submissionAttemptId: FORM_ID + '-' + Date.now()
+    };
+    btn.disabled = true; btn.textContent = 'Sending…';
+    fetch(SUBMIT_URL, { method: 'POST', headers: { 'Content-Type': 'application/json', 'partner-id': PARTNER_ID }, body: JSON.stringify(payload) })
+      .then(function (r) {
+        if (!r.ok) return r.text().then(function (t) { throw new Error('HTTP ' + r.status + ' ' + t.slice(0, 200)); });
+        succeed();
+      })
+      .catch(function (err) {
+        console.error('Newsletter form submit failed', err);
+        try { if (window.gtag) gtag('event', 'newsletter_form_error', { error: String(err.message || err).slice(0, 100) }); } catch (e) {}
+        alertBox.innerHTML = 'Something went wrong on our end. <a href="' + HOSTED_FORM + '" target="_top">Use this form instead</a>.';
+        btn.disabled = false; btn.textContent = 'Sign me up';
+        postHeight();
+      });
+  });
+})();
+</script>
+</body>
+</html>

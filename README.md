@@ -14,13 +14,14 @@ Static landing pages served at `lp.oakcliffpilates.com`. Each page lives in its 
 | `/cliffclub` | Cliff Club invite list sign-up plus every upcoming Cliff Club event, rendered from `cliffclub/events.json` |
 | `/signatures` | Team email signatures (Kiel, Isabel, Charley, Stephanie, Amanda, general OCP) to copy into Gmail, Apple Mail or Outlook. `?p=isabel` opens one person. Not indexed |
 | `/newleadform` | Branded intro offer sign-up form, made to be embedded. Sends leads to the Arketa "New Client Offers" intake form (lead source `introoffer`), then goes to `/welcome#offers`. See "New lead form" below |
+| `/newsletterform` | Homepage newsletter sign-up, made to be embedded below a CTA. Sends first name, last name and email to the Arketa "Newsletter Sign Up" intake form (lead source `newsletter`). See "Newsletter form" below |
 | `/review` | Review request: pick your studio (Bishop Arts, Uptown, Lower Greenville) and go to its RevuBlast review link. `?studio=bishop`, `uptown` or `lower-greenville` outlines that studio |
 
 ### New lead form
 
 `/newleadform` replaces the Arketa intake-form iframe. It sends the same request Arketa's hosted form sends (`app.arketa.co/oakcliffpilates/intake-form/1nyC2xRredbNALgaeru9`), so leads land in Arketa with the form's lead source and lifecycle stage. Arketa doesn't document that endpoint. If a submission fails, the form links to the hosted Arketa form, and GA4 gets a `lead_form_error` event.
 
-Embed it on any oakcliffpilates.com page (other sites are blocked by `vercel.json`):
+Embed it on any oakcliffpilates.com page, including www (other sites are blocked by `vercel.json`):
 
 ```html
 <iframe id="ocp-newleadform" src="https://lp.oakcliffpilates.com/newleadform" title="Get your intro offer" style="width:100%;border:0;display:block;height:640px" loading="lazy"></iframe>
@@ -40,6 +41,32 @@ The script resizes the iframe to fit the form, so it never scrolls inside. Optio
 - `?next=<url>`: where to go after signing up. Any oakcliffpilates.com URL; default `https://lp.oakcliffpilates.com/welcome#offers`
 
 Combine them with `&`, e.g. `/newleadform?theme=light&compact=1`. On a successful sign-up the form fires Meta `Lead` and GA4 `generate_lead`, and posts `{type: 'ocp-newleadform:lead'}` to the host page in case it wants its own tracking.
+
+### Newsletter form
+
+`/newsletterform` works like `/newleadform`, for the Arketa "Newsletter Sign Up" form (`app.arketa.co/oakcliffpilates/intake-form/sDlyg2aNzgykPPlIgjyh`). It's one row on desktop (first name, last name, email, Sign me up) and stacks on phones. Signing up counts as the email opt-in, which the fine print under the button says. On success it shows "You're on the list." with a See intro offers button, and stays on the page. Add `?redirect=1` to send the whole page to the intro offers afterward, the way Arketa's hosted form does.
+
+To slide it open below a CTA, put the iframe in a box that starts closed and opens on click. The script keeps the box sized to the form:
+
+```html
+<div id="ocp-newsletter-slot" style="overflow:hidden;max-height:0;transition:max-height .4s ease">
+  <iframe id="ocp-newsletterform" src="https://lp.oakcliffpilates.com/newsletterform?bg=transparent" title="Newsletter sign-up" style="width:100%;border:0;display:block;height:200px" loading="lazy"></iframe>
+</div>
+<script>
+(function () {
+  var slot = document.getElementById('ocp-newsletter-slot'), frame = document.getElementById('ocp-newsletterform'), h = 200;
+  // Point this at the CTA button that opens the form.
+  document.querySelector('#newsletter-cta').addEventListener('click', function (e) { e.preventDefault(); slot.style.maxHeight = slot.style.maxHeight === h + 'px' ? '0px' : h + 'px'; });
+  window.addEventListener('message', function (e) {
+    if (e.origin !== 'https://lp.oakcliffpilates.com' || !e.data || e.data.type !== 'ocp-newsletterform:height') return;
+    h = e.data.height; frame.style.height = h + 'px';
+    if (slot.style.maxHeight && slot.style.maxHeight !== '0px') slot.style.maxHeight = h + 'px';
+  });
+})();
+</script>
+```
+
+Same options as the lead form: `?theme=light`, `?bg=transparent`, `?compact=1` and `?next=<oakcliffpilates.com URL>` (where See intro offers goes). On success it fires Meta `CompleteRegistration` and GA4 `sign_up`, and posts `{type: 'ocp-newsletterform:signup'}` to the host page. If Arketa rejects a submission, it links to the hosted form and GA4 gets `newsletter_form_error`.
 
 ### Email signatures
 

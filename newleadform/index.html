@@ -164,9 +164,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   // Tell the host page our height so its iframe never scrolls (see README for the snippet).
   function postHeight() {
     if (!embedded) return;
-    parent.postMessage({ type: 'ocp-newleadform:height', height: Math.ceil(document.documentElement.scrollHeight) }, '*');
+    parent.postMessage({ type: 'ocp-newleadform:height', height: Math.ceil(card.getBoundingClientRect().height) }, '*');
   }
-  if ('ResizeObserver' in window) new ResizeObserver(postHeight).observe(document.body);
+  // Measure the form itself: the document is never shorter than the iframe, so it can't report a shrink.
+  var card = document.getElementById('card');
+  if ('ResizeObserver' in window) new ResizeObserver(postHeight).observe(card);
   window.addEventListener('load', postHeight);
 
   // Phone: format US numbers as they're typed, send E.164 (+12145550123) to Arketa.

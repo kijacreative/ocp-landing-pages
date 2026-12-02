@@ -39,7 +39,7 @@
       ]
     },
     {
-      "source": "/((?!newleadform).*)",
+      "source": "/((?!newleadform|newsletterform).*)",
       "headers": [
         {
           "key": "X-Frame-Options",
@@ -48,7 +48,7 @@
       ]
     },
     {
-      "source": "/newleadform(.*)",
+      "source": "/(newleadform|newsletterform)(.*)",
       "headers": [
         {
           "key": "Content-Security-Policy",
