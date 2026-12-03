@@ -227,7 +227,8 @@ def cliff_club():
         + "</td></tr></table>")
 
 
-def footer():
+def footer(legal=None):
+    """legal: the "why you got this" line. Defaults to the booking-email wording."""
     studios = "".join(
         f'<td class="stack loc" valign="top" width="33%" style="padding:0 12px 0 0">'
         f'<a href="https://www.google.com/maps/search/?api=1&amp;query=Oak+Cliff+Pilates+'
@@ -238,9 +239,10 @@ def footer():
     social = " &nbsp;&middot;&nbsp; ".join(
         f'<a href="{u}" style="color:{INK};text-decoration:none;font-weight:600">{n} <span style="color:{DIM};font-weight:400">{hnd}</span></a>'
         for n, hnd, u in SOCIAL)
-    legal = (f'This is a booking email about your reservation, so it still sends if you unsubscribe from marketing. '
-             f'To stop marketing emails, <a href="{PREFERENCES_URL}" style="color:{SUB}">unsubscribe or update your email preferences</a> '
-             f'in your Oak Cliff Pilates account.')
+    if legal is None:
+        legal = (f'This is a booking email about your reservation, so it still sends if you unsubscribe from marketing. '
+                 f'To stop marketing emails, <a href="{PREFERENCES_URL}" style="color:{SUB}">unsubscribe or update your email preferences</a> '
+                 f'in your Oak Cliff Pilates account.')
     links = " &nbsp;&middot;&nbsp; ".join(
         f'<a href="{u}" style="color:{SUB};text-decoration:underline">{t}</a>'
         for t, u in [("Unsubscribe", PREFERENCES_URL), ("Privacy Policy", PRIVACY_URL), ("Terms", TERMS_URL)])
