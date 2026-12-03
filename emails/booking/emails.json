@@ -1,0 +1,27 @@
+{
+  "ratelock": true,
+  "emails": [
+    {
+      "id": "confirmation",
+      "file": "confirmation",
+      "name": "Booking confirmation",
+      "trigger": "Right after a client books a class",
+      "subjects": [
+        "You're booked: {{className}} {{classDayOfWeek}}",
+        "See you {{classDayOfWeek}}, {{clientFirstName}}"
+      ],
+      "preheader": "Your class details, calendar links and how to invite a friend."
+    },
+    {
+      "id": "reminder",
+      "file": "reminder",
+      "name": "Class reminder",
+      "trigger": "Before class, at the time set in Arketa",
+      "subjects": [
+        "Reminder: {{className}} {{classDayOfWeek}}",
+        "See you soon, {{clientFirstName}}"
+      ],
+      "preheader": "Your class details, what to bring and where to go."
+    }
+  ]
+}
