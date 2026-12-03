@@ -45,13 +45,13 @@ iframe{display:block;border:1px solid var(--soft);background:#fff}
 <div class="wrap">
   <div class="eyebrow">Arketa · Transactional</div>
   <h1>Booking emails</h1>
-  <p class="lede">The booking confirmation and class reminder, white with dark text. Both carry the Cliff Club events block and, until January 1, the 2027 rate lock banner. These previews fill Arketa's merge tags with sample data. Open or download an email to get the raw HTML, tags included, to paste into Arketa.</p>
+  <p class="lede">The booking confirmation, the earlier class reminder and the 3-hour reminder, white with dark text. All three carry the Cliff Club events block and, until January 1, the 2027 rate lock banner. These previews fill Arketa's merge tags with sample data. Open or download an email to get the raw HTML, tags included, to paste into Arketa.</p>
   <div class="open">
     <h2>Before these go live</h2>
     <ul>
       <li>Paste each email into Arketa, then book a test class to check every tag fills in. The class image, map link, calendar links, cancel link and referral fields are assumed to be plain URLs and text. If Arketa outputs any of them as ready-made HTML links, those spots need adjusting.</li>
       <li><code>{{partnerConfirmationEmailBody}}</code> and <code>{{emailConfirmation}}</code> show only when set. If Arketa's confirmation body contains formatting, it may show as raw HTML in double braces.</li>
-      <li>The rate lock banner is built in while it's before Jan 1, 2027. Arketa keeps the pasted HTML, so after Jan 1 run <code>python3 tools/build-booking-emails.py</code> and re-paste both emails, or delete the block between the <code>RATE LOCK BANNER</code> comments.</li>
+      <li>The rate lock banner is built in while it's before Jan 1, 2027. Arketa keeps the pasted HTML, so after Jan 1 run <code>python3 tools/build-booking-emails.py</code> and re-paste all three emails, or delete the block between the <code>RATE LOCK BANNER</code> comments.</li>
       <li>Arketa's merge-tag list isn't public, so the footer's Unsubscribe link goes to the client's Arketa account, where marketing emails can be turned off. If Arketa has an unsubscribe tag, swap it in.</li>
       <li>The note from Amanda says to text (469) 949-5306, the number on the website's FAQ. Make sure that line takes texts.</li>
     </ul>
