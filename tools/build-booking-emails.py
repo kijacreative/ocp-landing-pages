@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Build the Arketa booking confirmation and class reminder emails.
+"""Build the Arketa booking confirmation, class reminder and 3-hour reminder emails.
 
 White background, dark text, the OCP type (Khand + Montserrat) with gold accents.
 Every send also carries the Cliff Club events block and, until RATELOCK_UNTIL,
 a 2027 rate lock banner.
 
 The {{...}} tags are Arketa's handlebars merge tags and stay in the HTML as-is.
-Paste each file's HTML into Arketa: Settings > Emails > Booking confirmation / Class reminder.
+Paste each file's HTML into Arketa: Settings > Emails > Booking confirmation / Class reminders.
 
-Output: emails/booking/confirmation.html, emails/booking/reminder.html and
+Output: emails/booking/confirmation.html, reminder.html, reminder-3h.html and
 emails/booking/emails.json for the preview page, which renders both with sample data.
 
     python3 tools/build-booking-emails.py
@@ -22,7 +22,7 @@ OUT = ROOT / "emails" / "booking"
 IMG = "https://lp.oakcliffpilates.com/emails/img"
 
 # The rate lock banner shows in builds made before this date. Arketa keeps the HTML you paste,
-# so after Jan 1 run this again and re-paste both emails to take the banner out.
+# so after Jan 1 run this again and re-paste all three emails to take the banner out.
 RATELOCK_UNTIL = datetime.date(2027, 1, 1)
 RATELOCK_URL = "https://lp.oakcliffpilates.com/ratelock"
 SHOW_RATELOCK = datetime.date.today() < RATELOCK_UNTIL
@@ -325,18 +325,24 @@ def confirmation():
     )
 
 
-def reminder():
-    know = "".join(
+def checklist(items):
+    rows = "".join(
         f'<tr><td valign="top" width="30" style="padding:10px 0;border-top:1px solid {RULE};font-family:{FD};font-size:18px;'
         f'line-height:1.2;font-weight:700;color:{GOLD_DEEP}">{i:02d}</td>'
         f'<td valign="top" style="padding:10px 0;border-top:1px solid {RULE};font-family:{FB};font-size:14px;line-height:1.55;color:{SUB}">'
         f'<strong style="color:{INK}">{t}</strong> {d}</td></tr>'
-        for i, (t, d) in enumerate([
-            ("Arrive 10 minutes early.", "Time to check in, find your reformer and get set up."),
-            ("Bring grip socks.", "They're required on the reformer. Forgot? Grab a pair at the front desk."),
-            ("Wear something fitted.", "Loose clothes catch on the springs and straps."),
-            ("Bring water.", "You'll want it."),
-        ], 1))
+        for i, (t, d) in enumerate(items, 1))
+    return ('<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" '
+            f'style="border-bottom:1px solid {RULE}">' + rows + "</table>")
+
+
+def reminder():
+    know = checklist([
+        ("Arrive 10 minutes early.", "Time to check in, find your reformer and get set up."),
+        ("Bring grip socks.", "They're required on the reformer. Forgot? Grab a pair at the front desk."),
+        ("Wear something fitted.", "Loose clothes catch on the springs and straps."),
+        ("Bring water.", "You'll want it."),
+    ])
     return (
         ratelock_banner()
         + header("Class reminder")
@@ -346,11 +352,53 @@ def reminder():
                   "Here's everything you need.", 17, SUB, 0), 34, 26)
         + row(class_card(), 0, 14)
         + row(cancel_note("Plans changed?"), 0, 30)
-        + row(eyebrow("Before you come in")
-              + '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" '
-                f'style="border-bottom:1px solid {RULE}">' + know + "</table>", 0, 30)
+        + row(eyebrow("Before you come in") + know, 0, 30)
         + row(referral(), 0, 30)
         + row(amanda("We can't wait to see you. If anything comes up before class, reach out and we'll help."), 0, 30)
+        + row(cliff_club(), 0, 34)
+        + footer()
+    )
+
+
+def today_card():
+    """Class today: the time big, where to go, one tap to directions. No calendar links this close to class."""
+    return (
+        '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" '
+        f'style="border:1px solid {INK};border-radius:4px;border-collapse:separate"><tr>'
+        '<td class="card" style="padding:22px 24px 24px">'
+        + eyebrow("Today", mb=8)
+        + h("{{classStartDateTimeOnly}}", 40, 32, INK, 10, "div", "1")
+        + p("<strong style=\"color:" + INK + "\">{{className}}</strong>"
+            "{{#if instructorName}} with {{instructorName}}{{/if}}", 16, SUB, 16)
+        + '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>'
+          f'<td style="padding:14px 0 0;border-top:1px solid {RULE}">'
+        + p("<strong style=\"color:" + INK + "\">{{classLocation}}</strong><br>{{classLocationAddress}}", 15, SUB, 0)
+        + "</td></tr></table>"
+        + button("Get directions", "{{classLocationMapLink}}", "gold", 18, full=True)
+        + button("View class details", "{{classCheckoutUrl}}", "outline", 10, full=True)
+        + "</td></tr></table>")
+
+
+def reminder_3h():
+    know = checklist([
+        ("Leave a little early.", "Aim to walk in 10 minutes before class to check in and get set up."),
+        ("Grip socks and water.", "Socks are required on the reformer. Forgot yours? Grab a pair at the front desk."),
+        ("Fitted clothes.", "Loose layers catch on the springs and straps."),
+    ])
+    late = p(f'<strong style="color:{INK}">Running late or can\'t find us?</strong> Text '
+             f'<a href="sms:{CONTACT_PHONE_E164}" style="color:{INK};font-weight:600;white-space:nowrap">{CONTACT_PHONE}</a> '
+             "and we'll help.", 14, SUB, 0)
+    return (
+        ratelock_banner()
+        + header("Class today")
+        + row(eyebrow("{{clientFirstName}}, it's almost time.", mb=14)
+              + h(f'See you <span style="color:{GOLD_DEEP}">soon.</span>', 52, 40, INK, 16)
+              + p("<strong style=\"color:" + INK + "\">{{className}}</strong> starts in about 3 hours. "
+                  "Here's where to go.", 17, SUB, 0), 34, 26)
+        + row(today_card(), 0, 14)
+        + row(cancel_note("Can't make it after all?"), 0, 30)
+        + row(eyebrow("Quick checklist") + know, 0, 22)
+        + row(late, 0, 32)
         + row(cliff_club(), 0, 34)
         + footer()
     )
@@ -361,10 +409,14 @@ EMAILS = [
          build=confirmation,
          subjects=["You're booked: {{className}} {{classDayOfWeek}}", "See you {{classDayOfWeek}}, {{clientFirstName}}"],
          preheader="Your class details, calendar links and how to invite a friend."),
-    dict(id="reminder", file="reminder", name="Class reminder", trigger="Before class, at the time set in Arketa",
+    dict(id="reminder", file="reminder", name="Class reminder", trigger="The earlier reminder, e.g. the day before (timing set in Arketa)",
          build=reminder,
-         subjects=["Reminder: {{className}} {{classDayOfWeek}}", "See you soon, {{clientFirstName}}"],
+         subjects=["Reminder: {{className}} {{classDayOfWeek}}", "See you {{classDayOfWeek}}, {{clientFirstName}}"],
          preheader="Your class details, what to bring and where to go."),
+    dict(id="reminder-3h", file="reminder-3h", name="3-hour reminder", trigger="3 hours before class",
+         build=reminder_3h,
+         subjects=["Today: {{className}} at {{classLocation}}", "See you soon, {{clientFirstName}}"],
+         preheader="Your class starts in about 3 hours. Time, address and directions inside."),
 ]
 
 

@@ -16,12 +16,23 @@
       "id": "reminder",
       "file": "reminder",
       "name": "Class reminder",
-      "trigger": "Before class, at the time set in Arketa",
+      "trigger": "The earlier reminder, e.g. the day before (timing set in Arketa)",
       "subjects": [
         "Reminder: {{className}} {{classDayOfWeek}}",
-        "See you soon, {{clientFirstName}}"
+        "See you {{classDayOfWeek}}, {{clientFirstName}}"
       ],
       "preheader": "Your class details, what to bring and where to go."
+    },
+    {
+      "id": "reminder-3h",
+      "file": "reminder-3h",
+      "name": "3-hour reminder",
+      "trigger": "3 hours before class",
+      "subjects": [
+        "Today: {{className}} at {{classLocation}}",
+        "See you soon, {{clientFirstName}}"
+      ],
+      "preheader": "Your class starts in about 3 hours. Time, address and directions inside."
     }
   ]
 }

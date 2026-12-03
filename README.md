@@ -165,11 +165,11 @@ The root `/` redirects to oakcliffpilates.com. No build step: Vercel serves the 
 | `/emails/shop-small.html` | Shop Small with OCP invite to local businesses: free spot in the Fri Nov 27 email and on Instagram, with a $0.00 receipt and a button to `/smallbusinesssaturday`. Form closes before Thu Nov 26 |
 | `/emails/shop-small-features.html` | Shop Small feature send, Fri Nov 27, to the list: all 27 businesses with photo, logo, offer, code and dates, grouped by neighborhood. Generated, see "Shop Small business features" |
 | `/emails/review.html` | Review request sent after a client's third class: a button to `/review`, plus each studio's direct review link. Built by `python3 tools/build-review-email.py` |
-| `/emails/booking/` | Arketa booking confirmation and class reminder (white, dark text) with the Cliff Club events block and, until Jan 1, 2027, the rate lock banner. The preview fills Arketa's merge tags with sample data. Built by `python3 tools/build-booking-emails.py` |
+| `/emails/booking/` | Arketa booking confirmation, class reminder and 3-hour reminder (white, dark text) with the Cliff Club events block and, until Jan 1, 2027, the rate lock banner. The preview fills Arketa's merge tags with sample data. Built by `python3 tools/build-booking-emails.py` |
 | `/emails/img/` | Images the emails load, so they can use absolute URLs |
 
 The email HTML is generated. Edit `tools/build-trial-emails.py`, then run `python3 tools/build-trial-emails.py`.
 The welcome series works the same way: edit `tools/build-welcome-emails.py` (it reuses the trial builder's blocks), then run `python3 tools/build-welcome-emails.py`. The texts live in that file too.
 The rate lock emails work the same way: edit `tools/build-ratelock-emails.py`, then run `python3 tools/build-ratelock-emails.py`.
-The booking emails work the same way: edit `tools/build-booking-emails.py`, then run `python3 tools/build-booking-emails.py` and paste each file into Arketa. The rate lock banner is only built in before Jan 1, 2027, so rebuild and re-paste both after that date.
+The booking emails work the same way: edit `tools/build-booking-emails.py`, then run `python3 tools/build-booking-emails.py` and paste each file into Arketa. The rate lock banner is only built in before Jan 1, 2027, so rebuild and re-paste all three after that date.
 Never rename or delete anything in `/emails/img/` once an email has been sent: inboxes keep loading it.
