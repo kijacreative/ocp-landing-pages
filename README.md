@@ -15,6 +15,7 @@ Static landing pages served at `lp.oakcliffpilates.com`. Each page lives in its 
 | `/signatures` | Team email signatures (Kiel, Isabel, Charley, Stephanie, Amanda, general OCP) to copy into Gmail, Apple Mail or Outlook. `?p=isabel` opens one person. Not indexed |
 | `/newleadform` | Branded intro offer sign-up form, made to be embedded. Sends leads to the Arketa "New Client Offers" intake form (lead source `introoffer`), then goes to `oakcliffpilates.com/intro-offers`. See "New lead form" below |
 | `/newsletterform` | Homepage newsletter sign-up, made to be embedded below a CTA. Sends first name, last name and email to the Arketa "Newsletter Sign Up" intake form (lead source `newsletter`). See "Newsletter form" below |
+| `/freeclass` | Free reformer Pilates class landing page. The form sends leads to the Arketa "Free Class" intake form (lead source `freeclass`), which triggers Arketa's email with the free class link, then goes to `/freeclass/thanks` with the link to claim it |
 | `/holidaydrives` | Holiday 2026 give-back: the Dallas Youth Sports Christmas Toy Drive (with TAX SZN and partners, through Dec 11) and the Youth180 Holiday Board Game Drive (150 games + 50 hot chocolate kits, through Dec 14), drop-off spots, the Amazon wish list, both flyers and a share button |
 | `/snoop` | Snoop on the Stoop, 12 Days of OCP Christmas (Dec 12 to 23, 2026): the tree photo with the Snoop cutout on the title, and 12 day tiles. Fill in each day's studio and time in the `DAYS` object at the bottom of `snoop/index.html`; empty days show "Details soon". Today's tile is marked (preview a day with `?day=16`) |
 | `/review` | Review request: pick your studio (Bishop Arts, Uptown, Lower Greenville) and go to its RevuBlast review link. `?studio=bishop`, `uptown` or `lower-greenville` outlines that studio |
@@ -166,10 +167,12 @@ The root `/` redirects to oakcliffpilates.com. No build step: Vercel serves the 
 | `/emails/shop-small-features.html` | Shop Small feature send, Fri Nov 27, to the list: all 27 businesses with photo, logo, offer, code and dates, grouped by neighborhood. Generated, see "Shop Small business features" |
 | `/emails/review.html` | Review request sent after a client's third class: a button to `/review`, plus each studio's direct review link. Built by `python3 tools/build-review-email.py` |
 | `/emails/booking/` | Arketa booking confirmation, class reminder and 3-hour reminder (white, dark text) with the Cliff Club events block and, until Jan 1, 2027, the rate lock banner. The preview fills Arketa's merge tags with sample data. Built by `python3 tools/build-booking-emails.py` |
+| `/emails/freeclass.html` | The free class email for Arketa to send when someone submits the Free Class form, with the claim link. Built by `python3 tools/build-freeclass-email.py` |
 | `/emails/img/` | Images the emails load, so they can use absolute URLs |
 
 The email HTML is generated. Edit `tools/build-trial-emails.py`, then run `python3 tools/build-trial-emails.py`.
 The welcome series works the same way: edit `tools/build-welcome-emails.py` (it reuses the trial builder's blocks), then run `python3 tools/build-welcome-emails.py`. The texts live in that file too.
 The rate lock emails work the same way: edit `tools/build-ratelock-emails.py`, then run `python3 tools/build-ratelock-emails.py`.
 The booking emails work the same way: edit `tools/build-booking-emails.py`, then run `python3 tools/build-booking-emails.py` and paste each file into Arketa. The rate lock banner is only built in before Jan 1, 2027, so rebuild and re-paste all three after that date.
+The free class images (`freeclass/img/free-class-1200x1200.jpg`, `freeclass/img/og.jpg`, `emails/img/free-class-1200x600.jpg`) come from `tools/freeclass-image.html`; re-render them with `./tools/render-freeclass-images.sh`.
 Never rename or delete anything in `/emails/img/` once an email has been sent: inboxes keep loading it.
