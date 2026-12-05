@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<!-- One frame of the rate lock countdown image. tools/render-ratelock-countdown.sh
+     screenshots it once per day: ratelock-countdown.html#12 is "12 days left", #12g is the gold version,
+     #1 is the last day, #0 is the after-deadline frame. -->
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@600;700&family=Khand:wght@700&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0;width:600px;height:220px;background:#121110;overflow:hidden}
+  .f{box-sizing:border-box;width:600px;height:220px;padding:26px 34px;display:flex;align-items:center;gap:26px;
+     border-top:4px solid #FF6A2B}
+  .n{font:400 168px/.8 Anton,Impact,sans-serif;color:#FF6A2B;letter-spacing:-.01em}
+  .t{font:400 44px/.95 Anton,Impact,sans-serif;text-transform:uppercase;color:#F4EFE6}
+  .s{font:700 12px/1.2 Archivo,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#D9D2C5;margin-top:14px}
+  .big{font-size:76px}
+  /* Gold: the main brand palette, for the intro offer emails (matches /upgrade25) */
+  .gold,.gold body{background:#0B0B0B}
+  .gold .f{border-top-color:#C9A24A}
+  .gold .n{color:#C9A24A;font-family:Khand,sans-serif;font-weight:700;font-size:190px}
+  .gold .t{font-family:Khand,sans-serif;font-weight:700;font-size:50px;line-height:.88}
+  .gold .big{font-size:84px}
+  .gold .s{font-family:Montserrat,Arial,sans-serif}
+</style></head><body><div class="f" id="f"></div>
+<script>
+  const h = location.hash.slice(1), n = parseInt(h, 10), f = document.getElementById('f');
+  if (h.endsWith('g')) document.documentElement.className = 'gold';
+  const sub = '<div class="s">Ends December 31 &middot; 11:59 PM</div>';
+  if (n === 0) f.innerHTML = '<div><div class="t big">The rate lock<br>has ended</div><div class="s">New prices started January 1, 2027</div></div>';
+  else if (n === 1) f.innerHTML = '<div><div class="t big">Last day to<br>lock your rate</div><div class="s">Ends tonight at 11:59 PM</div></div>';
+  else f.innerHTML = `<div class="n">${n}</div><div><div class="t">Days left<br>to lock<br>your rate</div>${sub}</div>`;
+</script></body></html>

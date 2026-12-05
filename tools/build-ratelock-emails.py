@@ -622,10 +622,245 @@ def e9_packs():
             + footer("you've bought a class pack at Oak Cliff Pilates"))
 
 
+# ── December series (automations, Dec 4 to 31) ───────────────────────────
+# Four audiences get the same rhythm: email A (Dec 4), text, email B (Dec 14), text, email C
+# (Dec 27), email D (Dec 31, 9am), text. Before every step the automation checks the Ratelock
+# tag and stops if it's there. The countdown image is live: api/countdown picks today's frame.
+# Texts live in emails/ratelock/sms.md. Audience 7 (guests) gets one email, no texts.
+
+COUNTDOWN = "https://lp.oakcliffpilates.com/api/countdown"
+NEW_CLIENT_URL = "https://oakcliffpilates.com/#offer"
+
+
+def live_countdown(href):
+    return (f'<tr><td style="padding:0;font-size:0;line-height:0"><a href="{href}">'
+            f'<img src="{COUNTDOWN}" width="600" height="220" alt="The rate lock ends December 31 at 11:59 PM" '
+            f'style="display:block;width:100%;max-width:600px;height:auto;border:0;background:{INK};color:{CREAM};'
+            f'font-family:{FB};font-size:16px"></a></td></tr>\n')
+
+
+def january_table(rows, note=""):
+    """Plan, today, January 1 rows on cream."""
+    body = "".join(
+        f'<tr><td style="padding:14px 12px 14px 0;border-top:1px solid {CARD_RULE};font-family:{FB};font-size:15px;'
+        f'line-height:20px;font-weight:700;color:{INK}">{name}</td>'
+        f'<td align="right" style="padding:14px 12px;border-top:1px solid {CARD_RULE};font-family:{FD};font-size:26px;'
+        f'line-height:1;color:{INK};white-space:nowrap">{now}</td>'
+        + (f'<td align="right" style="padding:14px 0 14px 12px;border-top:1px solid {CARD_RULE};font-family:{FD};font-size:26px;'
+           f'line-height:1;color:{MUTED};white-space:nowrap">{then}</td></tr>' if then.startswith("$") else
+           f'<td align="right" style="padding:14px 0 14px 12px;border-top:1px solid {CARD_RULE};font-family:{FB};font-size:12px;'
+           f'line-height:1;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:{MUTED};white-space:nowrap">{then}</td></tr>')
+        for name, now, then in rows)
+    head = (f'<tr><td style="padding:0 0 8px;font-family:{FB};font-size:11px;font-weight:700;letter-spacing:.12em;'
+            f'text-transform:uppercase;color:{MUTED}">Plan</td>'
+            f'<td align="right" style="padding:0 12px 8px;font-family:{FB};font-size:11px;font-weight:700;letter-spacing:.12em;'
+            f'text-transform:uppercase;color:{ACCENT}">Lock now</td>'
+            f'<td align="right" style="padding:0 0 8px 12px;font-family:{FB};font-size:11px;font-weight:700;letter-spacing:.12em;'
+            f'text-transform:uppercase;color:{MUTED}">Jan 1</td></tr>')
+    out = f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">{head}{body}</table>'
+    return out + (p(note, 14, MUTED, 0).replace("margin:0 0 0px", "margin:14px 0 0") if note else "")
+
+
+MONTHLY_ROWS = [("All-Studio Unlimited", ALL_STUDIO, NEW_RATE), ("Home Studio Unlimited", HOME_STUDIO, "Goes up"),
+                ("12 classes a month", "$189", "$199"), ("8 classes a month", "$159", "$169")]
+
+AUD = {
+    "legacy": dict(pill="Members only", href=PLANS, reason="you're an Oak Cliff Pilates member", cta="Lock my rate"),
+    "winback": dict(pill="Come back", href=PLANS, reason="you've been an Oak Cliff Pilates member", cta="Come back at 2026 prices"),
+    "intro": dict(pill="Intro offer", href=UPGRADE_PAGE, reason="you tried an Oak Cliff Pilates intro offer", cta="Claim $25 off"),
+    "paused": dict(pill="Members only", href=f"mailto:{CONTACT}?subject=Lock%20my%20rate%20(paused)", reason="you're an Oak Cliff Pilates member",
+                   cta="Lock my rate for when I'm back"),
+}
+
+
+def e10_legacy_a():
+    a = AUD["legacy"]
+    return (header(a["pill"])
+            + row(eyebrow("You're on an older rate")
+                  + display("Your rate is<br>about to change.", 64, 46)
+                  + p(f"Hi {NAME}. You've been paying less than today's prices, and we've loved having you at that rate. "
+                      f"On January 1, older rates end and every membership moves to the 2027 price. Unlimited memberships "
+                      f"that haven't chosen land on All-Studio Unlimited at {NEW_RATE} a month.")
+                  + p(f"Choose a plan before {DEADLINE} and you keep today's price through December 31, 2027. That's "
+                      "the lowest rate we'll offer for all of next year.", mb=0)
+                  + button(a["cta"], PLANS, mt=24), 52, 0)
+            + spacer(36) + live_countdown(PLANS) + spacer(44)
+            + row(display("What you can lock", 40, 34, INK, 8, "h2", ".95")
+                  + p("Today's price next to January 1. Lock now and the left column is yours all of 2027.", 16, MUTED, 16)
+                  + january_table(MONTHLY_ROWS, f"Prepay 12 months of All-Studio Unlimited for $2,199 (about $183 a month). "
+                                               "It's $2,459 from January 1.")
+                  + button("Compare plans", PLANS, "dark", 22), 44, 44, CREAM)
+            + row(eyebrow("On every unlimited plan", SUB, 12) + perks(), 40, 0)
+            + spacer(48) + footer(a["reason"]))
+
+
+def e10_legacy_b():
+    a = AUD["legacy"]
+    return (header(a["pill"])
+            + row(eyebrow("The two-minute version")
+                  + display("Do nothing,<br>pay more.", 72, 52)
+                  + p(f"{NAME}, here's January 1 if you don't choose: older rates end, unlimited moves to {NEW_RATE} a "
+                      "month, and class memberships move to the 2027 class price. Nothing breaks. You just pay more.")
+                  + p(f"Choose before {DEADLINE} and today's price holds through all of 2027. It takes about a minute.", mb=0)
+                  + button(a["cta"], PLANS, mt=24), 52, 0)
+            + spacer(36) + live_countdown(PLANS) + spacer(44)
+            + row(price_shift() + p(f"That's {strong('$240 back')} over 2027 on All-Studio Unlimited.", 15, SUB, 0)
+                  .replace("margin:0 0 0px", "margin:16px 0 0"), 0, 0)
+            + spacer(44)
+            + row(faq([
+                ("I'm happy with my plan. Do I have to switch?",
+                 "No, but your price changes on January 1 either way. Choosing now is how you keep today's price."),
+                ("Which plan should I pick?",
+                 f"Train at more than one studio? All-Studio Unlimited, {ALL_STUDIO}. Mostly at one? Home Studio Unlimited, {HOME_STUDIO}."),
+                ("Can I pause?", "Yes, on every plan, up to twice a year and no more than 30 days in total."),
+                ("Do my teacher or nurse discounts still apply?", "Yes, $10 off monthly plans. They don't apply to prepay."),
+              ]) + button("Choose my plan", PLANS, mt=16), 0, 56)
+            + footer(a["reason"]))
+
+
+def e11_winback_a():
+    a = AUD["winback"]
+    return (header(a["pill"])
+            + photo("trial-first-class-setup.jpg", 600, 375, "A trainer laughing with a client on the reformer", PLANS)
+            + row(eyebrow("Your reformer misses you")
+                  + display("Come back before<br>prices change.", 64, 46)
+                  + p(f"Hi {NAME}. On January 1, All-Studio Unlimited goes to {NEW_RATE} a month. Come back before "
+                      f"{DEADLINE} and you get today's price, {ALL_STUDIO}, locked through December 31, 2027.")
+                  + p("Same trainers, same playlists, a spot with your name on it.", mb=0)
+                  + button(f"Come back at {ALL_STUDIO}", ALL_STUDIO_URL, mt=24), 52, 0)
+            + spacer(36) + live_countdown(PLANS) + spacer(44)
+            + row(display("Pick up where you left off", 40, 34, INK, 10, "h2", ".95")
+                  + p("Every plan comes with:", 16, MUTED, 10)
+                  + perks(MUTED).replace(f"color:{ACCENT}\">&mdash;", f"color:{INK}\">&mdash;")
+                  + '<div style="height:18px;line-height:18px;font-size:0">&nbsp;</div>'
+                  + plan_rows(), 48, 44, CREAM)
+            + footer(a["reason"]))
+
+
+def e11_winback_b():
+    a = AUD["winback"]
+    return (header(a["pill"])
+            + row(eyebrow("Still thinking about it?")
+                  + display("2026 prices.<br>All of 2027.", 72, 52)
+                  + p(f"{NAME}, this is the last price you'll see for a while. Rejoin before {DEADLINE} and your rate "
+                      "holds through next December, no matter what changes in between.")
+                  + button(a["cta"], PLANS, mt=16), 52, 0)
+            + spacer(36) + live_countdown(PLANS) + spacer(44)
+            + row(display("What you'd lock", 40, 34, INK, 8, "h2", ".95")
+                  + p("Today's price next to January 1.", 16, MUTED, 16)
+                  + january_table(MONTHLY_ROWS[:2], "Teacher, nurse and other discounts still take $10 off monthly plans.")
+                  + button(f"Rejoin at {ALL_STUDIO}", ALL_STUDIO_URL, "dark", 22)
+                  + p(f"<a href=\"{PLANS}\" style=\"color:{INK};font-weight:700\">Or pick your home studio for {HOME_STUDIO} &rarr;</a>",
+                      15, MUTED, 0).replace("margin:0 0 0px", "margin:16px 0 0"), 44, 44, CREAM)
+            + row(p(f"Something we could do better? Reply and tell us. A real person reads every one.", 15, SUB, 0), 36, 48)
+            + footer(a["reason"]))
+
+
+def e12_intro_b():
+    a = AUD["intro"]
+    return (header(a["pill"], UPGRADE_PAGE)
+            + row(eyebrow(f"Code {INTRO_CODE}")
+                  + display("$184 your<br>first month.", 72, 52)
+                  + p(f"Hi {NAME}. You've tried us. Here's the easiest way to keep going: join All-Studio Unlimited before "
+                      f"{DEADLINE}, use {strong(INTRO_CODE)} at checkout, and your first month is $184. After that it's "
+                      f"{ALL_STUDIO}, locked through all of 2027.")
+                  + button(a["cta"], UPGRADE_PAGE, mt=16), 52, 0)
+            + spacer(36) + live_countdown(UPGRADE_PAGE) + spacer(44)
+            + row(display("Or pick a home studio", 40, 34, INK, 8, "h2", ".95")
+                  + p(f"Home Studio Unlimited is {HOME_STUDIO} a month, so $164 your first month with {INTRO_CODE}. "
+                      "Unlimited classes at the studio you go to most.", 16, MUTED, 0)
+                  + button("See both plans", f"{UPGRADE_PAGE}#plans", "dark", 22), 44, 44, CREAM)
+            + row(eyebrow("On every plan", SUB, 12) + perks(), 40, 0)
+            + spacer(48) + footer(a["reason"]))
+
+
+def e13_paused_a():
+    a = AUD["paused"]
+    return (header(a["pill"])
+            + row(eyebrow("For paused members")
+                  + display("Taking a break?<br>Keep your price.", 64, 46)
+                  + p(f"Hi {NAME}. Your membership is paused, and that's fine. Here's the one thing to know: prices "
+                      f"change January 1. If your membership picks back up after that, it restarts at the 2027 rate.")
+                  + p(f"Lock your rate before {DEADLINE} and we'll start it the day your pause ends, at today's price, "
+                      "through all of 2027. You don't pay anything until you're back.", mb=0)
+                  + button(a["cta"], a["href"], mt=24)
+                  + p("That button opens an email to us. Tell us which plan you want and we'll set it up.", 14, SUB, 0)
+                  .replace("margin:0 0 0px", "margin:14px 0 0"), 52, 0)
+            + spacer(36) + live_countdown(PLANS) + spacer(44)
+            + row(display("What you can lock", 40, 34, INK, 8, "h2", ".95")
+                  + p("Today's price next to January 1.", 16, MUTED, 16)
+                  + january_table(MONTHLY_ROWS)
+                  + button("Compare plans", PLANS, "dark", 22), 44, 44, CREAM)
+            + footer(a["reason"]))
+
+
+def e13_paused_b():
+    a = AUD["paused"]
+    return (header(a["pill"])
+            + row(eyebrow("Still on pause?")
+                  + display("Your spot,<br>your price.", 72, 52)
+                  + p(f"{NAME}, quick reminder: lock your rate before {DEADLINE} and you come back at today's price, not "
+                      f"January's. All-Studio Unlimited is {ALL_STUDIO} now and {NEW_RATE} after. Nothing is charged "
+                      "until your pause ends.")
+                  + button(a["cta"], a["href"], mt=16)
+                  + p(f"Ready to come back sooner? <a href=\"{PLANS}\" style=\"color:{CREAM};font-weight:700\">Choose a plan now</a>.",
+                      15, SUB, 0).replace("margin:0 0 0px", "margin:18px 0 0"), 52, 0)
+            + spacer(36) + live_countdown(PLANS) + spacer(48)
+            + footer(a["reason"]))
+
+
+def final(aud, last):
+    """Email C (Dec 27) and D (Dec 31) for each audience. The live countdown carries the number."""
+    a = AUD[aud]
+    lead = {
+        "legacy": f"After {DEADLINE}, older rates end and unlimited moves to {NEW_RATE} a month.",
+        "winback": f"Come back before {DEADLINE} and keep {ALL_STUDIO} through 2027. On January 1 it's {NEW_RATE}.",
+        "intro": f"Join before {DEADLINE} with {INTRO_CODE} for $25 off your first month, then {ALL_STUDIO} through 2027.",
+        "paused": f"Lock your rate before {DEADLINE} and come back at today's price. Nothing is charged until your pause ends.",
+    }[aud]
+    quick = {"legacy": ALL_STUDIO_URL, "winback": ALL_STUDIO_URL, "intro": UPGRADE_PAGE, "paused": a["href"]}[aud]
+    head = (eyebrow("Last day", ACCENT) + display("Tonight's<br>the night.", 84, 58, mb=22)) if last else \
+           (eyebrow(f"Ends {DEADLINE}") + display("The clock<br>is running.", 72, 52))
+    body = (p(f"{NAME}, {lead[0].lower() + lead[1:]}") if not last else
+            p(f"Choose before 11:59 tonight, {NAME}. {lead}"))
+    return (header(a["pill"], a["href"] if aud == "intro" else PAGE)
+            + live_countdown(a["href"] if aud == "intro" else PLANS)
+            + row(head + body + p("It takes about a minute.", mb=0) + button(a["cta"], quick, mt=24), 44, 0)
+            + spacer(44)
+            + row(price_shift() + (p(f"With {INTRO_CODE}, your first month is {strong('$184')}.", 15, SUB, 0)
+                                   .replace("margin:0 0 0px", "margin:16px 0 0") if aud == "intro" else ""), 0, 48)
+            + (row(p("Happy New Year from all of us at OCP.", 15, SUB, 0), 0, 48) if last else "")
+            + footer(a["reason"]))
+
+
+def e14_guests():
+    reason = "you've taken a class at Oak Cliff Pilates"
+    return (header("New year, new rate", "https://oakcliffpilates.com")
+            + photo("trial-first-class-setup.jpg", 600, 375, "A trainer laughing with a client on the reformer", NEW_CLIENT_URL)
+            + row(eyebrow("You've been on the reformer")
+                  + display("Make it a habit<br>before prices change.", 60, 44)
+                  + p(f"Hi {NAME}. You've taken a class with us, through ClassPass, a guest pass, a free class or an "
+                      f"event. If you've thought about making it regular, now's the time: on January 1, All-Studio Unlimited "
+                      f"goes to {NEW_RATE} a month.")
+                  + p(f"Join before {DEADLINE} and today's price is yours through December 31, 2027.", mb=0)
+                  + button(f"Join at {ALL_STUDIO}", ALL_STUDIO_URL, mt=24), 52, 0)
+            + spacer(36) + live_countdown(ALL_STUDIO_URL) + spacer(44)
+            + row(display("Two ways to go unlimited", 40, 34, INK, 10, "h2", ".95")
+                  + january_table(MONTHLY_ROWS[:2], "Teacher, nurse and other discounts take $10 off monthly plans.")
+                  + p(" &nbsp;&middot;&nbsp; ".join(
+                        f'<a href="{u}" style="color:{INK};font-weight:700;white-space:nowrap">{n} &rarr;</a>' for n, u in HOME_STUDIO_URLS),
+                      15, MUTED, 0).replace("margin:0 0 0px", "margin:18px 0 0")
+                  + button(f"Join All-Studio at {ALL_STUDIO}", ALL_STUDIO_URL, "dark", 22), 44, 44, CREAM)
+            + row(eyebrow("Not ready for a membership?", SUB, 12)
+                  + p("Start with our New Client Special and see how it feels to come every week.", 16, SUB, 0)
+                  + button("See new client offers", NEW_CLIENT_URL, "outline", 20), 40, 48)
+            + footer(reason))
+
+
 # ── Main brand restyle (black, gold, Khand + Montserrat) ─────────────────
 # The rate lock series uses the /ratelock page's orange and Anton. Emails flagged brand=True
 # get the main Oak Cliff Pilates palette instead, matching /upgrade25.
-BRAND_SWAP = {ACCENT: "#C9A24A", INK: "#0B0B0B", RULE: "#40351D", MUTED: "#57534A",
+BRAND_SWAP = {COUNTDOWN: COUNTDOWN + "?style=gold", ACCENT: "#C9A24A", INK: "#0B0B0B", RULE: "#40351D", MUTED: "#57534A",
               FD: "Khand,'Arial Narrow',Arial,sans-serif",
               FB: "Montserrat,'Helvetica Neue',Helvetica,Arial,sans-serif",
               "family=Anton&family=Archivo:wght@400;600;700": "family=Khand:wght@600;700&family=Montserrat:wght@400;600;700"}
@@ -681,6 +916,60 @@ EMAILS = [
     dict(id="e9", file="09-class-packs", phase=5, send="Clients who buy class packs (no membership)", build=e9_packs,
          subjects=["Done buying class packs?", "Twice a week? Unlimited costs less.", f"Unlimited for {HOME_STUDIO}, locked through 2027"],
          preheader=f"At two classes a week, unlimited costs less than your pack. Lock today's price before {DEADLINE}."),
+
+    # December automations. "send" is the step and date when everyone is enrolled on Fri Dec 4.
+    dict(id="L-A", file="10a-legacy-rate", phase=6, send="Email A · Fri Dec 4", build=e10_legacy_a,
+         subjects=["Your rate is about to change", "Keep the price you have", "Older rates end January 1"],
+         preheader=f"Choose a plan before {DEADLINE} and keep today's price through 2027."),
+    dict(id="L-B", file="10b-legacy-do-nothing", phase=6, send="Email B · Mon Dec 14", build=e10_legacy_b,
+         subjects=["Do nothing, pay more", "What January 1 looks like for you", "Two minutes, all of 2027"],
+         preheader=f"On January 1 unlimited moves to {NEW_RATE}. Choose now and keep today's price."),
+    dict(id="L-C", file="10c-legacy-final-week", phase=6, send="Email C · Sun Dec 27", build=lambda: final("legacy", False),
+         subjects=["5 days left to lock your rate", "The clock is running", "After December 31, it's gone"],
+         preheader=f"Choose before {DEADLINE} and keep today's price through 2027."),
+    dict(id="L-D", file="10d-legacy-last-day", phase=6, send="Email D · Thu Dec 31, 9am", build=lambda: final("legacy", True),
+         subjects=["Last day to lock your rate", "Tonight's the night", "Midnight"],
+         preheader=f"Tomorrow unlimited is {NEW_RATE} a month."),
+    dict(id="W-A", file="11a-winback", phase=7, send="Email A · Fri Dec 4", build=e11_winback_a,
+         subjects=["Come back before prices change", f"Rejoin at {ALL_STUDIO}, locked for 2027", "Your reformer misses you"],
+         preheader=f"Unlimited goes to {NEW_RATE} on January 1. Come back before {DEADLINE} and keep {ALL_STUDIO}."),
+    dict(id="W-B", file="11b-winback-2026-prices", phase=7, send="Email B · Mon Dec 14", build=e11_winback_b,
+         subjects=["2026 prices. All of 2027.", "Still thinking about it?", "The last price you'll see for a while"],
+         preheader=f"Rejoin before {DEADLINE} and your rate holds through next December."),
+    dict(id="W-C", file="11c-winback-final-week", phase=7, send="Email C · Sun Dec 27", build=lambda: final("winback", False),
+         subjects=["5 days to come back at 2026 prices", "The clock is running", f"{ALL_STUDIO} ends December 31"],
+         preheader=f"Come back before {DEADLINE} and keep {ALL_STUDIO} through 2027."),
+    dict(id="W-D", file="11d-winback-last-day", phase=7, send="Email D · Thu Dec 31, 9am", build=lambda: final("winback", True),
+         subjects=["Last day to come back at 2026 prices", "Tonight's the night", "Midnight"],
+         preheader=f"Tomorrow unlimited is {NEW_RATE} a month."),
+    dict(id="I-A", file="07-intro-offers", phase=8, send="Email A · Fri Dec 4 (same file as 07 above)", build=None,
+         subjects=["$25 off, and your rate locked for 2027", f"{INTRO_CODE}: $25 off your first month",
+                   "Liked it? Lock it in before January."],
+         preheader=f"Use {INTRO_CODE} for $25 off, and join before {DEADLINE} to keep today's price all of 2027."),
+    dict(id="I-B", file="12b-intro-first-month", phase=8, brand=True, send="Email B · Mon Dec 14", build=e12_intro_b,
+         subjects=[f"$184 your first month", f"{INTRO_CODE} ends December 31", "You've tried us. Here's the easy way in."],
+         preheader=f"Use {INTRO_CODE} for $25 off, then keep {ALL_STUDIO} through 2027."),
+    dict(id="I-C", file="12c-intro-final-week", phase=8, brand=True, send="Email C · Sun Dec 27", build=lambda: final("intro", False),
+         subjects=[f"5 days left for {INTRO_CODE}", "The clock is running", "$25 off ends December 31"],
+         preheader=f"Join before {DEADLINE} for $25 off your first month and today's price through 2027."),
+    dict(id="I-D", file="12d-intro-last-day", phase=8, brand=True, send="Email D · Thu Dec 31, 9am", build=lambda: final("intro", True),
+         subjects=[f"Last day for {INTRO_CODE}", "Tonight's the night", "Midnight"],
+         preheader=f"Tomorrow unlimited is {NEW_RATE} a month and {INTRO_CODE} is gone."),
+    dict(id="P-A", file="13a-paused", phase=9, send="Email A · Fri Dec 4", build=e13_paused_a,
+         subjects=["Taking a break? Keep your price.", "Your pause, today's price", "Before you come back"],
+         preheader=f"Lock your rate before {DEADLINE}. It starts when your pause ends."),
+    dict(id="P-B", file="13b-paused-reminder", phase=9, send="Email B · Mon Dec 14", build=e13_paused_b,
+         subjects=["Your spot, your price", "Still on pause?", "Come back at today's price"],
+         preheader=f"Nothing is charged until your pause ends. Lock it before {DEADLINE}."),
+    dict(id="P-C", file="13c-paused-final-week", phase=9, send="Email C · Sun Dec 27", build=lambda: final("paused", False),
+         subjects=["5 days to lock your comeback price", "The clock is running", "Before your pause ends"],
+         preheader=f"Lock your rate before {DEADLINE}. Nothing is charged until you're back."),
+    dict(id="P-D", file="13d-paused-last-day", phase=9, send="Email D · Thu Dec 31, 9am", build=lambda: final("paused", True),
+         subjects=["Last day to lock your comeback price", "Tonight's the night", "Midnight"],
+         preheader=f"Tomorrow unlimited is {NEW_RATE} a month."),
+    dict(id="G", file="14-guests", phase=10, send="One email · Tue Dec 8 broadcast", build=e14_guests,
+         subjects=["Make it a habit before prices change", f"Unlimited for {ALL_STUDIO}, locked for 2027", "You've been on the reformer"],
+         preheader=f"On January 1 unlimited goes to {NEW_RATE}. Join before {DEADLINE} and keep {ALL_STUDIO}."),
 ]
 
 MOBILE = """
@@ -736,6 +1025,9 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     manifest = []
     for e in EMAILS:
+        if e["build"] is None:   # reuses an email built above
+            manifest.append({k: e[k] for k in ("id", "file", "phase", "send", "subjects", "preheader")})
+            continue
         html = page(e, e["build"]())
         (OUT / f"{e['file']}.html").write_text(brand(html) if e.get("brand") else html)
         manifest.append({k: e[k] for k in ("id", "file", "phase", "send", "subjects", "preheader")})

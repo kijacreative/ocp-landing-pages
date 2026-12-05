@@ -142,5 +142,209 @@
       "Unlimited for $189, locked through 2027"
     ],
     "preheader": "At two classes a week, unlimited costs less than your pack. Lock today's price before December 31."
+  },
+  {
+    "id": "L-A",
+    "file": "10a-legacy-rate",
+    "phase": 6,
+    "send": "Email A \u00b7 Fri Dec 4",
+    "subjects": [
+      "Your rate is about to change",
+      "Keep the price you have",
+      "Older rates end January 1"
+    ],
+    "preheader": "Choose a plan before December 31 and keep today's price through 2027."
+  },
+  {
+    "id": "L-B",
+    "file": "10b-legacy-do-nothing",
+    "phase": 6,
+    "send": "Email B \u00b7 Mon Dec 14",
+    "subjects": [
+      "Do nothing, pay more",
+      "What January 1 looks like for you",
+      "Two minutes, all of 2027"
+    ],
+    "preheader": "On January 1 unlimited moves to $229. Choose now and keep today's price."
+  },
+  {
+    "id": "L-C",
+    "file": "10c-legacy-final-week",
+    "phase": 6,
+    "send": "Email C \u00b7 Sun Dec 27",
+    "subjects": [
+      "5 days left to lock your rate",
+      "The clock is running",
+      "After December 31, it's gone"
+    ],
+    "preheader": "Choose before December 31 and keep today's price through 2027."
+  },
+  {
+    "id": "L-D",
+    "file": "10d-legacy-last-day",
+    "phase": 6,
+    "send": "Email D \u00b7 Thu Dec 31, 9am",
+    "subjects": [
+      "Last day to lock your rate",
+      "Tonight's the night",
+      "Midnight"
+    ],
+    "preheader": "Tomorrow unlimited is $229 a month."
+  },
+  {
+    "id": "W-A",
+    "file": "11a-winback",
+    "phase": 7,
+    "send": "Email A \u00b7 Fri Dec 4",
+    "subjects": [
+      "Come back before prices change",
+      "Rejoin at $209, locked for 2027",
+      "Your reformer misses you"
+    ],
+    "preheader": "Unlimited goes to $229 on January 1. Come back before December 31 and keep $209."
+  },
+  {
+    "id": "W-B",
+    "file": "11b-winback-2026-prices",
+    "phase": 7,
+    "send": "Email B \u00b7 Mon Dec 14",
+    "subjects": [
+      "2026 prices. All of 2027.",
+      "Still thinking about it?",
+      "The last price you'll see for a while"
+    ],
+    "preheader": "Rejoin before December 31 and your rate holds through next December."
+  },
+  {
+    "id": "W-C",
+    "file": "11c-winback-final-week",
+    "phase": 7,
+    "send": "Email C \u00b7 Sun Dec 27",
+    "subjects": [
+      "5 days to come back at 2026 prices",
+      "The clock is running",
+      "$209 ends December 31"
+    ],
+    "preheader": "Come back before December 31 and keep $209 through 2027."
+  },
+  {
+    "id": "W-D",
+    "file": "11d-winback-last-day",
+    "phase": 7,
+    "send": "Email D \u00b7 Thu Dec 31, 9am",
+    "subjects": [
+      "Last day to come back at 2026 prices",
+      "Tonight's the night",
+      "Midnight"
+    ],
+    "preheader": "Tomorrow unlimited is $229 a month."
+  },
+  {
+    "id": "I-A",
+    "file": "07-intro-offers",
+    "phase": 8,
+    "send": "Email A \u00b7 Fri Dec 4 (same file as 07 above)",
+    "subjects": [
+      "$25 off, and your rate locked for 2027",
+      "UPGRADE25: $25 off your first month",
+      "Liked it? Lock it in before January."
+    ],
+    "preheader": "Use UPGRADE25 for $25 off, and join before December 31 to keep today's price all of 2027."
+  },
+  {
+    "id": "I-B",
+    "file": "12b-intro-first-month",
+    "phase": 8,
+    "send": "Email B \u00b7 Mon Dec 14",
+    "subjects": [
+      "$184 your first month",
+      "UPGRADE25 ends December 31",
+      "You've tried us. Here's the easy way in."
+    ],
+    "preheader": "Use UPGRADE25 for $25 off, then keep $209 through 2027."
+  },
+  {
+    "id": "I-C",
+    "file": "12c-intro-final-week",
+    "phase": 8,
+    "send": "Email C \u00b7 Sun Dec 27",
+    "subjects": [
+      "5 days left for UPGRADE25",
+      "The clock is running",
+      "$25 off ends December 31"
+    ],
+    "preheader": "Join before December 31 for $25 off your first month and today's price through 2027."
+  },
+  {
+    "id": "I-D",
+    "file": "12d-intro-last-day",
+    "phase": 8,
+    "send": "Email D \u00b7 Thu Dec 31, 9am",
+    "subjects": [
+      "Last day for UPGRADE25",
+      "Tonight's the night",
+      "Midnight"
+    ],
+    "preheader": "Tomorrow unlimited is $229 a month and UPGRADE25 is gone."
+  },
+  {
+    "id": "P-A",
+    "file": "13a-paused",
+    "phase": 9,
+    "send": "Email A \u00b7 Fri Dec 4",
+    "subjects": [
+      "Taking a break? Keep your price.",
+      "Your pause, today's price",
+      "Before you come back"
+    ],
+    "preheader": "Lock your rate before December 31. It starts when your pause ends."
+  },
+  {
+    "id": "P-B",
+    "file": "13b-paused-reminder",
+    "phase": 9,
+    "send": "Email B \u00b7 Mon Dec 14",
+    "subjects": [
+      "Your spot, your price",
+      "Still on pause?",
+      "Come back at today's price"
+    ],
+    "preheader": "Nothing is charged until your pause ends. Lock it before December 31."
+  },
+  {
+    "id": "P-C",
+    "file": "13c-paused-final-week",
+    "phase": 9,
+    "send": "Email C \u00b7 Sun Dec 27",
+    "subjects": [
+      "5 days to lock your comeback price",
+      "The clock is running",
+      "Before your pause ends"
+    ],
+    "preheader": "Lock your rate before December 31. Nothing is charged until you're back."
+  },
+  {
+    "id": "P-D",
+    "file": "13d-paused-last-day",
+    "phase": 9,
+    "send": "Email D \u00b7 Thu Dec 31, 9am",
+    "subjects": [
+      "Last day to lock your comeback price",
+      "Tonight's the night",
+      "Midnight"
+    ],
+    "preheader": "Tomorrow unlimited is $229 a month."
+  },
+  {
+    "id": "G",
+    "file": "14-guests",
+    "phase": 10,
+    "send": "One email \u00b7 Tue Dec 8 broadcast",
+    "subjects": [
+      "Make it a habit before prices change",
+      "Unlimited for $209, locked for 2027",
+      "You've been on the reformer"
+    ],
+    "preheader": "On January 1 unlimited goes to $229. Join before December 31 and keep $209."
   }
 ]
