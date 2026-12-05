@@ -176,4 +176,5 @@ The welcome series works the same way: edit `tools/build-welcome-emails.py` (it 
 The rate lock emails work the same way: edit `tools/build-ratelock-emails.py`, then run `python3 tools/build-ratelock-emails.py`.
 The booking emails work the same way: edit `tools/build-booking-emails.py`, then run `python3 tools/build-booking-emails.py` and paste each file into Arketa. The rate lock banner is only built in before Jan 1, 2027, so rebuild and re-paste all three after that date.
 The free class images (`freeclass/img/free-class-1200x1200.jpg`, `freeclass/img/og.jpg`, `emails/img/free-class-1200x600.jpg`) come from `tools/freeclass-image.html`; re-render them with `./tools/render-freeclass-images.sh`.
+The Arketa image for the Happy Birthday Guest Pass (`img/arketa/happy-birthday-free-class.jpg`, 1560x876, plus a 780x438 copy) comes from `tools/birthday-arketa.html`; re-render it with `./tools/render-birthday-arketa.sh`.
 Never rename or delete anything in `/emails/img/` once an email has been sent: inboxes keep loading it.

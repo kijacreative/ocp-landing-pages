@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Source for the Arketa image of the "Happy Birthday Guest Pass" (free birthday class).
+     780x438 like the other Arketa offer images; re-render with tools/render-birthday-arketa.sh. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Khand:wght@600;700&family=Montserrat:wght@600;700&family=Yellowtail&display=block">
+<style>
+:root{--black:#0B0B0B;--cream:#F4EFE6;--gold:#C9A24A;--gold-warm:#E9C977;--pink:#E63995;
+  --foil:linear-gradient(100deg,#8E6B2A 0%,#C9A24A 20%,#FAE19D 45%,#C9A24A 72%,#8E6B2A 100%)}
+*{box-sizing:border-box}
+html,body{margin:0;width:780px;height:438px;overflow:hidden;background:var(--black)}
+.card{position:relative;width:780px;height:438px;overflow:hidden;color:var(--cream);font-family:Montserrat,Arial,sans-serif;isolation:isolate}
+.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 60%;filter:contrast(1.05) saturate(1.05)}
+.shade{position:absolute;inset:0;background:linear-gradient(to right,rgba(11,11,11,.95) 0%,rgba(11,11,11,.84) 42%,rgba(11,11,11,.3) 100%)}
+.frame{position:absolute;inset:20px;border:1px solid rgba(201,162,74,.5)}
+/* confetti: gold flecks and one pink moment */
+.confetti i{position:absolute;display:block;border-radius:1px}
+.copy{position:absolute;left:54px;top:44px;display:flex;flex-direction:column}
+.eyebrow{margin:0;font:700 14px/1.2 Montserrat,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+h1{margin:14px 0 0;font:700 86px/.84 Khand,Impact,sans-serif;letter-spacing:-.01em;text-transform:uppercase}
+h1 .foil{background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent}
+.script{margin:6px 0 0 4px;font:400 50px/1 Yellowtail,cursive;color:var(--pink);text-shadow:0 0 18px rgba(230,57,149,.55);transform:rotate(-4deg);transform-origin:left}
+.meta{margin:16px 0 0;display:flex;align-items:center;gap:12px}
+.pill{font:700 13px/1 Montserrat,sans-serif;letter-spacing:.18em;text-transform:uppercase;background:var(--gold);color:var(--black);padding:9px 12px 8px}
+.meta span{font:600 13px/1.2 Montserrat,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#E4DDD0}
+.logo{position:absolute;right:46px;bottom:42px;width:78px;height:78px}
+</style>
+</head>
+<body>
+<div class="card">
+  <img class="photo" src="../blackfriday/media/ocp-greenville-84.jpg" alt="">
+  <div class="shade"></div>
+  <div class="confetti" aria-hidden="true">
+    <i style="left:452px;top:48px;width:10px;height:4px;background:#C9A24A;transform:rotate(28deg)"></i>
+    <i style="left:500px;top:84px;width:6px;height:6px;background:#E9C977;border-radius:50%"></i>
+    <i style="left:548px;top:40px;width:12px;height:4px;background:#E63995;transform:rotate(-34deg)"></i>
+    <i style="left:604px;top:72px;width:9px;height:4px;background:#C9A24A;transform:rotate(62deg)"></i>
+    <i style="left:652px;top:46px;width:6px;height:6px;background:#F4EFE6;border-radius:50%;opacity:.85"></i>
+    <i style="left:700px;top:96px;width:11px;height:4px;background:#E9C977;transform:rotate(-18deg)"></i>
+    <i style="left:476px;top:126px;width:5px;height:5px;background:#E63995;border-radius:50%"></i>
+    <i style="left:582px;top:132px;width:10px;height:3px;background:#F4EFE6;transform:rotate(40deg);opacity:.8"></i>
+    <i style="left:676px;top:150px;width:7px;height:7px;background:#C9A24A;border-radius:50%"></i>
+    <i style="left:430px;top:178px;width:9px;height:3px;background:#E9C977;transform:rotate(-55deg)"></i>
+  </div>
+  <div class="frame"></div>
+  <div class="copy">
+    <p class="eyebrow">HBD · On us</p>
+    <h1>Happy<br><span class="foil">birthday.</span></h1>
+    <p class="script">a free class</p>
+    <div class="meta"><span class="pill">1 class</span><span>Valid 7 days · Any studio</span></div>
+  </div>
+  <img class="logo" src="../emails/img/ocp-logo-emails.png" alt="Oak Cliff Pilates">
+</div>
+</body>
+</html>
