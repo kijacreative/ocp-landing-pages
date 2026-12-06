@@ -66,24 +66,48 @@ OCP: UPGRADE25 and today's prices end tonight at 11:59, {{clientFirstName}}. Joi
 
 ## Paused members (automation 5)
 
-**Tue Dec 8** (138 characters)
+**Tue Dec 8** (134 characters)
 
 ```text
-OCP: Hi {{clientFirstName}}, prices change Jan 1. Reply LOCK and we'll lock today's rate to start when your pause ends. No charge till you're back.
+OCP: Hi {{clientFirstName}}, your membership is paused. Reply KEEP by Dec 31 to lock your rate for 2027. If not, it restarts at the 2027 price.
 ```
 
-**Mon Dec 21** (109 characters)
+**Mon Dec 21** (119 characters)
 
 ```text
-OCP: Want to come back at today's price? Reply LOCK by Dec 31 and we'll set it to start when your pause ends.
+OCP: Reminder: reply KEEP before Dec 31 to lock your rate for when you're back. Nothing is charged while you're paused.
 ```
 
-**Thu Dec 31, 4pm** (93 characters)
+**Thu Dec 31, 4pm** (82 characters)
 
 ```text
-OCP: Last day, {{clientFirstName}}. Reply LOCK by 11:59 tonight to come back at today's price in 2027.
+OCP: Last day, {{clientFirstName}}. Reply KEEP by 11:59 tonight to lock your rate for 2027.
 ```
 
-## Paused members: LOCK replies
+## Keep $209 members (automation 6)
 
-Replies land in Arketa's two-way texting inbox. When someone replies LOCK, the front desk sets up their chosen plan at today's price to start the day their pause ends, then adds the **Ratelock** tag so the series stops. If they don't say which plan, reply: "Got it! All-Studio Unlimited ($209) or Home Studio Unlimited ($189)?"
+**Tue Dec 8** (124 characters)
+
+```text
+OCP: Hi {{clientFirstName}}, you're on unlimited at $209. Reply KEEP by Dec 31 to keep $209 through 2027. If not, it's $229 on Jan 1.
+```
+
+**Mon Dec 21** (112 characters)
+
+```text
+OCP: Still want $209 in 2027? Reply KEEP before Dec 31. Nothing is charged and your billing date stays the same.
+```
+
+**Thu Dec 31, 4pm** (96 characters)
+
+```text
+OCP: Last day, {{clientFirstName}}. Reply KEEP by 11:59 tonight to keep $209 in 2027. Tomorrow it's $229.
+```
+
+## KEEP replies (paused and $209 members)
+
+Replies land in Arketa's two-way texting inbox, and the confirm buttons in the emails send a filled-in email to kiel@oakcliffpilates.com. For each KEEP reply or email:
+
+1. Add the **Ratelock** tag. That stops the rest of the series.
+2. Note the rate on the client's profile so it carries into 2027.
+3. Optional reply: "You're all set! Your rate is locked through 2027."

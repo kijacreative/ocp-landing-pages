@@ -72,8 +72,9 @@ fetch('emails.json').then(function (r) { return r.json(); }).then(function (emai
     6: ['Dec series · Older-rate members', 'Automation. Active members paying less than today\'s prices. Stops when tagged Ratelock.'],
     7: ['Dec series · Cancelled members', 'Automation. Win-back at 2026 prices. Stops when tagged Ratelock.'],
     8: ['Dec series · Intro offers', 'Automation. Intro offer clients with no membership, UPGRADE25. Stops when tagged Ratelock.'],
-    9: ['Dec series · Paused members', 'Automation. Lock now, start when the pause ends. Stops when tagged Ratelock.'],
-    10: ['Guests, ClassPass, free class, events', 'One broadcast. Clients with no membership and no purchases.']
+    9: ['Dec series · Paused members', 'Automation. Confirm to lock their rate (tap or reply KEEP). Stops when tagged Ratelock.'],
+    10: ['Guests, ClassPass, free class, events', 'One broadcast. Clients with no membership and no purchases.'],
+    11: ['Dec series · Keep $209', 'Automation. $209 members who joined before November 1 confirm to keep $209 (tap or reply KEEP). Stops when tagged Ratelock.']
   };
   var list = document.getElementById('list');
   var esc = function (s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; };

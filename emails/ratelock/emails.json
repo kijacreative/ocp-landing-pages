@@ -147,7 +147,7 @@
     "id": "L-A",
     "file": "10a-legacy-rate",
     "phase": 6,
-    "send": "Email A \u00b7 Fri Dec 4",
+    "send": "Sun Dec 6",
     "subjects": [
       "Your rate is about to change",
       "Keep the price you have",
@@ -159,7 +159,7 @@
     "id": "L-B",
     "file": "10b-legacy-do-nothing",
     "phase": 6,
-    "send": "Email B \u00b7 Mon Dec 14",
+    "send": "Sun Dec 13",
     "subjects": [
       "Do nothing, pay more",
       "What January 1 looks like for you",
@@ -171,9 +171,9 @@
     "id": "L-C",
     "file": "10c-legacy-final-week",
     "phase": 6,
-    "send": "Email C \u00b7 Sun Dec 27",
+    "send": "Sun Dec 20",
     "subjects": [
-      "5 days left to lock your rate",
+      "12 days left to lock your rate",
       "The clock is running",
       "After December 31, it's gone"
     ],
@@ -183,7 +183,7 @@
     "id": "L-D",
     "file": "10d-legacy-last-day",
     "phase": 6,
-    "send": "Email D \u00b7 Thu Dec 31, 9am",
+    "send": "Thu Dec 31, 9am",
     "subjects": [
       "Last day to lock your rate",
       "Tonight's the night",
@@ -293,11 +293,11 @@
     "phase": 9,
     "send": "Email A \u00b7 Fri Dec 4",
     "subjects": [
-      "Taking a break? Keep your price.",
-      "Your pause, today's price",
-      "Before you come back"
+      "Taking a break? Confirm your rate.",
+      "One thing before you come back",
+      "Confirm your 2027 rate"
     ],
-    "preheader": "Lock your rate before December 31. It starts when your pause ends."
+    "preheader": "Confirm before December 31 and your rate is locked through 2027. Nothing is charged while you're paused."
   },
   {
     "id": "P-B",
@@ -305,11 +305,11 @@
     "phase": 9,
     "send": "Email B \u00b7 Mon Dec 14",
     "subjects": [
-      "Your spot, your price",
+      "One tap keeps your rate",
       "Still on pause?",
-      "Come back at today's price"
+      "Have you confirmed your rate?"
     ],
-    "preheader": "Nothing is charged until your pause ends. Lock it before December 31."
+    "preheader": "Confirm before December 31. Nothing is charged while you're paused."
   },
   {
     "id": "P-C",
@@ -317,11 +317,11 @@
     "phase": 9,
     "send": "Email C \u00b7 Sun Dec 27",
     "subjects": [
-      "5 days to lock your comeback price",
+      "5 days to confirm your rate",
       "The clock is running",
-      "Before your pause ends"
+      "Confirm your 2027 rate"
     ],
-    "preheader": "Lock your rate before December 31. Nothing is charged until you're back."
+    "preheader": "Confirm before December 31. Nothing is charged while you're paused."
   },
   {
     "id": "P-D",
@@ -329,7 +329,7 @@
     "phase": 9,
     "send": "Email D \u00b7 Thu Dec 31, 9am",
     "subjects": [
-      "Last day to lock your comeback price",
+      "Last day to confirm your rate",
       "Tonight's the night",
       "Midnight"
     ],
@@ -346,5 +346,53 @@
       "You've been on the reformer"
     ],
     "preheader": "On January 1 unlimited goes to $229. Join before December 31 and keep $209."
+  },
+  {
+    "id": "K-A",
+    "file": "15a-keep-209",
+    "phase": 11,
+    "send": "Email A \u00b7 as soon as enrolled",
+    "subjects": [
+      "Keep $209. One tap.",
+      "Confirm your $209 for 2027",
+      "Unlimited goes to $229 unless you confirm"
+    ],
+    "preheader": "Confirm before December 31 and keep $209 through 2027. Nothing is charged today."
+  },
+  {
+    "id": "K-B",
+    "file": "15b-keep-209-reminder",
+    "phase": 11,
+    "send": "Email B \u00b7 Mon Dec 14",
+    "subjects": [
+      "Don't let $209 slip",
+      "Have you confirmed?",
+      "We haven't heard from you yet"
+    ],
+    "preheader": "Confirm before December 31 or your membership moves to $229 on January 1."
+  },
+  {
+    "id": "K-C",
+    "file": "15c-keep-209-final-week",
+    "phase": 11,
+    "send": "Email C \u00b7 Sun Dec 27",
+    "subjects": [
+      "5 days left to keep $209",
+      "The clock is running",
+      "$229 starts January 1"
+    ],
+    "preheader": "Confirm before December 31 and keep $209 through 2027."
+  },
+  {
+    "id": "K-D",
+    "file": "15d-keep-209-last-day",
+    "phase": 11,
+    "send": "Email D \u00b7 Thu Dec 31, 9am",
+    "subjects": [
+      "Last day to keep $209",
+      "Tonight's the night",
+      "Midnight"
+    ],
+    "preheader": "Tomorrow your membership moves to $229 unless you confirm."
   }
 ]
