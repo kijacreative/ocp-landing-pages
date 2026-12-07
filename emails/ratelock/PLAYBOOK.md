@@ -50,6 +50,7 @@ Every audience automation uses the same steps. Email A sends when you enroll. Se
 - Turn on **Restrict communication actions to specific hours** (9 AM to 7 PM).
 - Enroll everyone at the same time. Email C's subjects say "5 days left" and Email D's say "Last day," so someone enrolled late would get them on the wrong day. Don't turn on re-enroll for these four.
 - **Older-rate (10a to 10d) runs on its own dates:** Email A Sun Dec 6, B Sun Dec 13, C Sun Dec 20, D Thu Dec 31 at 9 AM. Its countdown images are fixed to those days (26, 19 and 12 days left, then "Last day"), so send each one on its date. Delays: 7 days, 7 days, 11 days.
+- **Cancelled (11a to 11d):** Email 11a and Text 1 both go out Mon Dec 7. Skip the Dec 8 text step for this group. Email 11b sends Sun Dec 13 (6 days after 11a). Their countdowns are fixed at 25 and 19 days left.
 - In the other automations, the countdown image is live. It shows the right number of days on the day it's opened, so it's never wrong even if a send slips.
 
 ## Who goes in which automation

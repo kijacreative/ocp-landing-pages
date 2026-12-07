@@ -744,7 +744,7 @@ def e11_winback_a():
                       f"{DEADLINE} and you get today's price, {ALL_STUDIO}, locked through December 31, 2027.")
                   + p("Same trainers, same playlists, a spot with your name on it.", mb=0)
                   + button(f"Come back at {ALL_STUDIO}", ALL_STUDIO_URL, mt=24), 52, 0)
-            + spacer(36) + live_countdown(PLANS) + spacer(44)
+            + spacer(36) + live_countdown(PLANS, 25) + spacer(44)
             + row(display("Pick up where you left off", 40, 34, INK, 10, "h2", ".95")
                   + p("Every plan comes with:", 16, MUTED, 10)
                   + perks(MUTED).replace(f"color:{ACCENT}\">&mdash;", f"color:{INK}\">&mdash;")
@@ -761,7 +761,7 @@ def e11_winback_b():
                   + p(f"{NAME}, this is the last price you'll see for a while. Rejoin before {DEADLINE} and your rate "
                       "holds through next December, no matter what changes in between.")
                   + button(a["cta"], PLANS, mt=16), 52, 0)
-            + spacer(36) + live_countdown(PLANS) + spacer(44)
+            + spacer(36) + live_countdown(PLANS, 19) + spacer(44)
             + row(display("What you'd lock", 40, 34, INK, 8, "h2", ".95")
                   + p("Today's price next to January 1.", 16, MUTED, 16)
                   + january_table(MONTHLY_ROWS[:2], "Teacher, nurse and other discounts still take $10 off monthly plans.")
@@ -990,10 +990,10 @@ EMAILS = [
     dict(id="L-D", file="10d-legacy-last-day", phase=6, send="Thu Dec 31, 9am", build=lambda: final("legacy", True, 1),
          subjects=["Last day to lock your rate", "Tonight's the night", "Midnight"],
          preheader=f"Tomorrow unlimited is {NEW_RATE} a month."),
-    dict(id="W-A", file="11a-winback", phase=7, send="Email A · Fri Dec 4", build=e11_winback_a,
+    dict(id="W-A", file="11a-winback", phase=7, send="Mon Dec 7", build=e11_winback_a,
          subjects=["Come back before prices change", f"Rejoin at {ALL_STUDIO}, locked for 2027", "Your reformer misses you"],
          preheader=f"Unlimited goes to {NEW_RATE} on January 1. Come back before {DEADLINE} and keep {ALL_STUDIO}."),
-    dict(id="W-B", file="11b-winback-2026-prices", phase=7, send="Email B · Mon Dec 14", build=e11_winback_b,
+    dict(id="W-B", file="11b-winback-2026-prices", phase=7, send="Sun Dec 13", build=e11_winback_b,
          subjects=["2026 prices. All of 2027.", "Still thinking about it?", "The last price you'll see for a while"],
          preheader=f"Rejoin before {DEADLINE} and your rate holds through next December."),
     dict(id="W-C", file="11c-winback-final-week", phase=7, send="Email C · Sun Dec 27", build=lambda: final("winback", False),

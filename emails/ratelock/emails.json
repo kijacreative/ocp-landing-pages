@@ -195,7 +195,7 @@
     "id": "W-A",
     "file": "11a-winback",
     "phase": 7,
-    "send": "Email A \u00b7 Fri Dec 4",
+    "send": "Mon Dec 7",
     "subjects": [
       "Come back before prices change",
       "Rejoin at $209, locked for 2027",
@@ -207,7 +207,7 @@
     "id": "W-B",
     "file": "11b-winback-2026-prices",
     "phase": 7,
-    "send": "Email B \u00b7 Mon Dec 14",
+    "send": "Sun Dec 13",
     "subjects": [
       "2026 prices. All of 2027.",
       "Still thinking about it?",

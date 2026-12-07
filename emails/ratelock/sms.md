@@ -26,22 +26,24 @@ OCP: Last call, {{clientFirstName}}. Rate lock ends tonight at 11:59. Tomorrow u
 
 ## Cancelled members (automation 3)
 
-**Tue Dec 8** (133 characters)
+Sent the same day as Email 11a, so there's no Tuesday text for this group. The day counts match each send date.
+
+**Mon Dec 7, with Email 11a** (129 characters with a 9-letter first name)
 
 ```text
-OCP: Hi {{clientFirstName}}, we miss you. Come back before Dec 31 and keep $209 unlimited through all of 2027: lp.oakcliffpilates.com/ratelock
+OCP: Hi {{clientFirstName}}, we miss you! 25 days left to come back at $209 unlimited, locked through 2027: lp.oakcliffpilates.com/ratelock
 ```
 
-**Mon Dec 21** (122 characters)
+**Mon Dec 21** (124 characters with a 9-letter first name)
 
 ```text
-OCP: Rejoin at 2026 prices before Dec 31. Unlimited is $229 on Jan 1. Your spot's waiting: lp.oakcliffpilates.com/ratelock
+OCP: 11 days left to rejoin at 2026 prices. Unlimited is $229 on Jan 1. Your spot's waiting: lp.oakcliffpilates.com/ratelock
 ```
 
-**Thu Dec 31, 4pm** (115 characters)
+**Thu Dec 31, 4pm** (122 characters with a 9-letter first name)
 
 ```text
-OCP: Tonight's the last night to come back at $209, locked for 2027. Ends 11:59 PM: lp.oakcliffpilates.com/ratelock
+OCP: Last day! Come back at $209 unlimited, locked for all of 2027. Ends 11:59 PM tonight: lp.oakcliffpilates.com/ratelock
 ```
 
 ## Intro offers (automation 4)
