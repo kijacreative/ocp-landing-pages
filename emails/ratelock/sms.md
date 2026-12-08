@@ -1,6 +1,6 @@
 # Rate Lock December texts
 
-Paste these into the SMS steps of each automation. Every text is plain GSM characters (straight apostrophes, no emoji or dashes), so it bills as one segment up to 160 characters. Lengths below assume a 10-letter first name. Arketa adds its own opt-out handling: a STOP reply blocks all texts to that person, so keep these to three per person.
+Paste these into the SMS steps of each automation. Every text is plain GSM characters (straight apostrophes, no emoji or dashes), so it bills as one segment up to 160 characters. Lengths below assume a 10-letter first name. Arketa adds its own opt-out handling: a STOP reply blocks all texts to that person, so keep these to four per person.
 
 Before every text step the automation checks the **Ratelock** tag and stops if it's there.
 
@@ -48,39 +48,55 @@ OCP: Last day! Come back at $209 unlimited, locked for all of 2027. Ends 11:59 P
 
 ## Intro offers (automation 4)
 
-**Tue Dec 8** (145 characters)
+One text on each email day. The day counts match each send date.
+
+**Mon Dec 7, with Email A** (149 characters with a 9-letter first name)
 
 ```text
-OCP: Hi {{clientFirstName}}, code UPGRADE25 takes $25 off your first month. Join by Dec 31 to keep today's price in 2027: lp.oakcliffpilates.com/upgrade25
+OCP: Hi {{clientFirstName}}, 25 days left! Code UPGRADE25 takes $25 off your first month, and today's price holds all of 2027: lp.oakcliffpilates.com/upgrade25
 ```
 
-**Mon Dec 21** (131 characters)
+**Sun Dec 13, with Email B** (135 characters with a 9-letter first name)
 
 ```text
-OCP: $184 your first month of unlimited with UPGRADE25, then $209 locked all of 2027. Ends Dec 31: lp.oakcliffpilates.com/upgrade25
+OCP: 19 days left for UPGRADE25. Your first month of unlimited is $184, then $209 locked through 2027: lp.oakcliffpilates.com/upgrade25
 ```
 
-**Thu Dec 31, 4pm** (110 characters)
+**Sun Dec 20, with Email C** (128 characters with a 9-letter first name)
 
 ```text
-OCP: UPGRADE25 and today's prices end tonight at 11:59, {{clientFirstName}}. Join now: lp.oakcliffpilates.com/upgrade25
+OCP: 12 days left, {{clientFirstName}}. UPGRADE25 and 2026 prices end Dec 31. Unlimited is $229 on Jan 1: lp.oakcliffpilates.com/upgrade25
+```
+
+**Thu Dec 31, 4pm** (119 characters with a 9-letter first name)
+
+```text
+OCP: Last day! UPGRADE25 and today's prices end tonight at 11:59, {{clientFirstName}}. Join now: lp.oakcliffpilates.com/upgrade25
 ```
 
 ## Paused members (automation 5)
 
-**Tue Dec 8** (134 characters)
+One text on each email day. The day counts match each send date.
+
+**Mon Dec 7, with Email A** (135 characters with a 9-letter first name)
 
 ```text
-OCP: Hi {{clientFirstName}}, your membership is paused. Reply KEEP by Dec 31 to lock your rate for 2027. If not, it restarts at the 2027 price.
+OCP: Hi {{clientFirstName}}, 25 days left to lock your rate for 2027 while you're paused. Reply KEEP by Dec 31, or it restarts at the 2027 price.
 ```
 
-**Mon Dec 21** (119 characters)
+**Sun Dec 13, with Email B** (109 characters with a 9-letter first name)
 
 ```text
-OCP: Reminder: reply KEEP before Dec 31 to lock your rate for when you're back. Nothing is charged while you're paused.
+OCP: 19 days left. Reply KEEP to lock your rate for when you're back. Nothing is charged while you're paused.
 ```
 
-**Thu Dec 31, 4pm** (82 characters)
+**Sun Dec 20, with Email C** (116 characters with a 9-letter first name)
+
+```text
+OCP: 12 days left, {{clientFirstName}}. Reply KEEP before Dec 31 to lock your rate for 2027, or it restarts at the 2027 price.
+```
+
+**Thu Dec 31, 4pm** (81 characters with a 9-letter first name)
 
 ```text
 OCP: Last day, {{clientFirstName}}. Reply KEEP by 11:59 tonight to lock your rate for 2027.
@@ -88,19 +104,27 @@ OCP: Last day, {{clientFirstName}}. Reply KEEP by 11:59 tonight to lock your rat
 
 ## Keep $209 members (automation 6)
 
-**Tue Dec 8** (124 characters)
+One text on each email day. The day counts match each send date.
+
+**Mon Dec 7, with Email A** (126 characters with a 9-letter first name)
 
 ```text
-OCP: Hi {{clientFirstName}}, you're on unlimited at $209. Reply KEEP by Dec 31 to keep $209 through 2027. If not, it's $229 on Jan 1.
+OCP: Hi {{clientFirstName}}, you're on unlimited at $209. 25 days left to keep it for 2027. Reply KEEP by Dec 31, or it's $229 on Jan 1.
 ```
 
-**Mon Dec 21** (112 characters)
+**Sun Dec 13, with Email B** (108 characters with a 9-letter first name)
 
 ```text
-OCP: Still want $209 in 2027? Reply KEEP before Dec 31. Nothing is charged and your billing date stays the same.
+OCP: 19 days left to keep $209 in 2027. Reply KEEP. Nothing is charged and your billing date stays the same.
 ```
 
-**Thu Dec 31, 4pm** (96 characters)
+**Sun Dec 20, with Email C** (109 characters with a 9-letter first name)
+
+```text
+OCP: 12 days left, {{clientFirstName}}. Reply KEEP before Dec 31 to keep $209 through 2027. If not, it's $229 on Jan 1.
+```
+
+**Thu Dec 31, 4pm** (95 characters with a 9-letter first name)
 
 ```text
 OCP: Last day, {{clientFirstName}}. Reply KEEP by 11:59 tonight to keep $209 in 2027. Tomorrow it's $229.

@@ -243,7 +243,7 @@
     "id": "I-A",
     "file": "07-intro-offers",
     "phase": 8,
-    "send": "Email A \u00b7 Fri Dec 4 (same file as 07 above)",
+    "send": "Mon Dec 7 (same file as 07 above)",
     "subjects": [
       "$25 off, and your rate locked for 2027",
       "UPGRADE25: $25 off your first month",
@@ -255,7 +255,7 @@
     "id": "I-B",
     "file": "12b-intro-first-month",
     "phase": 8,
-    "send": "Email B \u00b7 Mon Dec 14",
+    "send": "Sun Dec 13",
     "subjects": [
       "$184 your first month",
       "UPGRADE25 ends December 31",
@@ -267,9 +267,9 @@
     "id": "I-C",
     "file": "12c-intro-final-week",
     "phase": 8,
-    "send": "Email C \u00b7 Sun Dec 27",
+    "send": "Sun Dec 20",
     "subjects": [
-      "5 days left for UPGRADE25",
+      "12 days left for UPGRADE25",
       "The clock is running",
       "$25 off ends December 31"
     ],
@@ -279,7 +279,7 @@
     "id": "I-D",
     "file": "12d-intro-last-day",
     "phase": 8,
-    "send": "Email D \u00b7 Thu Dec 31, 9am",
+    "send": "Thu Dec 31, 9am",
     "subjects": [
       "Last day for UPGRADE25",
       "Tonight's the night",
@@ -291,7 +291,7 @@
     "id": "P-A",
     "file": "13a-paused",
     "phase": 9,
-    "send": "Email A \u00b7 Fri Dec 4",
+    "send": "Mon Dec 7",
     "subjects": [
       "Taking a break? Confirm your rate.",
       "One thing before you come back",
@@ -303,7 +303,7 @@
     "id": "P-B",
     "file": "13b-paused-reminder",
     "phase": 9,
-    "send": "Email B \u00b7 Mon Dec 14",
+    "send": "Sun Dec 13",
     "subjects": [
       "One tap keeps your rate",
       "Still on pause?",
@@ -315,9 +315,9 @@
     "id": "P-C",
     "file": "13c-paused-final-week",
     "phase": 9,
-    "send": "Email C \u00b7 Sun Dec 27",
+    "send": "Sun Dec 20",
     "subjects": [
-      "5 days to confirm your rate",
+      "12 days to confirm your rate",
       "The clock is running",
       "Confirm your 2027 rate"
     ],
@@ -327,7 +327,7 @@
     "id": "P-D",
     "file": "13d-paused-last-day",
     "phase": 9,
-    "send": "Email D \u00b7 Thu Dec 31, 9am",
+    "send": "Thu Dec 31, 9am",
     "subjects": [
       "Last day to confirm your rate",
       "Tonight's the night",
@@ -351,7 +351,7 @@
     "id": "K-A",
     "file": "15a-keep-209",
     "phase": 11,
-    "send": "Email A \u00b7 as soon as enrolled",
+    "send": "Mon Dec 7",
     "subjects": [
       "Keep $209. One tap.",
       "Confirm your $209 for 2027",
@@ -363,7 +363,7 @@
     "id": "K-B",
     "file": "15b-keep-209-reminder",
     "phase": 11,
-    "send": "Email B \u00b7 Mon Dec 14",
+    "send": "Sun Dec 13",
     "subjects": [
       "Don't let $209 slip",
       "Have you confirmed?",
@@ -375,9 +375,9 @@
     "id": "K-C",
     "file": "15c-keep-209-final-week",
     "phase": 11,
-    "send": "Email C \u00b7 Sun Dec 27",
+    "send": "Sun Dec 20",
     "subjects": [
-      "5 days left to keep $209",
+      "12 days left to keep $209",
       "The clock is running",
       "$229 starts January 1"
     ],
@@ -387,7 +387,7 @@
     "id": "K-D",
     "file": "15d-keep-209-last-day",
     "phase": 11,
-    "send": "Email D \u00b7 Thu Dec 31, 9am",
+    "send": "Thu Dec 31, 9am",
     "subjects": [
       "Last day to keep $209",
       "Tonight's the night",

@@ -781,7 +781,7 @@ def e12_intro_b():
                       f"{DEADLINE}, use {strong(INTRO_CODE)} at checkout, and your first month is $184. After that it's "
                       f"{ALL_STUDIO}, locked through all of 2027.")
                   + button(a["cta"], UPGRADE_PAGE, mt=16), 52, 0)
-            + spacer(36) + live_countdown(UPGRADE_PAGE) + spacer(44)
+            + spacer(36) + live_countdown(UPGRADE_PAGE, 19) + spacer(44)
             + row(display("Or pick a home studio", 40, 34, INK, 8, "h2", ".95")
                   + p(f"Home Studio Unlimited is {HOME_STUDIO} a month, so $164 your first month with {INTRO_CODE}. "
                       "Unlimited classes at the studio you go to most.", 16, MUTED, 0)
@@ -805,7 +805,7 @@ def e13_paused_a():
                       "restarts at the 2027 price when your pause ends.")
                   + p("Nothing is charged while you're paused, and your pause dates don't change.", mb=0)
                   + button(a["cta"], a["href"], mt=24) + how_to_confirm(), 52, 0)
-            + spacer(36) + live_countdown(a["href"]) + spacer(44)
+            + spacer(36) + live_countdown(a["href"], 25) + spacer(44)
             + row(display("What January 1 changes", 40, 34, INK, 8, "h2", ".95")
                   + p("Today's price next to the 2027 price.", 16, MUTED, 16)
                   + january_table(MONTHLY_ROWS)
@@ -821,7 +821,7 @@ def e13_paused_b():
                   + p(f"{NAME}, quick reminder: confirm before {DEADLINE} and you come back at your locked rate, not "
                       "the 2027 price. Nothing is charged while you're paused.")
                   + button(a["cta"], a["href"], mt=16) + how_to_confirm(), 52, 0)
-            + spacer(36) + live_countdown(a["href"]) + spacer(48)
+            + spacer(36) + live_countdown(a["href"], 19) + spacer(48)
             + footer(a["reason"]))
 
 
@@ -835,7 +835,7 @@ def e15_keep_a():
                       "December 31, 2027.")
                   + p("Nothing else changes: same card, same billing date, nothing charged today.", mb=0)
                   + button(a["cta"], a["href"], mt=24) + how_to_confirm(), 52, 0)
-            + spacer(36) + live_countdown(a["href"]) + spacer(44)
+            + spacer(36) + live_countdown(a["href"], 25) + spacer(44)
             + row(price_shift() + p(f"That's {strong('$240 back in your pocket')} over 2027.", 15, SUB, 0)
                   .replace("margin:0 0 0px", "margin:16px 0 0"), 0, 0)
             + spacer(48)
@@ -854,7 +854,7 @@ def e15_keep_b():
                   + p(f"{NAME}, we haven't heard from you yet. Confirm before {DEADLINE} and you keep {ALL_STUDIO} a month "
                       f"through all of 2027. If you don't, your membership moves to {NEW_RATE} on January 1.")
                   + button(a["cta"], a["href"], mt=16) + how_to_confirm(), 52, 0)
-            + spacer(36) + live_countdown(a["href"]) + spacer(44)
+            + spacer(36) + live_countdown(a["href"], 19) + spacer(44)
             + row(faq([
                 ("Why do I have to confirm?",
                  f"On January 1 every All-Studio membership moves to {NEW_RATE} unless the member tells us to keep {ALL_STUDIO}. "
@@ -920,7 +920,7 @@ def e14_guests():
 # ── Main brand restyle (black, gold, Khand + Montserrat) ─────────────────
 # The rate lock series uses the /ratelock page's orange and Anton. Emails flagged brand=True
 # get the main Oak Cliff Pilates palette instead, matching /upgrade25.
-BRAND_SWAP = {COUNTDOWN: COUNTDOWN + "?style=gold", ACCENT: "#C9A24A", INK: "#0B0B0B", RULE: "#40351D", MUTED: "#57534A",
+BRAND_SWAP = {COUNTDOWN: COUNTDOWN + "?style=gold", COUNTDOWN_FRAMES + "/rl-": COUNTDOWN_FRAMES + "/rlg-", ACCENT: "#C9A24A", INK: "#0B0B0B", RULE: "#40351D", MUTED: "#57534A",
               FD: "Khand,'Arial Narrow',Arial,sans-serif",
               FB: "Montserrat,'Helvetica Neue',Helvetica,Arial,sans-serif",
               "family=Anton&family=Archivo:wght@400;600;700": "family=Khand:wght@600;700&family=Montserrat:wght@400;600;700"}
@@ -1002,44 +1002,44 @@ EMAILS = [
     dict(id="W-D", file="11d-winback-last-day", phase=7, send="Email D · Thu Dec 31, 9am", build=lambda: final("winback", True, 1),
          subjects=["Last day to come back at 2026 prices", "Tonight's the night", "Midnight"],
          preheader=f"Tomorrow unlimited is {NEW_RATE} a month."),
-    dict(id="I-A", file="07-intro-offers", phase=8, send="Email A · Fri Dec 4 (same file as 07 above)", build=None,
+    dict(id="I-A", file="07-intro-offers", phase=8, send="Mon Dec 7 (same file as 07 above)", build=None,
          subjects=["$25 off, and your rate locked for 2027", f"{INTRO_CODE}: $25 off your first month",
                    "Liked it? Lock it in before January."],
          preheader=f"Use {INTRO_CODE} for $25 off, and join before {DEADLINE} to keep today's price all of 2027."),
-    dict(id="I-B", file="12b-intro-first-month", phase=8, brand=True, send="Email B · Mon Dec 14", build=e12_intro_b,
+    dict(id="I-B", file="12b-intro-first-month", phase=8, brand=True, send="Sun Dec 13", build=e12_intro_b,
          subjects=[f"$184 your first month", f"{INTRO_CODE} ends December 31", "You've tried us. Here's the easy way in."],
          preheader=f"Use {INTRO_CODE} for $25 off, then keep {ALL_STUDIO} through 2027."),
-    dict(id="I-C", file="12c-intro-final-week", phase=8, brand=True, send="Email C · Sun Dec 27", build=lambda: final("intro", False),
-         subjects=[f"5 days left for {INTRO_CODE}", "The clock is running", "$25 off ends December 31"],
+    dict(id="I-C", file="12c-intro-final-week", phase=8, brand=True, send="Sun Dec 20", build=lambda: final("intro", False, 12),
+         subjects=[f"12 days left for {INTRO_CODE}", "The clock is running", "$25 off ends December 31"],
          preheader=f"Join before {DEADLINE} for $25 off your first month and today's price through 2027."),
-    dict(id="I-D", file="12d-intro-last-day", phase=8, brand=True, send="Email D · Thu Dec 31, 9am", build=lambda: final("intro", True),
+    dict(id="I-D", file="12d-intro-last-day", phase=8, brand=True, send="Thu Dec 31, 9am", build=lambda: final("intro", True, 1),
          subjects=[f"Last day for {INTRO_CODE}", "Tonight's the night", "Midnight"],
          preheader=f"Tomorrow unlimited is {NEW_RATE} a month and {INTRO_CODE} is gone."),
-    dict(id="P-A", file="13a-paused", phase=9, send="Email A · Fri Dec 4", build=e13_paused_a,
+    dict(id="P-A", file="13a-paused", phase=9, send="Mon Dec 7", build=e13_paused_a,
          subjects=["Taking a break? Confirm your rate.", "One thing before you come back", "Confirm your 2027 rate"],
          preheader=f"Confirm before {DEADLINE} and your rate is locked through 2027. Nothing is charged while you're paused."),
-    dict(id="P-B", file="13b-paused-reminder", phase=9, send="Email B · Mon Dec 14", build=e13_paused_b,
+    dict(id="P-B", file="13b-paused-reminder", phase=9, send="Sun Dec 13", build=e13_paused_b,
          subjects=["One tap keeps your rate", "Still on pause?", "Have you confirmed your rate?"],
          preheader=f"Confirm before {DEADLINE}. Nothing is charged while you're paused."),
-    dict(id="P-C", file="13c-paused-final-week", phase=9, send="Email C · Sun Dec 27", build=lambda: final("paused", False),
-         subjects=["5 days to confirm your rate", "The clock is running", "Confirm your 2027 rate"],
+    dict(id="P-C", file="13c-paused-final-week", phase=9, send="Sun Dec 20", build=lambda: final("paused", False, 12),
+         subjects=["12 days to confirm your rate", "The clock is running", "Confirm your 2027 rate"],
          preheader=f"Confirm before {DEADLINE}. Nothing is charged while you're paused."),
-    dict(id="P-D", file="13d-paused-last-day", phase=9, send="Email D · Thu Dec 31, 9am", build=lambda: final("paused", True),
+    dict(id="P-D", file="13d-paused-last-day", phase=9, send="Thu Dec 31, 9am", build=lambda: final("paused", True, 1),
          subjects=["Last day to confirm your rate", "Tonight's the night", "Midnight"],
          preheader=f"Tomorrow unlimited is {NEW_RATE} a month."),
     dict(id="G", file="14-guests", phase=10, send="One email · Tue Dec 8 broadcast", build=e14_guests,
          subjects=["Make it a habit before prices change", f"Unlimited for {ALL_STUDIO}, locked for 2027", "You've been on the reformer"],
          preheader=f"On January 1 unlimited goes to {NEW_RATE}. Join before {DEADLINE} and keep {ALL_STUDIO}."),
-    dict(id="K-A", file="15a-keep-209", phase=11, send="Email A · as soon as enrolled", build=e15_keep_a,
+    dict(id="K-A", file="15a-keep-209", phase=11, send="Mon Dec 7", build=e15_keep_a,
          subjects=[f"Keep {ALL_STUDIO}. One tap.", f"Confirm your {ALL_STUDIO} for 2027", f"Unlimited goes to {NEW_RATE} unless you confirm"],
          preheader=f"Confirm before {DEADLINE} and keep {ALL_STUDIO} through 2027. Nothing is charged today."),
-    dict(id="K-B", file="15b-keep-209-reminder", phase=11, send="Email B · Mon Dec 14", build=e15_keep_b,
+    dict(id="K-B", file="15b-keep-209-reminder", phase=11, send="Sun Dec 13", build=e15_keep_b,
          subjects=[f"Don't let {ALL_STUDIO} slip", "Have you confirmed?", "We haven't heard from you yet"],
          preheader=f"Confirm before {DEADLINE} or your membership moves to {NEW_RATE} on January 1."),
-    dict(id="K-C", file="15c-keep-209-final-week", phase=11, send="Email C · Sun Dec 27", build=lambda: final("keep", False),
-         subjects=[f"5 days left to keep {ALL_STUDIO}", "The clock is running", f"{NEW_RATE} starts January 1"],
+    dict(id="K-C", file="15c-keep-209-final-week", phase=11, send="Sun Dec 20", build=lambda: final("keep", False, 12),
+         subjects=[f"12 days left to keep {ALL_STUDIO}", "The clock is running", f"{NEW_RATE} starts January 1"],
          preheader=f"Confirm before {DEADLINE} and keep {ALL_STUDIO} through 2027."),
-    dict(id="K-D", file="15d-keep-209-last-day", phase=11, send="Email D · Thu Dec 31, 9am", build=lambda: final("keep", True),
+    dict(id="K-D", file="15d-keep-209-last-day", phase=11, send="Thu Dec 31, 9am", build=lambda: final("keep", True, 1),
          subjects=[f"Last day to keep {ALL_STUDIO}", "Tonight's the night", "Midnight"],
          preheader=f"Tomorrow your membership moves to {NEW_RATE} unless you confirm."),
 ]

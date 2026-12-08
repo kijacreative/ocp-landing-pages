@@ -26,32 +26,28 @@ Front desk: when someone locks in person, replies KEEP to a text, or sends the c
 
 ## Step 2: one automation per audience
 
-Every audience automation uses the same steps. Email A sends when you enroll. Set the first delay so Text 1 lands Tuesday, December 8 (from a Sunday enrollment, 2 days). After that the delays are fixed:
+Intro, Paused and Keep $209 use these steps. Enroll everyone Mon Dec 7, and Email A and Text 1 send right away. Each email's countdown is fixed to its send date, so keep the delays exact:
 
-| # | Step | Lands |
-| --- | --- | --- |
-| 1 | Conditional: Tags is any of `Ratelock` → yes: end | |
-| 2 | Email A | On enrollment |
-| 3 | Time Delay to Dec 8, then Conditional | |
-| 4 | Text 1 | Tue Dec 8, 9 AM |
-| 5 | Time Delay 6 days, then Conditional | |
-| 6 | Email B | Mon Dec 14, 9 AM |
-| 7 | Time Delay 7 days, then Conditional | |
-| 8 | Text 2 | Mon Dec 21, 9 AM |
-| 9 | Time Delay 6 days, then Conditional | |
-| 10 | Email C | Sun Dec 27, 9 AM |
-| 11 | Time Delay 4 days, then Conditional | |
-| 12 | Email D | Thu Dec 31, 9 AM |
-| 13 | Time Delay 7 hours, then Conditional | |
-| 14 | Text 3 | Thu Dec 31, 4 PM |
+| # | Step | Lands | Countdown |
+| --- | --- | --- | --- |
+| 1 | Conditional: Tags is any of `Ratelock` → yes: end | | |
+| 2 | Email A, then Text 1 | Mon Dec 7 | 25 days left |
+| 3 | Time Delay 6 days, then Conditional | | |
+| 4 | Email B, then Text 2 | Sun Dec 13, 9 AM | 19 days left |
+| 5 | Time Delay 7 days, then Conditional | | |
+| 6 | Email C, then Text 3 | Sun Dec 20, 9 AM | 12 days left |
+| 7 | Time Delay 11 days, then Conditional | | |
+| 8 | Email D | Thu Dec 31, 9 AM | Last day |
+| 9 | Time Delay 7 hours, then Conditional | | |
+| 10 | Text 4 | Thu Dec 31, 4 PM | |
 
 - Put the Conditional **before every send**, not only at the start. That's the check that stops the series once someone locks.
 - If Arketa lets you set a **Goal** of "Tag added: Ratelock", set it too as a backup.
 - Turn on **Restrict communication actions to specific hours** (9 AM to 7 PM).
-- Enroll everyone at the same time. Email C's subjects say "5 days left" and Email D's say "Last day," so someone enrolled late would get them on the wrong day. Don't turn on re-enroll for these four.
+- Enroll everyone at the same time. Email C's subjects say "12 days left" and Email D's say "Last day," so someone enrolled late would get them on the wrong day. Don't turn on re-enroll for these four.
 - **Older-rate (10a to 10d) runs on its own dates:** Email A Sun Dec 6, B Sun Dec 13, C Sun Dec 20, D Thu Dec 31 at 9 AM. Its countdown images are fixed to those days (26, 19 and 12 days left, then "Last day"), so send each one on its date. Delays: 7 days, 7 days, 11 days.
 - **Cancelled (11a to 11d):** Email 11a and Text 1 both go out Mon Dec 7. Skip the Dec 8 text step for this group. Email 11b sends Sun Dec 13 (6 days after 11a) and 11c Sun Dec 20 (7 days later). Their countdowns are fixed at 25, 19 and 12 days left.
-- In the other automations, the countdown image is live. It shows the right number of days on the day it's opened, so it's never wrong even if a send slips.
+- Older-rate and cancelled follow their own notes above, with their own text dates in sms.md. Only the guest email (14) still uses the live countdown.
 
 ## Who goes in which automation
 
