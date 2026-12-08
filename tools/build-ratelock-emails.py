@@ -999,7 +999,7 @@ EMAILS = [
     dict(id="W-C", file="11c-winback-final-week", phase=7, send="Sun Dec 20", build=lambda: final("winback", False, 12),
          subjects=["12 days to come back at 2026 prices", "The clock is running", f"{ALL_STUDIO} ends December 31"],
          preheader=f"Come back before {DEADLINE} and keep {ALL_STUDIO} through 2027."),
-    dict(id="W-D", file="11d-winback-last-day", phase=7, send="Email D · Thu Dec 31, 9am", build=lambda: final("winback", True),
+    dict(id="W-D", file="11d-winback-last-day", phase=7, send="Email D · Thu Dec 31, 9am", build=lambda: final("winback", True, 1),
          subjects=["Last day to come back at 2026 prices", "Tonight's the night", "Midnight"],
          preheader=f"Tomorrow unlimited is {NEW_RATE} a month."),
     dict(id="I-A", file="07-intro-offers", phase=8, send="Email A · Fri Dec 4 (same file as 07 above)", build=None,
