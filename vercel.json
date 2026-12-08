@@ -9,6 +9,16 @@
       "permanent": false
     },
     {
+      "source": "/cliffclub",
+      "destination": "https://www.oakcliffpilates.com/events/cliffclub",
+      "permanent": false
+    },
+    {
+      "source": "/cliff-club",
+      "destination": "https://www.oakcliffpilates.com/events/cliffclub",
+      "permanent": false
+    },
+    {
       "source": "/cliff-club/:path*",
       "destination": "/cliffclub/:path*",
       "permanent": true
@@ -17,11 +27,6 @@
       "source": "/shop-small",
       "destination": "/smallbusinesssaturday",
       "permanent": false
-    },
-    {
-      "source": "/cliff-club",
-      "destination": "/cliffclub",
-      "permanent": true
     }
   ],
   "headers": [
