@@ -208,6 +208,31 @@ def offer_rows():
     return "".join(out)
 
 
+LOGIN_URL = "https://app.arketa.co/oakcliffpilates/"
+
+
+def account_box():
+    """The client's Arketa login: their email, the password they set, and a reset link."""
+    line = lambda label, value: (
+        f'<tr><td valign="top" style="padding:10px 0;border-top:1px solid {RULE_GOLD};font-family:{FB};font-size:15px;'
+        f'line-height:1.55;color:{TEXT}">&#128073; <strong style="color:{CREAM};font-weight:700">{label}:</strong> {value}</td></tr>')
+    return (
+        f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>'
+        f'<td bgcolor="{GOLD_TINT}" style="background:{GOLD_TINT};border:1px solid {GOLD};border-radius:2px;padding:20px 20px 18px">'
+        + eyebrow("Your OCP account", mb=6)
+        + p("Log in to book classes, buy your intro offer and manage your account.", 14, TEXT, 10, "1.55")
+        + '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" '
+          f'style="border-bottom:1px solid {RULE_GOLD}">'
+        + line("Login", f'<span style="color:{CREAM}">{{{{clientEmail}}}}</span>')
+        + line("Password", "The password you set. Forgot it? "
+               f'<a href="{{{{password_reset_link}}}}" style="color:{GOLD};font-weight:600;text-decoration:underline">Reset your password</a>')
+        + "</table>"
+        + button("Log in to OCP", LOGIN_URL, "outline", 16)
+        + p(f'Login page: <a href="{LOGIN_URL}" style="color:{GOLD};text-decoration:underline">app.arketa.co/oakcliffpilates</a>',
+            12, DIM, 0, "1.5").replace("margin:0 0 0px", "margin:12px 0 0")
+        + "</td></tr></table>")
+
+
 def e0():
     t, tm = vpad(32, 9, 56)
     g, gm = vpad(32, 9, 48)
@@ -225,6 +250,7 @@ def e0():
               + p("Thanks for joining us. The best way to find out if Oak Cliff Pilates is for you is to come try it, so we "
                   "made it easy: pick an intro offer below and book your first class.", 17, TEXT_LIGHT, 24)
               + button("Choose my intro offer", OFFERS), t, 0, tm)
+        + row(account_box(), *vpad(28, 8, 40)[:1], 0, vpad(28, 8, 40)[1])
         + spacer(g, gm)
         + f'<tr><td style="padding:0"><a href="{OFFERS}"><img src="{IMG}/trial-first-class-setup.jpg" width="600" height="375" class="fluid" '
           f'alt="A trainer setting up a client on the reformer" style="display:block;width:600px;height:auto;max-width:100%;border:0"></a></td></tr>\n'
