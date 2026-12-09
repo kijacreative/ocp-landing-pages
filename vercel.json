@@ -27,6 +27,11 @@
       "source": "/shop-small",
       "destination": "/smallbusinesssaturday",
       "permanent": false
+    },
+    {
+      "source": "/on-demand",
+      "destination": "/ondemand",
+      "permanent": false
     }
   ],
   "headers": [
