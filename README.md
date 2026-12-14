@@ -46,6 +46,20 @@ The script resizes the iframe to fit the form, so it never scrolls inside. Optio
 
 Combine them with `&`, e.g. `/newleadform?theme=light&compact=1`. On a successful sign-up the form fires Meta `Lead` and GA4 `generate_lead`, and posts `{type: 'ocp-newleadform:lead'}` to the host page in case it wants its own tracking.
 
+#### In Framer (replaces the iframe)
+
+`framer/NewLeadForm.tsx` is the same form as a Framer code component, built like the Cliff Club form (`CliffClubForm.tsx`). It sends the same request to the Arketa "New Client Offers" form, so leads still get lead source `introoffer`, but it renders right on the Framer page: no iframe, no resize script, and Framer controls its width.
+
+1. In Framer, go to Assets → Code → New Code File, name it `NewLeadForm.tsx`, and paste in `framer/NewLeadForm.tsx`.
+2. Delete the `/newleadform` iframe embed and drag `NewLeadForm` into its place.
+3. In the right panel, set:
+   - Theme: Dark or Light
+   - Heading: empty it to hide it if the section already has one
+   - Button label, success title and text
+   - Redirect after: default `https://www.oakcliffpilates.com/intro-offers`; empty it to stay on the page
+
+On success it fires Meta `Lead` and GA4 `generate_lead` (if those tags are on the Framer site). If Arketa rejects a submission, it shows a link to the hosted Arketa form, and GA4 gets `lead_form_error`. `/newleadform` stays live for anywhere it's still embedded.
+
 ### Newsletter form
 
 `/newsletterform` works like `/newleadform`, for the Arketa "Newsletter Sign Up" form (`app.arketa.co/oakcliffpilates/intake-form/sDlyg2aNzgykPPlIgjyh`). It's one row on desktop (first name, last name, email, Sign me up) and stacks on phones. Signing up counts as the email opt-in, which the fine print under the button says. On success it shows "You're on the list." for a moment, then sends the whole page to `oakcliffpilates.com/intro-offers`, the way Arketa's hosted form does. A See intro offers button covers browsers that block the redirect.
