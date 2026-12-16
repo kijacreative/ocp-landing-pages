@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the Arketa booking confirmation, class reminder and 3-hour reminder emails.
+"""Build the Arketa booking confirmation, class reminder, 3-hour reminder and post-class review emails.
 
 White background, dark text, the OCP type (Khand + Montserrat) with gold accents.
 Every send also carries the Cliff Club events block and, until RATELOCK_UNTIL,
@@ -8,7 +8,7 @@ a 2027 rate lock banner.
 The {{...}} tags are Arketa's handlebars merge tags and stay in the HTML as-is.
 Paste each file's HTML into Arketa: Settings > Emails > Booking confirmation / Class reminders.
 
-Output: emails/booking/confirmation.html, reminder.html, reminder-3h.html and
+Output: emails/booking/confirmation.html, reminder.html, reminder-3h.html, review.html and
 emails/booking/emails.json for the preview page, which renders both with sample data.
 
     python3 tools/build-booking-emails.py
@@ -25,6 +25,8 @@ IMG = "https://lp.oakcliffpilates.com/emails/img"
 # so after Jan 1 run this again and re-paste all three emails to take the banner out.
 RATELOCK_UNTIL = datetime.date(2027, 1, 1)
 RATELOCK_URL = "https://lp.oakcliffpilates.com/ratelock"
+# Studio picker that sends happy clients to each studio's Google review page (RevuBlast).
+GOOGLE_REVIEW_URL = "https://lp.oakcliffpilates.com/review"
 SHOW_RATELOCK = datetime.date.today() < RATELOCK_UNTIL
 
 # ── Contact, links ───────────────────────────────────────────────────────
@@ -187,7 +189,7 @@ def referral():
         + "</td></tr></table>")
 
 
-def amanda(lead):
+def amanda(lead, ask="Questions before class?"):
     return (
         '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>'
         '<td class="stack" valign="top" width="120" style="padding:0 20px 0 0">'
@@ -196,7 +198,7 @@ def amanda(lead):
         '<td class="stack" valign="top" style="padding:0">'
         + eyebrow("A note from Amanda", mb=8)
         + p(lead, 16, INK, 12)
-        + p(f'Questions before class? Email <a href="mailto:{CONTACT_EMAIL}" style="color:{INK};font-weight:600">{CONTACT_EMAIL}</a> '
+        + p(f'{ask} Email <a href="mailto:{CONTACT_EMAIL}" style="color:{INK};font-weight:600">{CONTACT_EMAIL}</a> '
             f'or text <a href="sms:{CONTACT_PHONE_E164}" style="color:{INK};font-weight:600;white-space:nowrap">{CONTACT_PHONE}</a>. '
             "A real person will get back to you.", 14, SUB, 10)
         + p("Amanda and the whole OCP team", 14, DIM, 0, 600)
@@ -406,6 +408,89 @@ def reminder_3h():
     )
 
 
+def stars():
+    """Five gold stars, each a link to Arketa's class rating page."""
+    cells = "".join(
+        f'<td align="center" style="padding:0 3px"><a href="{{{{customerReviewUrl}}}}" title="Rate {n} of 5" '
+        f'style="display:block;width:46px;font-family:Arial,sans-serif;font-size:42px;line-height:48px;color:{GOLD};'
+        f'text-decoration:none">&#9733;</a></td>'
+        for n in range(1, 6))
+    return ('<table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto"><tr>'
+            + cells + "</tr></table>")
+
+
+def rating_card():
+    """The class they took, with the stars. Values are the review email's Arketa merge tags."""
+    return (
+        '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" '
+        f'style="border:1px solid {RULE};border-radius:4px;border-collapse:separate"><tr><td style="padding:0">'
+        "{{#if classImage}}"
+        '<img src="{{classImage}}" width="526" alt="{{className}}" class="fluid" '
+        'style="display:block;width:100%;max-width:526px;height:auto;border:0;border-radius:4px 4px 0 0">'
+        "{{/if}}"
+        f'</td></tr><tr><td class="card" style="padding:22px 24px 26px">'
+        + h("{{className}}", 34, 28, INK, 6, "h2")
+        + "{{#if instructorName}}" + p("with {{instructorName}}", 15, SUB, 4) + "{{/if}}"
+        + p("{{classStartDateTime}}", 14, DIM, 20)
+        + f'<div style="padding:22px 0 0;border-top:1px solid {RULE}">'
+        + f'<div style="font-family:{FB};font-size:11px;line-height:1.4;font-weight:700;letter-spacing:.22em;'
+          f'text-transform:uppercase;color:{GOLD_DEEP};margin:0 0 10px;text-align:center">Tap a star</div>'
+        + stars()
+        + button("Rate my class", "{{customerReviewUrl}}", "gold", 20, full=True)
+        + "</div></td></tr></table>")
+
+
+def review_referral():
+    """The review template's referral tags: offer text, code and a link built from partnerWidgetName."""
+    link = "https://app.arketa.co/{{partnerWidgetName}}?ref={{clientReferralCode}}"
+    return (
+        "{{#if clientReferralCode}}"
+        f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>'
+        f'<td bgcolor="{CREAM}" class="card" style="background:{CREAM};border-radius:4px;padding:26px 24px">'
+        + eyebrow("Share with a friend")
+        + h("Bring someone next time.", 30, 26, INK, 12, "h2")
+        + "{{#if clientReferralOfferText}}" + p("{{clientReferralOfferText}}", 15, SUB, 16) + "{{/if}}"
+        + f'<div style="font-family:{FB};font-size:12px;line-height:1.4;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:{DIM};margin:0 0 6px">Your code</div>'
+        + f'<div style="display:inline-block;margin:0 0 16px;padding:10px 16px 8px;border:2px dashed {INK};border-radius:2px;'
+          f'font-family:{FD};font-size:28px;line-height:1;font-weight:700;letter-spacing:.04em;color:{INK}">{{{{clientReferralCode}}}}</div>'
+        + button("Share your link", link, "dark")
+        + p(f'Or send them this link: <a href="{link}" style="color:{SUB};word-break:break-all">{link}</a>', 12, DIM, 0)
+          .replace("margin:0 0 0px", "margin:12px 0 0")
+        + "</td></tr></table>"
+        + "{{/if}}")
+
+
+def review():
+    legal = ("You're getting this because you took a class at Oak Cliff Pilates. "
+             f'To stop marketing emails, <a href="{PREFERENCES_URL}" style="color:{SUB}">unsubscribe or update your email preferences</a> '
+             "in your Oak Cliff Pilates account.")
+    google = (
+        '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" '
+        f'style="border-top:1px solid {RULE};border-bottom:1px solid {RULE}"><tr>'
+        '<td class="card" style="padding:24px 0">'
+        + eyebrow("Loved it?", mb=8)
+        + h("Tell Dallas.", 30, 26, INK, 10, "h2")
+        + p("A quick Google review helps more people find their way to the reformer. Pick your studio and it takes a minute.",
+            15, SUB, 16)
+        + button("Leave a Google review", GOOGLE_REVIEW_URL, "outline")
+        + "</td></tr></table>")
+    return (
+        ratelock_banner()
+        + header("Class review")
+        + row(eyebrow("Thanks for coming in.", mb=14)
+              + h(f'How did <span style="color:{GOLD_DEEP}">we do?</span>', 52, 40, INK, 16)
+              + p("Please rate your recent <strong style=\"color:" + INK + "\">{{className}}</strong> class with us. "
+                  "It takes a few seconds, and every rating goes straight to our trainers.", 17, SUB, 0), 34, 26)
+        + row(rating_card(), 0, 30)
+        + row(google, 0, 30)
+        + row(review_referral(), 0, 30)
+        + row(amanda("Thank you for spending part of your day with us. Every rating and note gets read by our team.",
+                     "Something we could do better?"), 0, 30)
+        + row(cliff_club(), 0, 34)
+        + footer(legal)
+    )
+
+
 EMAILS = [
     dict(id="confirmation", file="confirmation", name="Booking confirmation", trigger="Right after a client books a class",
          build=confirmation,
@@ -419,6 +504,10 @@ EMAILS = [
          build=reminder_3h,
          subjects=["Today: {{className}} at {{classLocation}}", "See you soon, {{clientFirstName}}"],
          preheader="Your class starts in about 3 hours. Time, address and directions inside."),
+    dict(id="review", file="review", name="Write a review", trigger="After a client's class (Arketa's review email)",
+         build=review,
+         subjects=["How was {{className}}?", "Quick one: how did we do?"],
+         preheader="Tap a star to rate your class. It takes a few seconds."),
 ]
 
 

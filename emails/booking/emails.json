@@ -33,6 +33,17 @@
         "See you soon, {{clientFirstName}}"
       ],
       "preheader": "Your class starts in about 3 hours. Time, address and directions inside."
+    },
+    {
+      "id": "review",
+      "file": "review",
+      "name": "Write a review",
+      "trigger": "After a client's class (Arketa's review email)",
+      "subjects": [
+        "How was {{className}}?",
+        "Quick one: how did we do?"
+      ],
+      "preheader": "Tap a star to rate your class. It takes a few seconds."
     }
   ]
 }
