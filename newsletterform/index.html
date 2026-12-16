@@ -183,14 +183,24 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   function uuid() { return (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : Date.now() + '-' + Math.random().toString(16).slice(2); }
 
+  // Send the whole page to NEXT (intro offers) the moment Arketa confirms. Framer's embed only lets
+  // the frame move the page shortly after the visitor's click, so there's no pause first. If the browser
+  // still refuses, the See intro offers button stays up (a new click is allowed). Never load NEXT inside
+  // the frame: oakcliffpilates.com refuses to be framed, so the embed would go blank.
+  // The host page can also redirect on the {type: 'ocp-newsletterform:redirect'} message (see README).
+  function goNext() {
+    if (!embedded) { location.href = NEXT; return; }
+    parent.postMessage({ type: 'ocp-newsletterform:redirect', url: NEXT }, '*');
+    try { window.top.location.href = NEXT; } catch (e) {}
+  }
+
   function succeed() {
     document.getElementById('card').classList.add('is-done');
     try { if (window.fbq) fbq('track', 'CompleteRegistration', { content_name: 'Newsletter Sign Up' }); } catch (e) {}
     try { if (window.gtag) gtag('event', 'sign_up', { method: 'newsletter_form' }); } catch (e) {}
     if (embedded) parent.postMessage({ type: 'ocp-newsletterform:signup' }, '*');
     postHeight();
-    // The See intro offers button covers browsers that block the redirect.
-    setTimeout(function () { try { window.top.location.href = NEXT; } catch (e) { location.href = NEXT; } }, 1600);
+    goNext();
   }
 
   form.addEventListener('submit', function (ev) {

@@ -33,11 +33,13 @@ Embed it on any oakcliffpilates.com page, including www (other sites are blocked
 window.addEventListener('message', function (e) {
   if (e.origin !== 'https://lp.oakcliffpilates.com') return;
   if (e.data && e.data.type === 'ocp-newleadform:height') document.getElementById('ocp-newleadform').style.height = e.data.height + 'px';
+  // After a sign-up, send the page to intro offers (backs up the form's own redirect).
+  if (e.data && e.data.type === 'ocp-newleadform:redirect' && /^https:\/\/([a-z0-9-]+\.)*oakcliffpilates\.com\//.test(e.data.url)) location.href = e.data.url;
 });
 </script>
 ```
 
-The script resizes the iframe to fit the form, so it never scrolls inside. Options, added to the `src` URL:
+The script resizes the iframe to fit the form, so it never scrolls inside, and sends the page to intro offers after a sign-up. The form also redirects on its own the moment Arketa confirms. Framer's Embed only lets an iframe move the page right after a click, so if the browser blocks that, the form keeps a See intro offers button up rather than going blank. Options, added to the `src` URL:
 
 - `?theme=light`: cream background and black button, for light pages (default is black and gold)
 - `?bg=transparent`: no background, so the host page shows through
@@ -62,7 +64,7 @@ On success it fires Meta `Lead` and GA4 `generate_lead` (if those tags are on th
 
 ### Newsletter form
 
-`/newsletterform` works like `/newleadform`, for the Arketa "Newsletter Sign Up" form (`app.arketa.co/oakcliffpilates/intake-form/sDlyg2aNzgykPPlIgjyh`). It's one row on desktop (first name, last name, email, Sign me up) and stacks on phones. Signing up counts as the email opt-in, which the fine print under the button says. On success it shows "You're on the list." for a moment, then sends the whole page to `oakcliffpilates.com/intro-offers`, the way Arketa's hosted form does. A See intro offers button covers browsers that block the redirect.
+`/newsletterform` works like `/newleadform`, for the Arketa "Newsletter Sign Up" form (`app.arketa.co/oakcliffpilates/intake-form/sDlyg2aNzgykPPlIgjyh`). It's one row on desktop (first name, last name, email, Sign me up) and stacks on phones. Signing up counts as the email opt-in, which the fine print under the button says. On success it shows "You're on the list." and right away sends the whole page to `oakcliffpilates.com/intro-offers`, the way Arketa's hosted form does. A See intro offers button covers browsers that block the redirect.
 
 To slide it open below a CTA, put the iframe in a box that starts closed and opens on click. The script keeps the box sized to the form:
 
@@ -76,7 +78,10 @@ To slide it open below a CTA, put the iframe in a box that starts closed and ope
   // Point this at the CTA button that opens the form.
   document.querySelector('#newsletter-cta').addEventListener('click', function (e) { e.preventDefault(); slot.style.maxHeight = slot.style.maxHeight === h + 'px' ? '0px' : h + 'px'; });
   window.addEventListener('message', function (e) {
-    if (e.origin !== 'https://lp.oakcliffpilates.com' || !e.data || e.data.type !== 'ocp-newsletterform:height') return;
+    if (e.origin !== 'https://lp.oakcliffpilates.com' || !e.data) return;
+    // After a sign-up, send the page to intro offers (backs up the form's own redirect).
+    if (e.data.type === 'ocp-newsletterform:redirect' && /^https:\/\/([a-z0-9-]+\.)*oakcliffpilates\.com\//.test(e.data.url)) { location.href = e.data.url; return; }
+    if (e.data.type !== 'ocp-newsletterform:height') return;
     h = e.data.height; frame.style.height = h + 'px';
     if (slot.style.maxHeight && slot.style.maxHeight !== '0px') slot.style.maxHeight = h + 'px';
   });
