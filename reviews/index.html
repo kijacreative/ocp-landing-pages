@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google Reviews | Oak Cliff Pilates</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B0B0B">
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Khand:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap">
+<link rel="preconnect" href="https://server.onlinereviews.tech" crossorigin>
+<link rel="stylesheet" href="/newleadform/css/tokens.css">
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+/* Dark by default. ?theme=light for light host pages, ?bg=transparent to show the host page behind it. */
+:root{--bg:#0B0B0B;--fg:#F4EFE6;--sub:#C9C2B6;--dim:#A39C90;--card:#161514;--card-bd:rgba(244,239,230,.1);--gold:#C9A24A;--gold-text:#C9A24A;--btn:#C9A24A;--btn-hover:#E9C977;--btn-fg:#0B0B0B;--chip-bd:rgba(244,239,230,.2);--rule:rgba(201,162,74,.28);--skel:rgba(244,239,230,.06)}
+:root[data-theme="light"]{--bg:#F4EFE6;--fg:#0B0B0B;--sub:#3A372F;--dim:#57534A;--card:#FFFFFF;--card-bd:rgba(11,11,11,.1);--gold:#C9A24A;--gold-text:#6E5320;--btn:#0B0B0B;--btn-hover:#26241F;--btn-fg:#F4EFE6;--chip-bd:rgba(11,11,11,.2);--rule:rgba(11,11,11,.14);--skel:rgba(11,11,11,.06)}
+:root[data-bg="transparent"]{--bg:transparent}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body)}
+.wrap{max-width:1200px;margin:0 auto;padding:28px 20px 26px}
+
+/* Head: eyebrow, title, overall rating, leave a review */
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px 28px;margin-bottom:20px}
+.eyebrow{font:600 11px/1.5 var(--font-body);letter-spacing:.3em;text-transform:uppercase;color:var(--gold-text)}
+h1{margin:8px 0 0;font:700 clamp(38px,7vw,64px)/.86 var(--font-display);letter-spacing:-.015em;text-transform:uppercase;text-wrap:balance}
+h1 span{color:var(--gold-text)}
+.score{display:flex;align-items:center;gap:14px}
+.score b{font:700 56px/.8 var(--font-display);letter-spacing:-.02em}
+.score .meta{display:flex;flex-direction:column;gap:6px;font:500 13px/1.3 var(--font-body);color:var(--sub)}
+.stars{display:inline-flex;gap:2px;color:var(--gold)}
+.stars svg{width:16px;height:16px;display:block}
+.stars .off{opacity:.25}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:50px;padding:0 22px;background:var(--btn);color:var(--btn-fg);border-radius:2px;font:600 16px/1 var(--font-display);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;white-space:nowrap;transition:background var(--dur) var(--ease-out)}
+.btn:hover{background:var(--btn-hover)}
+.right{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px}
+
+/* Studio filter */
+.tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -20px 18px;padding:0 20px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px;border:1px solid var(--chip-bd);border-radius:999px;background:transparent;color:var(--fg);font:600 13px/1 var(--font-body);cursor:pointer;white-space:nowrap;transition:border-color var(--dur) var(--ease-out),background var(--dur) var(--ease-out)}
+.tab small{font:500 12px/1 var(--font-body);color:var(--dim)}
+.tab:hover{border-color:var(--gold)}
+.tab[aria-pressed="true"]{background:var(--btn);border-color:var(--btn);color:var(--btn-fg)}
+.tab[aria-pressed="true"] small{color:inherit;opacity:.75}
+.tab:focus-visible,.nav:focus-visible,.more:focus-visible,.btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* Carousel */
+.rail{position:relative}
+.track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 32px) / 3);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:2px 0 4px}
+.track::-webkit-scrollbar{display:none}
+@media (max-width:900px){.track{grid-auto-columns:calc((100% - 16px) / 2)}}
+@media (max-width:600px){.track{grid-auto-columns:86%;margin:0 -20px;padding:2px 20px 4px;scroll-padding:0 20px}}
+.review{scroll-snap-align:start;display:flex;flex-direction:column;gap:14px;min-height:260px;padding:22px 22px 20px;background:var(--card);border:1px solid var(--card-bd);border-radius:4px}
+.review .top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.g{width:18px;height:18px;flex:none;display:block}
+.review a.src{display:block;line-height:0;border-radius:50%}
+.text{margin:0;font:400 15px/1.6 var(--font-body);color:var(--fg);display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden;text-wrap:pretty}
+.review.open .text{-webkit-line-clamp:unset;display:block}
+.more{align-self:flex-start;margin-top:-6px;padding:0;border:0;background:none;color:var(--gold-text);font:600 12px/1.4 var(--font-body);letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.who{display:flex;align-items:center;gap:12px;margin-top:auto;padding-top:14px;border-top:1px solid var(--rule)}
+.av{width:38px;height:38px;flex:none;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:var(--gold);color:#0B0B0B;font:700 18px/1 var(--font-display);text-transform:uppercase}
+.av img{width:100%;height:100%;object-fit:cover;display:block}
+.who b{display:block;font:600 14px/1.3 var(--font-body)}
+.who span{display:block;font:500 12px/1.4 var(--font-body);color:var(--dim)}
+.skel{background:var(--skel);border-color:transparent}
+.nav{position:absolute;top:50%;width:44px;height:44px;margin-top:-22px;border:1px solid var(--chip-bd);border-radius:50%;background:var(--bg);color:var(--fg);display:grid;place-items:center;cursor:pointer;transition:opacity var(--dur) var(--ease-out),border-color var(--dur) var(--ease-out)}
+:root[data-bg="transparent"] .nav{background:var(--card)}
+.nav:hover{border-color:var(--gold)}
+.nav[disabled]{opacity:0;pointer-events:none}
+.nav svg{width:18px;height:18px}
+.prev{left:-14px}.next{right:-14px}
+@media (max-width:600px){.nav{display:none}}
+.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;font:500 12px/1.4 var(--font-body);color:var(--dim)}
+.foot a{color:var(--gold-text);font-weight:600}
+.fail{padding:22px;border:1px solid var(--card-bd);border-radius:4px;font:500 15px/1.6 var(--font-body);color:var(--sub)}
+.fail a{color:var(--gold-text);font-weight:600}
+/* ?compact=1 drops the heading when the host page already has one. */
+:root[data-compact] .intro{display:none}
+:root[data-compact] .head{align-items:center}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.track{scroll-behavior:auto}}
+</style>
+<script>
+// Apply display options before first paint.
+(function () {
+  var q = new URLSearchParams(location.search), r = document.documentElement;
+  if (q.get('theme') === 'light') r.dataset.theme = 'light';
+  if (q.get('bg') === 'transparent') r.dataset.bg = 'transparent';
+  if (q.get('compact') === '1') r.dataset.compact = '';
+})();
+</script>
+</head>
+<body>
+<main class="wrap" id="card">
+  <div class="head">
+    <div class="intro">
+      <div class="eyebrow">Google reviews</div>
+      <h1>Dallas <span>loves it.</span></h1>
+    </div>
+    <div class="right">
+      <div class="score" id="score" hidden>
+        <b id="avg"></b>
+        <div class="meta"><span class="stars" id="avgStars"></span><span id="total"></span></div>
+      </div>
+      <a class="btn" id="leave" href="https://lp.oakcliffpilates.com/review" target="_top">Leave a review</a>
+    </div>
+  </div>
+
+  <div class="tabs" id="tabs" role="group" aria-label="Filter reviews by studio"></div>
+
+  <div class="rail">
+    <div class="track" id="track" aria-live="polite"></div>
+    <button class="nav prev" id="prev" type="button" aria-label="Previous reviews" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <button class="nav next" id="next" type="button" aria-label="More reviews"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></button>
+  </div>
+
+  <div class="foot"><span id="note">Real reviews from Google, across our three Dallas studios.</span><a id="googleLink" href="https://go.revublast.com/ocp-bishop" target="_blank" rel="noopener">See all on Google</a></div>
+</main>
+
+<script>
+(function () {
+  // The three studios' public review feeds (RevuBlast / onlinereviews.tech, the same feed their widget reads).
+  var API = 'https://server.onlinereviews.tech/api/v0.0.9/seats/';
+  var STUDIOS = [
+    { id: 'bishop', name: 'Bishop Arts', token: '69be051dc3d3eceaf39c816e', review: 'https://go.revublast.com/ocp-bishop' },
+    { id: 'uptown', name: 'Uptown', token: '6730f860255d27b71a0d0aa9', review: 'https://go.revublast.com/ocp-uptown' },
+    { id: 'lower-greenville', name: 'Lower Greenville', token: '69be0561c3d3eceaf39c8183', review: 'https://go.revublast.com/ocp-lower-greenville' }
+  ];
+  var q = new URLSearchParams(location.search);
+  var MIN = Math.max(1, Math.min(5, +q.get('min') || 1));   // ?min=4 hides anything under 4 stars
+  var current = STUDIOS.some(function (s) { return s.id === q.get('studio'); }) ? q.get('studio') : 'all';
+
+  var track = document.getElementById('track'), tabs = document.getElementById('tabs');
+  var prev = document.getElementById('prev'), next = document.getElementById('next');
+  var embedded = window.parent !== window, card = document.getElementById('card');
+
+  // ── Height for the host iframe ──────────────────────────────────────────
+  function postHeight() {
+    if (!embedded) return;
+    parent.postMessage({ type: 'ocp-reviews:height', height: Math.ceil(card.getBoundingClientRect().height) }, '*');
+  }
+  if ('ResizeObserver' in window) new ResizeObserver(postHeight).observe(card);
+  window.addEventListener('load', postHeight);
+
+  // ── Helpers ─────────────────────────────────────────────────────────────
+  var STAR = '<path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" fill="currentColor"/>';
+  function stars(n) {
+    var out = '';
+    for (var i = 1; i <= 5; i++) out += '<svg viewBox="0 0 24 24" class="' + (i <= Math.round(n) ? '' : 'off') + '" aria-hidden="true">' + STAR + '</svg>';
+    return '<span class="stars" role="img" aria-label="' + n + ' out of 5 stars">' + out + '</span>';
+  }
+  var G = '<svg class="g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
+  function ago(iso) {
+    var d = new Date(iso.replace(' ', 'T') + (/[zZ+]/.test(iso.slice(19)) ? '' : 'Z'));
+    if (isNaN(d)) return '';
+    var days = Math.floor((Date.now() - d) / 864e5);
+    if (days < 1) return 'today';
+    if (days < 7) return days === 1 ? 'yesterday' : days + ' days ago';
+    if (days < 31) { var w = Math.floor(days / 7); return w === 1 ? 'a week ago' : w + ' weeks ago'; }
+    if (days < 365) { var m = Math.floor(days / 30); return m <= 1 ? 'a month ago' : m + ' months ago'; }
+    var y = Math.floor(days / 365); return y === 1 ? 'a year ago' : y + ' years ago';
+  }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+  // ── Data ────────────────────────────────────────────────────────────────
+  // Each studio: { count, avg, cursor, done, reviews[] }. Pages of 10, newest first.
+  var data = {};
+  function load(s) {
+    var st = data[s.id];
+    if (st.loading || st.done) return st.loading || Promise.resolve();
+    var url = API + s.token + '/reviews/widgets' + (st.cursor ? '?cursor=' + encodeURIComponent(st.cursor) : '');
+    st.loading = fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (j) {
+      if (st.count == null) {
+        st.count = j.count || 0;
+        var g = (j.avg || []).filter(function (a) { return a._id === 'google'; })[0] || (j.avg || [])[0];
+        st.avg = g ? g.avg : 0;
+      }
+      (j.reviews || []).forEach(function (r) {
+        // Skip one-liners like "Love OCP!" that leave a card mostly empty.
+        if (r.review_text && r.review_text.trim().length >= 15 && r.rating_value >= MIN && r.widget_allow !== false) {
+          r._studio = s; st.reviews.push(r);
+        }
+      });
+      st.cursor = j.cursor; st.done = !j.cursor || !(j.reviews || []).length;
+    }).catch(function () { st.done = true; st.failed = true; }).then(function () { st.loading = null; });
+    return st.loading;
+  }
+  STUDIOS.forEach(function (s) { data[s.id] = { reviews: [], cursor: null, done: false }; });
+
+  function visible() {
+    var list = [];
+    STUDIOS.forEach(function (s) { if (current === 'all' || current === s.id) list = list.concat(data[s.id].reviews); });
+    return list.sort(function (a, b) { return a.date < b.date ? 1 : -1; });
+  }
+  function studiosInView() { return STUDIOS.filter(function (s) { return current === 'all' || current === s.id; }); }
+
+  // ── Render ──────────────────────────────────────────────────────────────
+  function reviewCard(r) {
+    var c = el('article', 'review');
+    var top = el('div', 'top');
+    top.insertAdjacentHTML('beforeend', stars(r.rating_value));
+    var src = el('a', 'src'); src.href = r.url || r._studio.review; src.target = '_blank'; src.rel = 'noopener';
+    src.setAttribute('aria-label', 'View on Google'); src.innerHTML = G;
+    top.appendChild(src); c.appendChild(top);
+    var t = el('p', 'text', r.review_text.trim()); c.appendChild(t);
+    var more = el('button', 'more', 'Read more'); more.type = 'button'; more.hidden = true;
+    more.addEventListener('click', function () { var open = c.classList.toggle('open'); more.textContent = open ? 'Show less' : 'Read more'; postHeight(); });
+    c.appendChild(more);
+    var who = el('div', 'who'), av = el('div', 'av', (r.name || '?').trim().charAt(0));
+    if (r.profile_picture) {
+      var img = new Image(); img.alt = ''; img.referrerPolicy = 'no-referrer';   // not lazy: it isn't in the page until it loads
+      img.onload = function () { av.textContent = ''; av.appendChild(img); };
+      img.src = r.profile_picture;
+    }
+    var id = el('div'); id.appendChild(el('b', null, r.name || 'Google user'));
+    id.appendChild(el('span', null, r._studio.name + (ago(r.date) ? ' · ' + ago(r.date) : '')));
+    who.appendChild(av); who.appendChild(id); c.appendChild(who);
+    requestAnimationFrame(function () { if (t.scrollHeight > t.clientHeight + 2) more.hidden = false; });
+    return c;
+  }
+  var shown = 0;
+  function render(reset) {
+    var list = visible();
+    if (reset) { track.innerHTML = ''; shown = 0; track.scrollLeft = 0; }
+    for (; shown < list.length; shown++) track.appendChild(reviewCard(list[shown]));
+    if (!list.length) {
+      var failed = studiosInView().every(function (s) { return data[s.id].failed; });
+      track.innerHTML = '';
+      var f = el('div', 'fail');
+      f.innerHTML = failed
+        ? 'Reviews aren\'t loading right now. <a href="https://go.revublast.com/ocp-bishop" target="_blank" rel="noopener">Read them on Google</a>.'
+        : 'No reviews to show yet.';
+      track.appendChild(f);
+    }
+    arrows(); postHeight();
+  }
+  function skeleton() {
+    track.innerHTML = '';
+    for (var i = 0; i < 3; i++) track.appendChild(el('div', 'review skel'));
+  }
+  function summary() {
+    var n = 0, sum = 0;
+    studiosInView().forEach(function (s) { var d = data[s.id]; if (d.count) { n += d.count; sum += d.avg * d.count; } });
+    if (!n) return;
+    var avg = Math.round(sum / n * 10) / 10;
+    document.getElementById('avg').textContent = avg.toFixed(1);
+    document.getElementById('avgStars').outerHTML = '<span class="stars" id="avgStars">' + stars(avg).replace(/^<span[^>]*>|<\/span>$/g, '') + '</span>';
+    document.getElementById('total').textContent = n.toLocaleString('en-US') + ' Google reviews' + (current === 'all' ? ' · 3 studios' : '');
+    document.getElementById('score').hidden = false;
+    var one = current === 'all' ? null : STUDIOS.filter(function (s) { return s.id === current; })[0];
+    document.getElementById('leave').href = 'https://lp.oakcliffpilates.com/review' + (one ? '?location=' + encodeURIComponent(one.name) : '');
+    document.getElementById('googleLink').href = (one || STUDIOS[0]).review;
+    document.getElementById('googleLink').hidden = !one;
+  }
+  function drawTabs() {
+    tabs.innerHTML = '';
+    [{ id: 'all', name: 'All studios' }].concat(STUDIOS).forEach(function (s) {
+      var b = el('button', 'tab'); b.type = 'button'; b.setAttribute('aria-pressed', String(current === s.id));
+      b.appendChild(document.createTextNode(s.name));
+      var d = data[s.id];
+      if (d && d.count) b.appendChild(el('small', null, d.avg.toFixed(1) + ' ★ · ' + d.count));
+      b.addEventListener('click', function () { if (current === s.id) return; current = s.id; drawTabs(); summary(); fill(true); });
+      tabs.appendChild(b);
+    });
+  }
+
+  // Make sure there are enough cards to scroll through, then draw.
+  function fill(reset) {
+    var need = Math.max(9, shown + 6);
+    if (reset) { skeleton(); shown = 0; }
+    var pending = studiosInView().filter(function (s) { return !data[s.id].done; });
+    if (visible().length >= need || !pending.length) { render(reset); return Promise.resolve(); }
+    return Promise.all(pending.map(load)).then(function () { render(reset); });
+  }
+
+  // ── Carousel controls ───────────────────────────────────────────────────
+  function step() { var c = track.querySelector('.review'); return c ? c.getBoundingClientRect().width + 16 : track.clientWidth; }
+  function arrows() {
+    var max = track.scrollWidth - track.clientWidth - 2;
+    prev.disabled = track.scrollLeft <= 2;
+    var more = studiosInView().some(function (s) { return !data[s.id].done; });
+    next.disabled = track.scrollLeft >= max && !more;
+  }
+  prev.addEventListener('click', function () { track.scrollBy({ left: -step() * Math.max(1, Math.floor(track.clientWidth / step())), behavior: 'smooth' }); });
+  next.addEventListener('click', function () { track.scrollBy({ left: step() * Math.max(1, Math.floor(track.clientWidth / step())), behavior: 'smooth' }); });
+  var busy = false;
+  track.addEventListener('scroll', function () {
+    arrows();
+    if (busy || track.scrollLeft + track.clientWidth < track.scrollWidth - step() * 2) return;
+    busy = true; fill(false).then(function () { busy = false; });
+  }, { passive: true });
+  track.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') next.click(); else if (e.key === 'ArrowLeft') prev.click();
+  });
+  track.tabIndex = 0; track.setAttribute('aria-label', 'Reviews');
+
+  // ── Start: first page from every studio, for the totals and the first cards ──
+  drawTabs(); skeleton();
+  Promise.all(STUDIOS.map(load)).then(function () { drawTabs(); summary(); return fill(true); });
+})();
+</script>
+</body>
+</html>

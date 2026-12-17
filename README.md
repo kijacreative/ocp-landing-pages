@@ -20,6 +20,7 @@ Static landing pages served at `lp.oakcliffpilates.com`. Each page lives in its 
 | `/holidaydrives` | Holiday 2026 give-back: the Dallas Youth Sports Christmas Toy Drive (with TAX SZN and partners, through Dec 11) and the Youth180 Holiday Board Game Drive (150 games + 50 hot chocolate kits, through Dec 14), drop-off spots, the Amazon wish list, both flyers and a share button |
 | `/snoop` | Snoop on the Stoop, 12 Days of OCP Christmas (Dec 12 to 23, 2026): the tree photo with the Snoop cutout on the title, and 12 day tiles. Fill in each day's studio and time in the `DAYS` object at the bottom of `snoop/index.html`; empty days show "Details soon". Today's tile is marked (preview a day with `?day=16`) |
 | `/review` | Review request: pick your studio (Bishop Arts, Uptown, Lower Greenville) and go to its RevuBlast review link. `?studio=bishop`, `uptown` or `lower-greenville` outlines that studio. `?location=<Arketa location name>` skips the picker and goes straight to that studio's link (used by the review email's 4 and 5 stars) |
+| `/reviews` | Branded Google reviews carousel, made to be embedded. Pulls all three studios' reviews live from the RevuBlast feed, with the overall rating, a studio filter and a Leave a review button. See "Reviews embed" below |
 
 ### New lead form
 
@@ -90,6 +91,22 @@ To slide it open below a CTA, put the iframe in a box that starts closed and ope
 ```
 
 Same options as the lead form: `?theme=light`, `?bg=transparent`, `?compact=1` and `?next=<oakcliffpilates.com URL>` (where it goes after signing up). On success it fires Meta `CompleteRegistration` and GA4 `sign_up`, and posts `{type: 'ocp-newsletterform:signup'}` to the host page. If Arketa rejects a submission, it links to the hosted form and GA4 gets `newsletter_form_error`.
+
+### Reviews embed
+
+`/reviews` shows Google reviews from all three studios in OCP's look: overall rating and review count, a filter for All studios / Bishop Arts / Uptown / Lower Greenville, and a carousel of review cards (stars, text with Read more, name, photo, studio, how long ago, a Google link). It reads the same public feed as the RevuBlast widget (`server.onlinereviews.tech/.../seats/<token>/reviews/widgets`) and loads 10 more per studio as people scroll. Reviews under 15 characters are skipped. **Leave a review** goes to `/review` (or straight to the filtered studio's Google link).
+
+```html
+<iframe id="ocp-reviews" src="https://lp.oakcliffpilates.com/reviews" title="Oak Cliff Pilates Google reviews" style="width:100%;border:0;display:block;height:560px" loading="lazy"></iframe>
+<script>
+window.addEventListener('message', function (e) {
+  if (e.origin !== 'https://lp.oakcliffpilates.com') return;
+  if (e.data && e.data.type === 'ocp-reviews:height') document.getElementById('ocp-reviews').style.height = e.data.height + 'px';
+});
+</script>
+```
+
+Options, added to the `src` URL and combined with `&`: `?theme=light` (cream, for light pages), `?bg=transparent`, `?compact=1` (hides the "Dallas loves it." heading), `?studio=bishop`, `uptown` or `lower-greenville` (starts on that studio) and `?min=4` (hides reviews under 4 stars). Embedding works on oakcliffpilates.com pages only (`vercel.json`). The studio tokens are in `STUDIOS` at the bottom of `reviews/index.html`.
 
 ### Email signatures
 
