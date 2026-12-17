@@ -9,6 +9,11 @@
       "permanent": false
     },
     {
+      "source": "/59unlimited",
+      "destination": "https://www.oakcliffpilates.com/pricing/1-week-unlimited",
+      "permanent": false
+    },
+    {
       "source": "/cliffclub",
       "destination": "https://www.oakcliffpilates.com/events/cliffclub",
       "permanent": false
