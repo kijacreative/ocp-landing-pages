@@ -25,7 +25,8 @@ IMG = "https://lp.oakcliffpilates.com/emails/img"
 # so after Jan 1 run this again and re-paste all three emails to take the banner out.
 RATELOCK_UNTIL = datetime.date(2027, 1, 1)
 RATELOCK_URL = "https://lp.oakcliffpilates.com/ratelock"
-# Studio picker that sends happy clients to each studio's Google review page (RevuBlast).
+# Studio picker / redirect to each studio's Google review page (RevuBlast). The review email's 4 and 5 star
+# links add ?location={{classLocation}} so it goes straight to the studio they attended.
 GOOGLE_REVIEW_URL = "https://lp.oakcliffpilates.com/review"
 SHOW_RATELOCK = datetime.date.today() < RATELOCK_UNTIL
 
@@ -408,15 +409,26 @@ def reminder_3h():
     )
 
 
+def star_href(n):
+    """1 to 3 stars: Arketa's private rating page. 4 or 5: the Google review link for the studio they
+    attended, via /review?location=, which skips the picker when it recognizes the location."""
+    if n >= 4:
+        return f"{GOOGLE_REVIEW_URL}?location={{{{classLocation}}}}&amp;rating={n}"
+    return "{{customerReviewUrl}}"
+
+
 def stars():
-    """Five gold stars, each a link to Arketa's class rating page."""
+    """Five gold stars, each its own link (see star_href), with a not great / loved it scale under them."""
     cells = "".join(
-        f'<td align="center" style="padding:0 3px"><a href="{{{{customerReviewUrl}}}}" title="Rate {n} of 5" '
+        f'<td align="center" style="padding:0 3px"><a href="{star_href(n)}" title="{n} of 5 stars" '
         f'style="display:block;width:46px;font-family:Arial,sans-serif;font-size:42px;line-height:48px;color:{GOLD};'
         f'text-decoration:none">&#9733;</a></td>'
         for n in range(1, 6))
+    scale = (f'<tr><td colspan="2" align="left" style="padding-top:4px;font-family:{FB};font-size:11px;line-height:1.4;color:{DIM}">Not great</td>'
+             '<td></td>'
+             f'<td colspan="2" align="right" style="padding-top:4px;font-family:{FB};font-size:11px;line-height:1.4;color:{DIM}">Loved it</td></tr>')
     return ('<table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto"><tr>'
-            + cells + "</tr></table>")
+            + cells + "</tr>" + scale + "</table>")
 
 
 def rating_card():
@@ -436,7 +448,6 @@ def rating_card():
         + f'<div style="font-family:{FB};font-size:11px;line-height:1.4;font-weight:700;letter-spacing:.22em;'
           f'text-transform:uppercase;color:{GOLD_DEEP};margin:0 0 10px;text-align:center">Tap a star</div>'
         + stars()
-        + button("Rate my class", "{{customerReviewUrl}}", "gold", 20, full=True)
         + "</div></td></tr></table>")
 
 
@@ -464,16 +475,6 @@ def review():
     legal = ("You're getting this because you took a class at Oak Cliff Pilates. "
              f'To stop marketing emails, <a href="{PREFERENCES_URL}" style="color:{SUB}">unsubscribe or update your email preferences</a> '
              "in your Oak Cliff Pilates account.")
-    google = (
-        '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" '
-        f'style="border-top:1px solid {RULE};border-bottom:1px solid {RULE}"><tr>'
-        '<td class="card" style="padding:24px 0">'
-        + eyebrow("Loved it?", mb=8)
-        + h("Tell Dallas.", 30, 26, INK, 10, "h2")
-        + p("A quick Google review helps more people find their way to the reformer. Pick your studio and it takes a minute.",
-            15, SUB, 16)
-        + button("Leave a Google review", GOOGLE_REVIEW_URL, "outline")
-        + "</td></tr></table>")
     return (
         ratelock_banner()
         + header("Class review")
@@ -482,7 +483,6 @@ def review():
               + p("Please rate your recent <strong style=\"color:" + INK + "\">{{className}}</strong> class with us. "
                   "It takes a few seconds, and every rating goes straight to our trainers.", 17, SUB, 0), 34, 26)
         + row(rating_card(), 0, 30)
-        + row(google, 0, 30)
         + row(review_referral(), 0, 30)
         + row(amanda("Thank you for spending part of your day with us. Every rating and note gets read by our team.",
                      "Something we could do better?"), 0, 30)
