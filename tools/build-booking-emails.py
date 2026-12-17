@@ -28,6 +28,8 @@ RATELOCK_URL = "https://lp.oakcliffpilates.com/ratelock"
 # Studio picker / redirect to each studio's Google review page (RevuBlast). The review email's 4 and 5 star
 # links add ?location={{classLocation}} so it goes straight to the studio they attended.
 GOOGLE_REVIEW_URL = "https://lp.oakcliffpilates.com/review"
+# Where the review email's referral link sends friends; the client's code rides along as ?ref=.
+REFERRAL_URL = "https://www.oakcliffpilates.com/pricing/1-week-unlimited"
 SHOW_RATELOCK = datetime.date.today() < RATELOCK_UNTIL
 
 # ── Contact, links ───────────────────────────────────────────────────────
@@ -452,8 +454,9 @@ def rating_card():
 
 
 def review_referral():
-    """The review template's referral tags: offer text, code and a link built from partnerWidgetName."""
-    link = "https://app.arketa.co/{{partnerWidgetName}}?ref={{clientReferralCode}}"
+    """The review template's referral tags: offer text, code, and a link to the 1 week unlimited intro
+    with the client's code in ?ref=."""
+    link = REFERRAL_URL + "?ref={{clientReferralCode}}"
     return (
         "{{#if clientReferralCode}}"
         f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>'
