@@ -146,9 +146,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   var q = new URLSearchParams(location.search);
   // After a sign-up the whole page goes here, like Arketa's hosted form. ?next= may point anywhere on oakcliffpilates.com.
   var NEXT = 'https://www.oakcliffpilates.com/intro-offers';
-  try {
-    var n = new URL(q.get('next') || '', location.href);
-    if (n.protocol === 'https:' && /(^|\.)oakcliffpilates\.com$/.test(n.hostname)) NEXT = n.href;
+  // Only when ?next= is actually set: an empty value would resolve to this page and loop back to the form.
+  if (q.get('next')) try {
+    var n = new URL(q.get('next'), location.href);
+    if (n.hostname !== location.hostname && n.protocol === 'https:' && /(^|\.)oakcliffpilates\.com$/.test(n.hostname)) NEXT = n.href;
   } catch (e) {}
   document.getElementById('next').href = NEXT;
 
