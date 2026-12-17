@@ -161,6 +161,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </footer>
 
 <script>
+// ?location=<Arketa class location name> goes straight to that studio's Google review link
+// (the review email's 4 and 5 star links use it). A name we can't match shows the picker.
+(function () {
+  var q = new URLSearchParams(location.search), name = (q.get('location') || '').toLowerCase();
+  var studio = /greenville/.test(name) ? 'lower-greenville' : /uptown|mckinney/.test(name) ? 'uptown' : /bishop|davis/.test(name) ? 'bishop' : '';
+  var card = studio && document.querySelector('.studio[data-studio="' + studio + '"]');
+  if (!card) return;
+  card.classList.add('is-picked');
+  try { if (window.gtag) gtag('event', 'review_click', { studio: studio, rating: q.get('rating') || '', auto: true }); } catch (e) {}
+  setTimeout(function () { location.replace(card.href); }, 150);   // a beat for the GA4 hit
+})();
 // ?studio=bishop|uptown|lower-greenville outlines that studio, so a link can pre-pick it.
 (function () {
   var picked = new URLSearchParams(location.search).get('studio');
