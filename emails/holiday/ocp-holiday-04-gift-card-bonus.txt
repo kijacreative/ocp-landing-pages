@@ -1,18 +1,19 @@
 You gave. Here's yours.
-${{bonus_total}} back, ready for January.
+$25 back for every $100, ready for January.
 
 {{first_name}},
 GOOD GIFT.
 
 For every $100 in gift cards, you get $25 back. Here's yours.
 
-YOUR CODES ($25 each)
-Total: ${{bonus_total}}
-{{bonus_codes}}
+YOUR CODE ($25 per $100)
+XMAS25
+
+Use my bonus: https://app.arketa.co/oakcliffpilates/gifting?ref=XMAS25
 
 HOW TO REDEEM
-01 Book a class, grab a pack or shop retail at https://www.oakcliffpilates.com/class-schedule or the front desk.
-02 Enter your code at checkout. One code per purchase [confirm whether codes can stack].
+01 Open the OCP gift card page: https://app.arketa.co/oakcliffpilates/gifting?ref=XMAS25
+02 Code XMAS25 is already filled in. If it isn't, enter it at checkout.
 
 Good Jan 15 to Feb 28, 2027. One use per code. Not valid on memberships. No cash value.
 
