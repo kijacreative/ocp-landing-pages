@@ -18,7 +18,7 @@ MONO = "font-family:'Courier New',Courier,monospace"
 
 # Links
 GIFT = 'https://app.arketa.co/oakcliffpilates/gifting'
-PACK20 = '[20-pack link]'
+PACK20 = 'https://app.arketa.co/oakcliffpilates/pricing/checkout/g7KcUgVtiEt8wlwWSZt4'
 BOOK = 'https://www.oakcliffpilates.com/class-schedule'
 # Bonus codes. ?ref= pre-fills the code at Arketa checkout.
 GC_CODE, PACK_CODE = 'XMAS25', 'XMAS10'

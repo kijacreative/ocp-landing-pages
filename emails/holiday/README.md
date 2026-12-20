@@ -29,8 +29,7 @@ Shared codes, pre-filled at checkout with `?ref=`:
 
 ## Open placeholders
 
-- [ ] 20-pack price: `$[540]` (01, 02 fine print). 30 classes at $540 = $18 a class.
-- [ ] 20-pack checkout link: `[20-pack link]` (01, 02 buttons). Not in the repo yet.
+- [ ] 20-pack price: `$[540]` (01, 02). Arketa checkout `g7KcUgVtiEt8wlwWSZt4` shows $560, which is $18.67 a class, not $18. Lower the price to $540 or change the "$18 a class" copy (01, 02, 03).
 - [ ] Bonus 10-Pack redeem window: "Jan 15 to Feb 28, 2027 [confirm window]" (01, 02 fine print; 03 and 05 state it without the flag).
 - [ ] Booking link: using `https://www.oakcliffpilates.com/class-schedule` for "[booking link]". Confirm the Bonus 10-Pack and retail are reachable from there.
 - [ ] Gift card link: using the Arketa gifting page `https://app.arketa.co/oakcliffpilates/gifting`.
