@@ -18,12 +18,11 @@ MONO = "font-family:'Courier New',Courier,monospace"
 
 # Links
 GIFT = 'https://app.arketa.co/oakcliffpilates/pricing/checkout/wcQCbnFwzO4lzu0V9jMX'  # $100 gift card; this purchase triggers email 04
-PACK20 = 'https://app.arketa.co/oakcliffpilates/pricing/checkout/g7KcUgVtiEt8wlwWSZt4'
+PACK20 = 'https://app.arketa.co/oakcliffpilates/pricing/checkout/hajtOfqaPLR2JxivMkaZ'  # Holiday 20 + 10 bundle: one purchase, 30 classes, $560
 BOOK = 'https://www.oakcliffpilates.com/class-schedule'
 # Bonus codes. ?ref= pre-fills the code at Arketa checkout.
-GC_CODE, PACK_CODE = 'XMAS25', 'XMAS10'
+GC_CODE = 'XMAS25'
 GC_REDEEM = f'https://app.arketa.co/oakcliffpilates/gifting?ref={GC_CODE}'
-PACK_REDEEM = f'https://app.arketa.co/oakcliffpilates/pricing/checkout/7VMqKsEU9oh3e7baJ8Kl?ref={PACK_CODE}'
 IMG = 'https://lp.oakcliffpilates.com/emails/img/'
 UNSUB = '{{unsubscribe}}'
 
@@ -208,9 +207,8 @@ def build(name, title, preview, rows, text):
 GIFT_TERMS = ('Gift card bonus: one $25 bonus code for every $100 in OCP gift cards purchased ($200 gets two codes, $300 gets three). '
               'The bonus goes to the buyer, not the gift recipient. Bonus codes can be redeemed through Jan 31, 2027, one use per code, '
               'good on classes, packs and retail. Not valid on memberships. No cash value. Gift cards are digital and delivered instantly.')
-PACK_TERMS = ('20 + 10: buy a 20-class pack for $560 and get a code for the Bonus 10-Pack, which brings it to $0 at checkout. '
-              'Bonus 10-Pack code can be redeemed through Jan 31, 2027. One-time use, tied to the buyer\'s account.')
-ENDS = 'Purchase by Dec 24, 2026 at 11:59pm Central. Redeem bonus codes by Jan 31, 2027.'
+PACK_TERMS = ('20 + 10: one $560 purchase puts all 30 classes (20 classes plus 10 more on us) in the buyer\'s account. No code needed.')
+ENDS = 'Purchase by Dec 24, 2026 at 11:59pm Central. Redeem gift card bonus codes by Jan 31, 2027.'
 
 SIGN_TXT = '''OCP
 @oakcliffpilates
@@ -219,20 +217,18 @@ Oak Cliff Pilates, 196 W Davis St, Suite 140, Dallas, TX 75208'''
 
 sizes = {}
 
-# ---------------- Email 3: 20 + 10 bonus delivery (triggered) ----------------
+# ---------------- Email 3: 20 + 10 bundle confirmation (triggered) ----------------
 rows = [
-    header('Your Bonus 10-Pack'),
+    header('Your 20 + 10'),
     sec(greeting("You're<br>stacked.")
-        + p('Your 20 classes are in your account. Here are the 10 we promised.', mt=18)
+        + p('All 30 classes are in your account. Your 20, plus the 10 we promised.', mt=18)
         + '<div style="height:28px;line-height:28px;font-size:0">&nbsp;</div>'
-        + ticket('Your code', 'Bonus 10-Pack', code_text(PACK_CODE))
-        + button('Claim your 10 classes', PACK_REDEEM, mt=22)
+        + ticket('In your account', '20 + 10', f'<div class="ticket-t" style="{KH};font-size:72px;line-height:.84;color:{B}">30 classes</div>')
         + '<div style="height:34px;line-height:34px;font-size:0">&nbsp;</div>'
-        + eyebrow('How to redeem', mb=6)
-        + steps([('01', f'Tap the button above to open the <a href="{PACK_REDEEM}" style="color:{GW};text-decoration:underline">Bonus 10-Pack</a>.'),
-                 ('02', f'Code {PACK_CODE} is already filled in. If it isn\'t, enter it at checkout.'),
-                 ('03', 'It drops to $0. Your 10 classes are ready to book.')])
-        + p('Redeem by Jan 31, 2027. One-time use, tied to your account.', color=GW, size=14, mt=18, weight=600),
+        + eyebrow('How to book', mb=6)
+        + steps([('01', f'Open the OCP app or go to <a href="{BOOK}" style="color:{GW};text-decoration:underline">oakcliffpilates.com/class-schedule</a>.'),
+                 ('02', 'Pick a class at Bishop Arts, Uptown or Lower Greenville.'),
+                 ('03', 'Book it. It comes out of your 30. No code needed.')]),
         pad='12px 40px 40px'),
     rule(),
     sec(h2('30 classes at $18.67 each.') + p('See you on the reformer.', color=B, mt=10, cls='cream-t') + button('Book a class', BOOK),
@@ -240,25 +236,20 @@ rows = [
     rule(),
     signoff(marketing=False),
 ]
-text = f'''10 more classes. On us.
-Your code is inside.
+text = f'''30 classes. All yours.
+Your 20 + 10 is in your account.
 
 {FN},
 YOU'RE STACKED.
 
-Your 20 classes are in your account. Here are the 10 we promised.
+All 30 classes are in your account. Your 20, plus the 10 we promised.
 
-YOUR CODE (Bonus 10-Pack)
-{PACK_CODE}
+IN YOUR ACCOUNT: 30 CLASSES
 
-Claim your 10 classes: {PACK_REDEEM}
-
-HOW TO REDEEM
-01 Open the Bonus 10-Pack: {PACK_REDEEM}
-02 Code {PACK_CODE} is already filled in. If it isn't, enter it at checkout.
-03 It drops to $0. Your 10 classes are ready to book.
-
-Redeem by Jan 31, 2027. One-time use, tied to your account.
+HOW TO BOOK
+01 Open the OCP app or go to {BOOK}
+02 Pick a class at Bishop Arts, Uptown or Lower Greenville.
+03 Book it. It comes out of your 30. No code needed.
 
 30 classes at $18.67 each. See you on the reformer.
 Book a class: {BOOK}
@@ -266,7 +257,7 @@ Book a class: {BOOK}
 {SIGN_TXT}
 You're getting this because of a recent purchase at Oak Cliff Pilates.
 '''
-sizes['03'] = build('ocp-holiday-03-bonus-10-pack', '10 more classes. On us.', 'Your code is inside.', rows, text)
+sizes['03'] = build('ocp-holiday-03-20-plus-10', '30 classes. All yours.', 'Your 20 + 10 is in your account.', rows, text)
 
 # ---------------- Email 4: gift card bonus delivery (triggered) ----------------
 rows = [
@@ -337,11 +328,11 @@ rows = [
     rule(),
     sec(eyebrow('02 &middot; 20 + 10', mb=18)
         + eighteen_block()
-        + p('Buy 20 classes, get 10 more on us. 30 classes. $560. Stock up for the new year or put it under the tree.', mt=20)
+        + p('One purchase, 30 classes: 20, plus 10 more on us. $560. Stock up for the new year or put it under the tree.', mt=20)
         + button('Get the 20 + 10', PACK20),
         pad='40px 40px 44px'),
     f'<tr><td class="px" bgcolor="{P}" style="background:{P};padding:20px 40px;text-align:center"><div style="{KH};font-size:30px;line-height:1;letter-spacing:.04em;color:{B}">Ends Dec 24 at midnight.</div>'
-    f'<div style="{MO};font-size:11px;line-height:16px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:{B};padding-top:8px">Buy by Dec 24. Redeem by Jan 31.</div></td></tr>\n',
+    f'<div style="{MO};font-size:11px;line-height:16px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:{B};padding-top:8px">Gift cards are digital, so last minute still counts.</div></td></tr>\n',
     fine(f'{ENDS} {GIFT_TERMS} {PACK_TERMS}'),
     rule(),
     signoff(),
@@ -361,10 +352,10 @@ Shop gift cards: {GIFT}
 
 02 20 + 10
 $18.67 A CLASS.
-Buy 20 classes, get 10 more on us. 30 classes. $560. Stock up for the new year or put it under the tree.
+One purchase, 30 classes: 20, plus 10 more on us. $560. Stock up for the new year or put it under the tree.
 Get the 20 + 10: {PACK20}
 
-ENDS DEC 24 AT MIDNIGHT. Buy by Dec 24. Redeem by Jan 31.
+ENDS DEC 24 AT MIDNIGHT. Gift cards are digital, so last minute still counts.
 
 {ENDS} {GIFT_TERMS} {PACK_TERMS}
 
@@ -401,12 +392,12 @@ def countdown():
 rows = [
     header('Holiday at OCP &middot; Ends tomorrow'),
     sec(h1(['Last', 'call.'], 96)
-        + p("You have until tomorrow, Dec 24 at midnight, to buy. Then you have until Jan 31 to use your bonus. Gift cards are digital, so last minute still counts.", mt=18),
+        + p("You have until tomorrow, Dec 24 at midnight, to buy. Gift cards are digital, so last minute still counts.", mt=18),
         pad='16px 40px 40px'),
     rule(),
     sec(f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>'
         + offer_col('Gift cards', '$100 in.<br>$25 back.', 'A $25 bonus code for every $100 you give.', 'Shop gift cards', GIFT, 'padding:0 8px 0 0')
-        + offer_col('20 + 10', '$18.67<br>a class.', 'Buy 20 classes, get 10 more on us.', 'Get the 20 + 10', PACK20, 'padding:0 0 0 8px')
+        + offer_col('20 + 10', '$18.67<br>a class.', 'One purchase. 30 classes in your account.', 'Get the 20 + 10', PACK20, 'padding:0 0 0 8px')
         + '</tr></table>', bg=C, pad='32px 32px', cream=True),
     rule(),
     sec(countdown(), pad='36px 40px 40px'),
@@ -420,14 +411,14 @@ $25 back on gift cards. 30 classes at $18.67. Ends Dec 24.
 HOLIDAY AT OCP · ENDS TOMORROW
 
 LAST CALL.
-You have until tomorrow, Dec 24 at midnight, to buy. Then you have until Jan 31 to use your bonus. Gift cards are digital, so last minute still counts.
+You have until tomorrow, Dec 24 at midnight, to buy. Gift cards are digital, so last minute still counts.
 
 GIFT CARDS: $100 IN. $25 BACK.
 A $25 bonus code for every $100 you give.
 Shop gift cards: {GIFT}
 
 20 + 10: $18.67 A CLASS.
-Buy 20 classes, get 10 more on us.
+One purchase. 30 classes in your account.
 Get the 20 + 10: {PACK20}
 
 {ENDS} {GIFT_TERMS} {PACK_TERMS}
@@ -438,22 +429,20 @@ Unsubscribe: {UNSUB}
 sizes['02'] = build('ocp-holiday-02-last-call', "Last call. Tomorrow it's gone.", '$25 back on gift cards. 30 classes at $18.67. Ends Dec 24.', rows, text)
 
 
-# ---------------- Email 5: bonus reminder (Jan 15) ----------------
+# ---------------- Email 5: gift card bonus reminder (Jan 15, gift card buyers) ----------------
 rows = [
     header('Holiday bonus &middot; Use by Jan 31'),
     sec('<!-- Alternate send, Jan 24. Subject: One week left on your bonus. Preview: Use it by Jan 31. -->'
         + h1(["It's go", 'time.'], 92)
         + p('Your holiday bonus is waiting. Use it by Jan&nbsp;31.', mt=18, size=18, weight=600)
         + '<div style="height:28px;line-height:28px;font-size:0">&nbsp;</div>'
-        + ticket('Your codes', 'Live now', code_rows([(GC_CODE, 'Gift card bonus'), (PACK_CODE, 'Bonus 10-Pack')]))
+        + ticket('Your code', '$25 per $100', code_text(GC_CODE))
         + '<div style="height:30px;line-height:30px;font-size:0">&nbsp;</div>'
-        + steps([('01', f'Gift card bonus: use {GC_CODE} on the <a href="{GC_REDEEM}" style="color:{GW};text-decoration:underline">OCP gift card page</a>.'),
-                 ('02', f'20 + 10 bonus: use {PACK_CODE} on the <a href="{PACK_REDEEM}" style="color:{GW};text-decoration:underline">Bonus 10-Pack</a>.'),
-                 ('03', 'Each link fills the code in for you. Then book your class.')])
+        + steps([('01', f'Open the <a href="{GC_REDEEM}" style="color:{GW};text-decoration:underline">OCP gift card page</a>. {GC_CODE} is already filled in.'),
+                 ('02', 'Use it, then book your class.')])
         + button('Book your first class back', BOOK, width=340, mt=30),
         pad='16px 40px 44px'),
-    fine('Redeem bonus codes by Jan 31, 2027. Gift card bonus codes: one use per code, good on classes, packs and retail, not valid on memberships, no cash value. '
-         'Bonus 10-Pack code: one-time use, tied to your account.'),
+    fine('Redeem gift card bonus codes by Jan 31, 2027. One use per code. Good on classes, packs and retail. Not valid on memberships. No cash value.'),
     rule(),
     signoff(),
 ]
@@ -466,17 +455,15 @@ HOLIDAY BONUS · USE BY JAN 31
 IT'S GO TIME.
 Your holiday bonus is waiting. Use it by Jan 31.
 
-YOUR CODES
-{GC_CODE} (gift card bonus)
-{PACK_CODE} (Bonus 10-Pack)
+YOUR CODE ($25 per $100)
+{GC_CODE}
 
-01 Gift card bonus: use {GC_CODE} at {GC_REDEEM}
-02 20 + 10 bonus: use {PACK_CODE} at {PACK_REDEEM}
-03 Each link fills the code in for you. Then book your class.
+01 Open the OCP gift card page: {GC_REDEEM} ({GC_CODE} is already filled in.)
+02 Use it, then book your class.
 
 Book your first class back: {BOOK}
 
-Redeem bonus codes by Jan 31, 2027. Gift card bonus codes: one use per code, good on classes, packs and retail, not valid on memberships, no cash value. Bonus 10-Pack code: one-time use, tied to your account.
+Redeem gift card bonus codes by Jan 31, 2027. One use per code. Good on classes, packs and retail. Not valid on memberships. No cash value.
 
 {SIGN_TXT}
 Unsubscribe: {UNSUB}
