@@ -317,7 +317,7 @@ rows = [
     header('Holiday at OCP &middot; Through Dec 24'),
     sec(h1(['$100 in.', '$25 back.'], 88)
         + p('Gifts for them. A bonus for you.', mt=18, size=18, weight=600)
-        + f'<img class="img-m" src="{IMG}holiday-gift-card-mock.jpg" width="520" height="300" alt="A $100 OCP gift card with a gold +$25 bonus for you" style="display:block;width:520px;height:auto;border:0;margin-top:28px">',
+        + f'<img class="img-m" src="{IMG}holiday-gift-card-mock.jpg" width="520" height="300" alt="A $100 OCP gift card with a gold +$25 bonus, in front of the pink Christmas tree at the studio" style="display:block;width:520px;height:auto;border:0;margin-top:28px">',
         pad='16px 40px 44px'),
     rule(),
     sec(eyebrow('01 &middot; Gift cards', color=GD).replace('<div ', '<div class="fine" ')
@@ -327,7 +327,7 @@ rows = [
         bg=C, cream=True),
     rule(),
     sec(eyebrow('02 &middot; 20 + 10', mb=18)
-        + f'<img class="img-m" src="{IMG}holiday-20-plus-10-graphic.jpg" width="520" height="300" alt="The OCP Holiday Bundle: 20 classes with a gold +10 classes on us" style="display:block;width:520px;height:auto;border:0;margin:0 0 28px">'
+        + f'<img class="img-m" src="{IMG}holiday-20-plus-10-graphic.jpg" width="520" height="300" alt="The OCP Holiday Bundle, 20 classes plus 10 on us, in front of the gold tinsel tree at the studio" style="display:block;width:520px;height:auto;border:0;margin:0 0 28px">'
         + eighteen_block()
         + p('One purchase, 30 classes: 20, plus 10 more on us. $560. Stock up for the new year or put it under the tree.', mt=20)
         + button('Get the 20 + 10', PACK20),
