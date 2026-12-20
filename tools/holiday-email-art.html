@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <!-- Graphics for the holiday launch email (emails/holiday/ocp-holiday-01-launch.html), 520x300 at 2x.
-     ?art=gift draws the mock $100 gift card with the +$25 bonus; ?art=pack draws the 20 + 10 bundle.
+     ?art=gift draws the mock $100 gift card with the +$25 bonus over the pink studio tree;
+     ?art=pack draws the 20 + 10 bundle over the gold tinsel tree. Photos in tools/media/.
      Render with tools/render-holiday-email-art.sh. -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Khand:wght@700&family=Montserrat:wght@800&display=block">
 <style>
@@ -11,6 +12,10 @@
 *{box-sizing:border-box}
 html,body{margin:0;width:520px;height:300px;overflow:hidden;background:var(--black)}
 .art{position:relative;width:520px;height:300px;background:var(--black)}
+.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%}
+.shade{position:absolute;inset:0;background:rgba(11,11,11,.22)}
+.group{position:absolute;left:0;top:0;width:520px;height:300px;transform-origin:0 0;transform:translate(-22px,48px) scale(.74)}
+.group.right{transform:translate(170px,48px) scale(.74)}
 .frame{position:absolute;inset:0;border:2px solid var(--gold)}
 .card{position:absolute;left:76px;top:46px;width:300px;height:184px;background:var(--cream);border:3px solid var(--black);outline:2px solid var(--gold);border-radius:2px;transform:rotate(-5deg)}
 .lbl{position:absolute;left:22px;top:20px;font:800 10px/1 Montserrat,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-deep)}
@@ -24,7 +29,10 @@ html,body{margin:0;width:520px;height:300px;overflow:hidden;background:var(--bla
 </head>
 <body>
 <div class="art">
+  <img class="photo" id="photo" src="media/holiday-tree-pink.jpg" alt="">
+  <div class="shade"></div>
   <div class="frame"></div>
+  <div class="group" id="group">
   <div class="card">
     <div class="lbl" id="lbl">Gift card</div>
     <img src="../emails/img/ocp-puck-192.png" alt="">
@@ -32,9 +40,11 @@ html,body{margin:0;width:520px;height:300px;overflow:hidden;background:var(--bla
     <div class="unit" id="unit" hidden>Classes</div>
   </div>
   <div class="badge"><div class="plus" id="plus">+$25</div><div class="for" id="for">Bonus<br>for you</div></div>
+  </div>
 </div>
 <script>
 if (new URLSearchParams(location.search).get('art') === 'pack') {
+  photo.src = 'media/holiday-tree-gold.jpg'; photo.style.objectPosition = '50% 36%'; group.classList.add('right');
   lbl.textContent = 'Holiday bundle'; amt.textContent = '20'; unit.hidden = false;
   plus.textContent = '+10'; document.getElementById('for').innerHTML = 'Classes<br>on us';
 }
