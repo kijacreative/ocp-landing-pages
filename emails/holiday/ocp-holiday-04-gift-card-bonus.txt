@@ -1,0 +1,25 @@
+You gave. Here's yours.
+${{bonus_total}} back, ready for January.
+
+{{first_name}},
+GOOD GIFT.
+
+For every $100 in gift cards, you get $25 back. Here's yours.
+
+YOUR CODES ($25 each)
+Total: ${{bonus_total}}
+{{bonus_codes}}
+
+HOW TO REDEEM
+01 Book a class, grab a pack or shop retail at https://www.oakcliffpilates.com/class-schedule or the front desk.
+02 Enter your code at checkout. One code per purchase [confirm whether codes can stack].
+
+Good Jan 15 to Feb 28, 2027. One use per code. Not valid on memberships. No cash value.
+
+See the schedule: https://www.oakcliffpilates.com/class-schedule
+
+OCP
+@oakcliffpilates
+Bishop Arts · Uptown · Lower Greenville
+Oak Cliff Pilates, 196 W Davis St, Suite 140, Dallas, TX 75208
+You're getting this because of a recent purchase at Oak Cliff Pilates.
