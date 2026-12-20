@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Instagram carousel for the holiday offers (gift card $25 bonus and the 20 + 10 bundle), 1080x1350.
+     ?s=1 to ?s=5 picks the slide. Render with tools/render-holiday-carousel.sh. Photos in tools/media/. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Khand:wght@700&family=Montserrat:wght@500;600;800&display=block">
+<style>
+:root{--black:#0B0B0B;--cream:#F4EFE6;--gold:#C9A24A;--gold-warm:#E9C977;--gold-deep:#8E6B2A;--pink:#E63995}
+*{box-sizing:border-box}
+html,body{margin:0;width:1080px;height:1350px;overflow:hidden;background:var(--black)}
+.slide{position:relative;width:1080px;height:1350px;overflow:hidden;background:var(--black);color:var(--cream);font-family:Montserrat,Arial,sans-serif;display:none}
+.slide.on{display:block}
+.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shade{position:absolute;inset:0;background:rgba(11,11,11,.45)}
+.band{position:absolute;left:0;right:0;bottom:0;background:var(--black)}
+.frame{position:absolute;inset:32px;border:3px solid var(--gold);pointer-events:none}
+.eyebrow{margin:0;font:800 26px/1.2 Montserrat,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+.h{margin:0;font:700 200px/.84 Khand,Impact,sans-serif;text-transform:uppercase;letter-spacing:-.01em}
+.h .g{color:var(--gold)}
+.body{margin:0;font:600 36px/1.45 Montserrat,sans-serif;color:var(--cream)}
+.pad{position:absolute;left:96px;right:96px}
+.num{position:absolute;right:72px;top:72px;font:800 22px/1 Montserrat,sans-serif;letter-spacing:.28em;color:var(--gold)}
+.swipe{font:800 24px/1 Montserrat,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+/* cards */
+.card{position:absolute;width:600px;height:368px;background:var(--cream);border:5px solid var(--black);outline:4px solid var(--gold);border-radius:3px;transform:rotate(-5deg);color:var(--black)}
+.card .lbl{position:absolute;left:44px;top:40px;font:800 20px/1 Montserrat,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-deep)}
+.card img{position:absolute;right:36px;top:32px;width:116px;height:116px}
+.card .amt{position:absolute;left:36px;bottom:24px;font:700 200px/.8 Khand,Impact,sans-serif}
+.card .unit{position:absolute;left:252px;bottom:44px;font:700 72px/.84 Khand,Impact,sans-serif;text-transform:uppercase}
+.badge{position:absolute;width:264px;height:264px;border-radius:50%;background:var(--gold);border:5px solid var(--black);transform:rotate(8deg);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--black)}
+.badge .plus{font:700 116px/.8 Khand,Impact,sans-serif}
+.badge .for{margin-top:12px;font:800 20px/1.25 Montserrat,sans-serif;letter-spacing:.2em;text-transform:uppercase;text-align:center}
+.rows{margin:0;padding:0;list-style:none}
+.rows li{display:flex;gap:36px;padding:34px 0;border-top:2px solid #2A2722}
+.rows li:last-child{border-bottom:2px solid #2A2722}
+.rows b{flex:none;width:90px;font:700 84px/.8 Khand,Impact,sans-serif;color:var(--gold)}
+.rows span{font:600 34px/1.4 Montserrat,sans-serif}
+.rows em{font-style:normal;color:var(--gold-warm)}
+.pink{position:absolute;left:0;right:0;background:var(--pink);color:var(--black);text-align:center;padding:44px 60px}
+.pink .big{font:700 96px/.9 Khand,Impact,sans-serif;text-transform:uppercase}
+.pink .small{margin-top:14px;font:800 22px/1.3 Montserrat,sans-serif;letter-spacing:.24em;text-transform:uppercase}
+.handle{font:700 64px/1 Khand,Impact,sans-serif;color:var(--gold)}
+</style>
+</head>
+<body>
+
+<!-- 1 Cover -->
+<section class="slide" id="s1">
+  <img class="photo" src="media/holiday-tree-pink.jpg" alt="" style="object-position:55% 40%">
+  <div class="shade"></div>
+  <div class="frame"></div>
+  <div class="pad" style="top:110px"><p class="eyebrow">Holiday at OCP &middot; Through Dec 24</p></div>
+  <div class="pad" style="bottom:120px">
+    <h1 class="h" style="font-size:176px">Two gifts.<br><span class="g">One for you.</span></h1>
+    <p class="body" style="margin-top:36px">$25 back on gift cards. 30 classes for $560.</p>
+    <p class="swipe" style="margin-top:44px">Swipe &rarr;</p>
+  </div>
+</section>
+
+<!-- 2 Gift card -->
+<section class="slide" id="s2">
+  <img class="photo" src="media/holiday-tree-pink.jpg" alt="" style="height:760px;object-position:60% 30%">
+  <div class="shade" style="height:760px;background:rgba(11,11,11,.25)"></div>
+  <div class="band" style="top:760px"></div>
+  <div class="frame"></div>
+  <div class="num">01 / GIFT CARDS</div>
+  <div class="card" style="left:110px;top:200px"><div class="lbl">Gift card</div><img src="../emails/img/ocp-puck-192.png" alt=""><div class="amt">$100</div></div>
+  <div class="badge" style="left:640px;top:450px"><div class="plus">+$25</div><div class="for">Bonus<br>for you</div></div>
+  <div class="pad" style="top:810px">
+    <h2 class="h" style="font-size:150px">Give $100.<br><span class="g">Get $25.</span></h2>
+    <p class="body" style="margin-top:30px">Every $100 in gift cards gets you a $25 bonus code. Them on the reformer, you back in class in January.</p>
+  </div>
+</section>
+
+<!-- 3 20 + 10 -->
+<section class="slide" id="s3">
+  <img class="photo" src="media/holiday-tree-gold.jpg" alt="" style="height:760px;object-position:50% 34%">
+  <div class="shade" style="height:760px;background:rgba(11,11,11,.25)"></div>
+  <div class="band" style="top:760px"></div>
+  <div class="frame"></div>
+  <div class="num">02 / 20 + 10</div>
+  <div class="card" style="left:300px;top:200px"><div class="lbl">Holiday bundle</div><img src="../emails/img/ocp-puck-192.png" alt=""><div class="amt">20</div><div class="unit">Classes</div></div>
+  <div class="badge" style="left:96px;top:430px;transform:rotate(-8deg)"><div class="plus">+10</div><div class="for">Classes<br>on us</div></div>
+  <div class="pad" style="top:810px">
+    <h2 class="h" style="font-size:150px">Buy 20.<br><span class="g">Get 10.</span></h2>
+    <p class="body" style="margin-top:30px">One purchase, 30 classes, $560. That's $18.67 a class. Stock up for the new year or put it under the tree.</p>
+  </div>
+</section>
+
+<!-- 4 How it works -->
+<section class="slide" id="s4">
+  <div class="frame"></div>
+  <div class="pad" style="top:120px">
+    <p class="eyebrow">How it works</p>
+    <h2 class="h" style="font-size:150px;margin-top:26px">Easy<br><span class="g">math.</span></h2>
+  </div>
+  <div class="pad" style="top:560px">
+    <ul class="rows">
+      <li><b>01</b><span>Buy a gift card. It's digital, so it lands <em>instantly</em>.</span></li>
+      <li><b>02</b><span>Your $25 bonus code hits your inbox. Use it by <em>Jan 31</em>.</span></li>
+      <li><b>03</b><span>Or grab the 20 + 10. All <em>30 classes</em> land in your account at once.</span></li>
+    </ul>
+  </div>
+  <div class="pad" style="bottom:110px">
+    <p style="margin:0;font:600 24px/1.5 Montserrat,sans-serif;color:#B9B2A3">Buy by Dec 24, 2026 at 11:59pm Central. One $25 bonus code per $100 in gift cards, good on classes, packs and retail through Jan 31, 2027. Not valid on memberships. No cash value.</p>
+  </div>
+</section>
+
+<!-- 5 CTA -->
+<section class="slide" id="s5">
+  <img class="photo" src="media/holiday-tree-gold.jpg" alt="" style="object-position:50% 40%">
+  <div class="shade" style="background:rgba(11,11,11,.55)"></div>
+  <div class="frame"></div>
+  <div class="pad" style="top:140px">
+    <p class="eyebrow">Last minute still counts</p>
+    <h2 class="h" style="margin-top:26px">Ends<br><span class="g">Dec 24.</span></h2>
+  </div>
+  <div class="pink" style="top:760px"><div class="big">Midnight. Then it's gone.</div><div class="small">Gift cards and the 20 + 10, at the link in bio</div></div>
+  <div class="pad" style="bottom:110px;display:flex;align-items:center;gap:28px">
+    <img src="../emails/img/ocp-puck-192.png" alt="" style="width:120px;height:120px">
+    <div><div class="handle">@oakcliffpilates</div><div style="margin-top:14px;font:800 20px/1.3 Montserrat,sans-serif;letter-spacing:.24em;text-transform:uppercase">Bishop Arts &middot; Uptown &middot; Lower Greenville</div></div>
+  </div>
+</section>
+
+<script>
+const n = new URLSearchParams(location.search).get('s') || '1';
+document.getElementById('s' + n).classList.add('on');
+</script>
+</body>
+</html>
