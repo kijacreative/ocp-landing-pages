@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Graphics for the holiday launch email (emails/holiday/ocp-holiday-01-launch.html), 520x300 at 2x.
+     ?art=gift draws the mock $100 gift card with the +$25 bonus; ?art=pack draws the 20 + 10 bundle.
+     Render with tools/render-holiday-email-art.sh. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Khand:wght@700&family=Montserrat:wght@800&display=block">
+<style>
+:root{--black:#0B0B0B;--cream:#F4EFE6;--gold:#C9A24A;--gold-deep:#8E6B2A}
+*{box-sizing:border-box}
+html,body{margin:0;width:520px;height:300px;overflow:hidden;background:var(--black)}
+.art{position:relative;width:520px;height:300px;background:var(--black)}
+.frame{position:absolute;inset:0;border:2px solid var(--gold)}
+.card{position:absolute;left:76px;top:46px;width:300px;height:184px;background:var(--cream);border:3px solid var(--black);outline:2px solid var(--gold);border-radius:2px;transform:rotate(-5deg)}
+.lbl{position:absolute;left:22px;top:20px;font:800 10px/1 Montserrat,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-deep)}
+.card img{position:absolute;right:18px;top:16px;width:58px;height:58px}
+.amt{position:absolute;left:18px;bottom:12px;font:700 100px/.8 Khand,Impact,sans-serif;color:var(--black)}
+.unit{position:absolute;left:128px;bottom:22px;font:700 36px/.84 Khand,Impact,sans-serif;text-transform:uppercase;color:var(--black)}
+.badge{position:absolute;left:314px;top:146px;width:132px;height:132px;border-radius:50%;background:var(--gold);border:3px solid var(--black);transform:rotate(8deg);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--black)}
+.plus{font:700 58px/.8 Khand,Impact,sans-serif}
+.for{margin-top:6px;font:800 10px/1.25 Montserrat,sans-serif;letter-spacing:.2em;text-transform:uppercase;text-align:center}
+</style>
+</head>
+<body>
+<div class="art">
+  <div class="frame"></div>
+  <div class="card">
+    <div class="lbl" id="lbl">Gift card</div>
+    <img src="../emails/img/ocp-puck-192.png" alt="">
+    <div class="amt" id="amt">$100</div>
+    <div class="unit" id="unit" hidden>Classes</div>
+  </div>
+  <div class="badge"><div class="plus" id="plus">+$25</div><div class="for" id="for">Bonus<br>for you</div></div>
+</div>
+<script>
+if (new URLSearchParams(location.search).get('art') === 'pack') {
+  lbl.textContent = 'Holiday bundle'; amt.textContent = '20'; unit.hidden = false;
+  plus.textContent = '+10'; document.getElementById('for').innerHTML = 'Classes<br>on us';
+}
+</script>
+</body>
+</html>
