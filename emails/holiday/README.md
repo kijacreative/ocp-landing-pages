@@ -16,6 +16,11 @@ Built by `tools/holiday-emails.py` (run `python3 tools/holiday-emails.py`). Edit
 
 Optional Jan 24 resend of email 05: subject "One week left on your bonus."
 
+## Checkout links
+
+- Gift card ($100): `https://app.arketa.co/oakcliffpilates/pricing/checkout/wcQCbnFwzO4lzu0V9jMX` (01, 02). Buying this triggers email 04.
+- 20-pack ($560): `https://app.arketa.co/oakcliffpilates/pricing/checkout/g7KcUgVtiEt8wlwWSZt4` (01, 02). Buying this triggers email 03.
+
 ## Bonus codes
 
 Shared codes, pre-filled at checkout with `?ref=`:
@@ -31,7 +36,6 @@ Shared codes, pre-filled at checkout with `?ref=`:
 
 - [ ] Set XMAS25 and XMAS10 in Arketa to expire after Jan 31, 2027.
 - [ ] Booking link: using `https://www.oakcliffpilates.com/class-schedule` for "[booking link]". Confirm the Bonus 10-Pack and retail are reachable from there.
-- [ ] Gift card link: using the Arketa gifting page `https://app.arketa.co/oakcliffpilates/gifting`.
 - [ ] Mailing address: using Bishop Arts, 196 W Davis St, Suite 140, Dallas, TX 75208.
 - [ ] Confirm with the sender platform that 03 and 04 can go out as transactional (no unsubscribe line).
 - [ ] XMAS25 is shared, so "$25 for every $100" depends on Arketa's code limits (uses per client). Confirm a $300 buyer can use it three times.

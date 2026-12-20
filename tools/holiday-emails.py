@@ -17,7 +17,7 @@ YT = "font-family:Yellowtail,cursive;font-weight:400"
 MONO = "font-family:'Courier New',Courier,monospace"
 
 # Links
-GIFT = 'https://app.arketa.co/oakcliffpilates/gifting'
+GIFT = 'https://app.arketa.co/oakcliffpilates/pricing/checkout/wcQCbnFwzO4lzu0V9jMX'  # $100 gift card; this purchase triggers email 04
 PACK20 = 'https://app.arketa.co/oakcliffpilates/pricing/checkout/g7KcUgVtiEt8wlwWSZt4'
 BOOK = 'https://www.oakcliffpilates.com/class-schedule'
 # Bonus codes. ?ref= pre-fills the code at Arketa checkout.
