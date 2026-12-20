@@ -8,8 +8,8 @@ Built by `tools/holiday-emails.py` (run `python3 tools/holiday-emails.py`). Edit
 
 | File | Type | Sends | Subject | Preview |
 |---|---|---|---|---|
-| `ocp-holiday-01-launch` | Campaign | Sat Dec 19 | $100 in. $25 back. | Gifts for them, a bonus for you. Plus 30 classes at $18 each. |
-| `ocp-holiday-02-last-call` | Campaign | Wed Dec 23, evening | Last call. Tomorrow it's gone. | $25 back on gift cards. 30 classes at $18. Ends Dec 24. |
+| `ocp-holiday-01-launch` | Campaign | Sat Dec 19 | $100 in. $25 back. | Gifts for them, a bonus for you. Plus 30 classes at $18.67 each. |
+| `ocp-holiday-02-last-call` | Campaign | Wed Dec 23, evening | Last call. Tomorrow it's gone. | $25 back on gift cards. 30 classes at $18.67. Ends Dec 24. |
 | `ocp-holiday-03-bonus-10-pack` | Triggered (20-pack purchase) | On purchase | 10 more classes. On us. | Your code is inside. |
 | `ocp-holiday-04-gift-card-bonus` | Triggered (gift cards $100+) | On purchase | You gave. Here's yours. | $25 back for every $100, ready for January. |
 | `ocp-holiday-05-bonus-live` | Campaign to code holders | Fri Jan 15 | Your bonus is waiting. | Use it by Jan 31. |
@@ -29,7 +29,6 @@ Shared codes, pre-filled at checkout with `?ref=`:
 
 ## Open placeholders
 
-- [ ] 20-pack price: `$[540]` (01, 02). Arketa checkout `g7KcUgVtiEt8wlwWSZt4` shows $560, which is $18.67 a class, not $18. Lower the price to $540 or change the "$18 a class" copy (01, 02, 03).
 - [ ] Set XMAS25 and XMAS10 in Arketa to expire after Jan 31, 2027.
 - [ ] Booking link: using `https://www.oakcliffpilates.com/class-schedule` for "[booking link]". Confirm the Bonus 10-Pack and retail are reachable from there.
 - [ ] Gift card link: using the Arketa gifting page `https://app.arketa.co/oakcliffpilates/gifting`.
