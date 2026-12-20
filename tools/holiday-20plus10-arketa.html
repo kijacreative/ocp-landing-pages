@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Arketa product image for the holiday 20 + 10 bundle (20-class pack, $560, + Bonus 10-Pack code XMAS10).
+     780x438 like the other Arketa offer images; render with tools/render-holiday-20plus10-arketa.sh. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Khand:wght@600;700&family=Montserrat:wght@600;800&display=block">
+<style>
+:root{--black:#0B0B0B;--cream:#F4EFE6;--gold:#C9A24A;--gold-warm:#E9C977;--gold-deep:#8E6B2A;--pink:#E63995}
+*{box-sizing:border-box}
+html,body{margin:0;width:780px;height:438px;overflow:hidden;background:var(--black)}
+.art{position:relative;width:780px;height:438px;overflow:hidden;background:var(--black);color:var(--cream);font-family:Montserrat,Arial,sans-serif}
+.frame{position:absolute;inset:18px;border:2px solid var(--gold)}
+.copy{position:absolute;left:52px;top:52px;width:400px}
+.eyebrow{margin:0;font:800 12px/1.3 Montserrat,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+h1{margin:16px 0 0;white-space:nowrap;font:700 92px/.84 Khand,Impact,sans-serif;text-transform:uppercase;letter-spacing:-.01em}
+h1 span{color:var(--gold)}
+.sub{margin:18px 0 0;font:600 16px/1.45 Montserrat,sans-serif;color:var(--cream)}
+.chip{position:absolute;left:52px;bottom:50px;display:flex;gap:10px}
+.chip b{font:800 11px/1 Montserrat,sans-serif;letter-spacing:.2em;text-transform:uppercase;padding:10px 12px 9px}
+.chip .pink{background:var(--pink);color:var(--black)}
+.chip .line{border:2px solid var(--gold);color:var(--gold);padding:8px 10px 7px}
+/* the stacked cards */
+.gc{position:absolute;width:286px;height:176px;border-radius:2px}
+.gc.main{left:446px;top:78px;background:var(--cream);border:3px solid var(--black);outline:2px solid var(--gold);transform:rotate(-5deg)}
+.gc.main .lbl{position:absolute;left:22px;top:20px;font:800 10px/1 Montserrat,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-deep)}
+.gc.main .amt{position:absolute;left:18px;bottom:12px;font:700 96px/.8 Khand,Impact,sans-serif;color:var(--black)}
+.gc.main .unit{position:absolute;left:122px;bottom:22px;font:700 34px/.84 Khand,Impact,sans-serif;text-transform:uppercase;color:var(--black)}
+.gc.main img{position:absolute;right:18px;top:16px;width:58px;height:58px}
+.gc.main .name{position:absolute;right:20px;bottom:20px;font:800 10px/1.4 Montserrat,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--black);text-align:right}
+.bonus{position:absolute;left:612px;top:242px;width:128px;height:128px;border-radius:50%;background:var(--gold);border:3px solid var(--black);transform:rotate(8deg);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--black)}
+.bonus .plus{font:700 56px/.8 Khand,Impact,sans-serif}
+.bonus .for{margin-top:6px;font:800 10px/1.25 Montserrat,sans-serif;letter-spacing:.2em;text-transform:uppercase;text-align:center}
+</style>
+</head>
+<body>
+<div class="art">
+  <div class="frame"></div>
+  <div class="copy">
+    <p class="eyebrow">Holiday 20 + 10</p>
+    <h1>Buy 20.<br><span>Get 10.</span></h1>
+    <p class="sub">30 classes for $560.<br>That's $18.67 a class.</p>
+  </div>
+  <div class="chip"><b class="pink">Ends Dec 24</b><b class="line">Bonus 10 good through Jan 31</b></div>
+  <div class="gc main">
+    <div class="lbl">Class pack</div>
+    <img src="../emails/img/ocp-puck-192.png" alt="">
+    <div class="amt">20</div><div class="unit">Classes</div>
+  </div>
+  <div class="bonus"><div class="plus">+10</div><div class="for">Classes<br>on us</div></div>
+</div>
+</body>
+</html>
