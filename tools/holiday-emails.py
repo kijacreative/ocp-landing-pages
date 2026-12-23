@@ -393,6 +393,7 @@ def countdown():
 rows = [
     header('Holiday at OCP &middot; Ends tomorrow'),
     sec(h1(['Last', 'call.'], 96)
+        + f'<a href="{GIFT}" style="text-decoration:none"><img class="img-m" src="{IMG}gift-card-envelope-pink.gif" width="520" height="347" alt="A $100 OCP gift card sliding out of a black envelope, in front of the pink Christmas tree at the studio" style="display:block;width:520px;height:auto;border:0;margin-top:28px"></a>'
         + p("You have until tomorrow, Dec 24 at midnight, to buy. Gift cards are digital, so last minute still counts.", mt=18),
         pad='16px 40px 40px'),
     rule(),
