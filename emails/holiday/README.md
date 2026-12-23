@@ -6,6 +6,8 @@ Two offers. Purchase by Dec 24, 2026 at 11:59pm Central; redeem bonus codes by J
 
 Email 01 uses two graphics, `emails/img/holiday-gift-card-mock.jpg` and `emails/img/holiday-20-plus-10-graphic.jpg`, drawn in `tools/holiday-email-art.html` and rendered by `tools/render-holiday-email-art.sh`.
 
+Email 02 uses the animated gift card, `emails/img/gift-card-envelope-pink.gif`, drawn in `tools/gift-card-envelope.html` and rendered by `tools/render-gift-card-envelope-gif.py` (stills, pink and gold: `tools/render-gift-card-envelope.sh`).
+
 Built by `tools/holiday-emails.py` (run `python3 tools/holiday-emails.py`). Edit copy there, not in the HTML. Each email has a plain-text `.txt` next to it.
 
 | File | Type | Sends | Subject | Preview |
