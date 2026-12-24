@@ -366,7 +366,7 @@ Unsubscribe: {UNSUB}
 sizes['01'] = build('ocp-holiday-01-launch', '$100 in. $25 back.', 'Gifts for them, a bonus for you. Plus 30 classes at $18.67 each.', rows, text)
 
 
-# ---------------- Email 2: last call (Dec 23 evening) ----------------
+# ---------------- Email 2: last call (Dec 24) ----------------
 def offer_col(eb, head_, line, label, href, pad_style):
     return (f'<td class="stack stack-gap" width="50%" valign="top" style="width:50%;{pad_style}">'
             f'<table role="presentation" class="cream" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="{C}" style="background:{C};border:2px solid {B}"><tr><td style="padding:24px 20px">'
@@ -381,20 +381,20 @@ def countdown():
     days = [('19', 70), ('20', 58), ('21', 46), ('22', 34), ('23', 22), ('24', 10)]
     bars, labels = '', ''
     for d, h in days:
-        col = P if d == '23' else G
+        col = P if d == '24' else G
         bars += (f'<td width="16%" valign="bottom" style="padding:0 5px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">'
                  f'<tr><td height="{h}" bgcolor="{col}" style="height:{h}px;background:{col};font-size:0;line-height:0">&nbsp;</td></tr></table></td>')
-        labels += f'<td align="center" style="padding:8px 5px 0;{KH};font-size:20px;line-height:1;color:{P if d == "23" else MUTED}">{d}</td>'
+        labels += f'<td align="center" style="padding:8px 5px 0;{KH};font-size:20px;line-height:1;color:{P if d == "24" else MUTED}">{d}</td>'
     return (eyebrow('Time left &middot; December', mb=14)
             + f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr style="height:70px">{bars}</tr><tr>{labels}</tr></table>'
-            + p('Today is the pink one. Tomorrow at midnight, it all goes dark.', color=MUTED, size=14, mt=16))
+            + p('Today is the pink one. Tonight at 11:59pm, it all goes dark.', color=MUTED, size=14, mt=16))
 
 
 rows = [
-    header('Holiday at OCP &middot; Ends tomorrow'),
+    header('Holiday at OCP &middot; Ends tonight'),
     sec(h1(['Last', 'call.'], 96)
         + f'<a href="{GIFT}" style="text-decoration:none"><img class="img-m" src="{IMG}gift-card-envelope-pink.gif" width="520" height="347" alt="A $100 OCP gift card sliding out of a black envelope, in front of the pink Christmas tree at the studio" style="display:block;width:520px;height:auto;border:0;margin-top:28px"></a>'
-        + p("You have until tomorrow, Dec 24 at midnight, to buy. Gift cards are digital, so last minute still counts.", mt=18),
+        + p("You have until 11:59pm tonight to buy. Gift cards are digital, so last minute still counts.", mt=18),
         pad='16px 40px 40px'),
     rule(),
     sec(f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>'
@@ -407,13 +407,13 @@ rows = [
     rule(),
     signoff(),
 ]
-text = f'''Last call. Tomorrow it's gone.
-$25 back on gift cards. 30 classes at $18.67. Ends Dec 24.
+text = f'''Last call. Tonight it's gone.
+$25 back on gift cards. 30 classes at $18.67. Ends 11:59pm tonight.
 
-HOLIDAY AT OCP · ENDS TOMORROW
+HOLIDAY AT OCP · ENDS TONIGHT
 
 LAST CALL.
-You have until tomorrow, Dec 24 at midnight, to buy. Gift cards are digital, so last minute still counts.
+You have until 11:59pm tonight to buy. Gift cards are digital, so last minute still counts.
 
 GIFT CARDS: $100 IN. $25 BACK.
 A $25 bonus code for every $100 you give.
@@ -428,7 +428,7 @@ Get the 20 + 10: {PACK20}
 {SIGN_TXT}
 Unsubscribe: {UNSUB}
 '''
-sizes['02'] = build('ocp-holiday-02-last-call', "Last call. Tomorrow it's gone.", '$25 back on gift cards. 30 classes at $18.67. Ends Dec 24.', rows, text)
+sizes['02'] = build('ocp-holiday-02-last-call', "Last call. Tonight it's gone.", '$25 back on gift cards. 30 classes at $18.67. Ends 11:59pm tonight.', rows, text)
 
 
 # ---------------- Email 5: gift card bonus reminder (Jan 15, gift card buyers) ----------------

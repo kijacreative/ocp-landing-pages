@@ -13,7 +13,7 @@ Built by `tools/holiday-emails.py` (run `python3 tools/holiday-emails.py`). Edit
 | File | Type | Sends | Subject | Preview |
 |---|---|---|---|---|
 | `ocp-holiday-01-launch` | Campaign | Sat Dec 19 | $100 in. $25 back. | Gifts for them, a bonus for you. Plus 30 classes at $18.67 each. |
-| `ocp-holiday-02-last-call` | Campaign | Wed Dec 23, evening | Last call. Tomorrow it's gone. | $25 back on gift cards. 30 classes at $18.67. Ends Dec 24. |
+| `ocp-holiday-02-last-call` | Campaign | Thu Dec 24 | Last call. Tonight it's gone. | $25 back on gift cards. 30 classes at $18.67. Ends 11:59pm tonight. |
 | `ocp-holiday-03-20-plus-10` | Triggered (20 + 10 bundle purchase), optional | On purchase | 30 classes. All yours. | Your 20 + 10 is in your account. |
 | `ocp-holiday-04-gift-card-bonus` | Triggered (gift cards $100+) | On purchase | You gave. Here's yours. | $25 back for every $100, ready for January. |
 | `ocp-holiday-05-bonus-live` | Campaign to code holders | Fri Jan 15 | Your bonus is waiting. | Use it by Jan 31. |
