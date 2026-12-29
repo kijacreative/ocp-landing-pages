@@ -5,7 +5,6 @@ Static landing pages served at `lp.oakcliffpilates.com`. Each page lives in its 
 | Path | Page |
 | --- | --- |
 | `/59unlimited` | $59 one week unlimited, Arketa checkout embedded |
-| `/daylightunlimited` | Daylight Unlimited, $139/mo weekday 10 to 4, Arketa checkout embedded |
 | `/ratelock` | Members-only 2027 rate lock: choose a plan before Dec 31, 2026, links to Arketa checkout |
 | `/upgrade25` | Intro offer clients: $25 off the first month with code UPGRADE25, plus the 2027 rate lock if they join before Dec 31, 2026 |
 | `/blackfriday` | Black Friday Nov 17 to Dec 1, 2026: all five offers with Arketa checkout links, a countdown, and a "That's a wrap" state after the sale (preview with `?ended=1`) |
