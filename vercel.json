@@ -34,6 +34,16 @@
       "permanent": false
     },
     {
+      "source": "/popup",
+      "destination": "/popups",
+      "permanent": false
+    },
+    {
+      "source": "/pop-ups",
+      "destination": "/popups",
+      "permanent": false
+    },
+    {
       "source": "/on-demand",
       "destination": "/ondemand",
       "permanent": false

@@ -19,6 +19,8 @@ Static landing pages served at `lp.oakcliffpilates.com`. Each page lives in its 
 | `/ondemand` | OCP On Demand: the free Power Flow class, early-access sign-up, pricing and the three studios. The free class plays from the YouTube id in `VIDEO_ID` at the bottom of `ondemand/index.html` (`0X4lvmunmeY`); leave it empty and the poster reads "Dropping soon" with the button disabled. Sign-ups go to the Arketa "On Demand Early Access" intake form (`eT0BPPfWScplO9wQgJGk`). Collects first name, last name, email and phone (sent as E.164), matching that form's required fields, plus an unticked SMS opt-in. `/on-demand` redirects here |
 | `/holidaydrives` | Holiday 2026 give-back: the Dallas Youth Sports Christmas Toy Drive (with TAX SZN and partners, through Dec 11) and the Youth180 Holiday Board Game Drive (150 games + 50 hot chocolate kits, through Dec 14), drop-off spots, the Amazon wish list, both flyers and a share button |
 | `/snoop` | Snoop on the Stoop, 12 Days of OCP Christmas (Dec 12 to 23, 2026): the tree photo with the Snoop cutout on the title, and 12 day tiles. Fill in each day's studio and time in the `DAYS` object at the bottom of `snoop/index.html`; empty days show "Details soon". Today's tile is marked (preview a day with `?day=16`) |
+| `/popups` | Studio pop-ups for local brands: Studio $100 and Spotlight $250, what's included, fit rules and the Arketa booking embed. `/popup` and `/pop-ups` redirect here. See "Studio pop-ups" below |
+| `/popups/details` | Brand details form for booked pop-ups: business info, date, offer, logo and up to three photos. `?package=studio` or `spotlight` and `?studio=uptown` preselect. Not indexed |
 | `/review` | Review request: pick your studio (Bishop Arts, Uptown, Lower Greenville) and go to its RevuBlast review link. `?studio=bishop`, `uptown` or `lower-greenville` outlines that studio. `?location=<Arketa location name>` skips the picker and goes straight to that studio's link (used by the review email's 4 and 5 stars) |
 | `/reviews` | Branded Google reviews carousel, made to be embedded. Pulls all three studios' reviews live from the RevuBlast feed, with the overall rating, a studio filter and a Leave a review button. See "Reviews embed" below |
 
@@ -133,6 +135,16 @@ Sign-ups land in the Google Sheet [Cliff Club List Sign-ups](https://docs.google
 4. Copy the web app URL (ends in `/exec`) into `CLIFF_CLUB_LIST_ENDPOINT` at the top of the script in `cliffclub/index.html`, then deploy the site.
 
 After editing the script, use Deploy > Manage deployments > Edit > New version so the same URL keeps working.
+
+### Studio pop-ups
+
+`/emails/popups/` is the kit for Isabel: the plan, outreach emails and follow-ups with copy buttons, the two booking confirmations and the Arketa descriptions. It's generated: edit `tools/build-popup-emails.py`, then run `python3 tools/build-popup-emails.py`.
+
+**Booking.** Paste each package's Arketa link into `ARKETA` at the bottom of `popups/index.html`. Until then that package shows "Hold your date with Isabel". Arketa only allows embedding from its `/iframe/` URLs, so the page converts a normal share link for the embed.
+
+**Brand details.** The form posts to a Google Apps Script that adds a row to the "Studio Pop-Ups" Sheet, saves files in one Drive folder per booking, emails Isabel and sends the brand a copy. Setup steps are at the top of `tools/popup-apps-script.gs`. Its `/exec` URL goes in `POPUP_FORM_ENDPOINT` in `popups/details/index.html`. Until then the live form shows "That didn't go through" with Isabel's email. A second submission from the same email is marked "Update"; use the newest row.
+
+After editing `popups/css/popups.css` or `popups/details/form.js`, raise the `?v=` where the pages load it.
 
 ### Shop Small sign-ups
 
