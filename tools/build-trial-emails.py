@@ -18,7 +18,6 @@ OUT = ROOT / "emails" / "trial"
 IMG = os.environ.get("ASSET_BASE", "https://lp.oakcliffpilates.com/emails/img").rstrip("/")
 
 # ── Offer facts (Arketa catalog, 2026-10-01) ─────────────────────────────
-DAYLIGHT = "$119"          # design default; drip copy said $139, ads settled on $119
 SINGLE_STUDIO = "$159"
 UNLIMITED = "$209"
 PACKS = [("12 classes", "$189"), ("8 classes", "$159"), ("4 classes", "$99")]  # monthly memberships
@@ -462,7 +461,7 @@ def e6():
             + "</td></tr>\n")
 
     def card(name, price, copy, cls):
-        return (f'<td class="stack {cls}" valign="top" width="50%" style="padding:0 6px 0 0">'
+        return (f'<td class="stack {cls}" valign="top" width="100%" style="padding:0">'
                 f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>'
                 f'<td bgcolor="{CARD}" style="background:{CARD};border:1px solid {RULE_GOLD};border-radius:8px;padding:18px">'
                 f'<div style="font-family:{FD};font-size:22px;line-height:.9;font-weight:700;text-transform:uppercase;color:{CREAM}">{name}</div>'
@@ -471,13 +470,9 @@ def e6():
                 + p(copy, 14, mb=0, lh="1.55") + "</td></tr></table></td>")
 
     cards = (f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>'
-             + card("Daylight Unlimited", DAYLIGHT, "Unlimited weekday classes between 10am and 4pm, all three studios. "
-                    "If your week was mostly midday, this is the one.", "card-m")
              + card("Single Studio Unlimited", SINGLE_STUDIO, "Unlimited at one location. If you went to the same studio "
                     "every time, this is cheaper for exactly what you already did.", "")
-             + "</tr></table>").replace('style="padding:0 6px 0 0"', 'style="padding:0 6px 0 0"', 1)
-    # second card gets the gap on its left instead of its right
-    cards = cards[::-1].replace('"0 0 6px 0:gniddap"', '"0 0 0 6px:gniddap"', 1)[::-1]
+             + "</tr></table>")
     m2, m2m = vpad(36, 10, 56)
     t2, t2m = vpad(28, 8, 40)
     g, gm = vpad(32, 9, 48)
@@ -511,8 +506,7 @@ def e7():
                   "or a 4, 8 or 12-class membership. Good through [DATE], so tonight isn't actually the deadline for deciding.", mb=16)
                 .replace("margin:0 0 16px", f"margin:{tt}px 0 16px")
               + button("Join with 25 off", UNLIMITED_URL, "outline")
-              + p(f"Daylight Unlimited at {DAYLIGHT} and Single Studio at {SINGLE_STUDIO} are both there too if the full "
-                  "unlimited is more than you need.", 14, DIM, 0, "1.6").replace("margin:0 0 0px", "margin:16px 0 0"), 0, 0)
+              + p(f"Single Studio Unlimited at {SINGLE_STUDIO} is there too if you only go to one studio.", 14, DIM, 0, "1.6").replace("margin:0 0 0px", "margin:16px 0 0"), 0, 0)
         + spacer(g, gm) + footer()
     )
 
@@ -530,8 +524,7 @@ def e8a():
                   "12-class membership.", mb=0), t, 0, tm)
         + row(ladder(34, 46, 22, sub=False)
               + button("Pick up where you left off", PRICING, mt=20)
-              + p(f"Daylight Unlimited at {DAYLIGHT} and Single Studio at {SINGLE_STUDIO} are both options if you want "
-                  "something narrower.", 14, DIM, 0, "1.6").replace("margin:0 0 0px", "margin:20px 0 0"), l, 0, lm)
+              + p(f"Single Studio Unlimited at {SINGLE_STUDIO} is an option if you only go to one studio.", 14, DIM, 0, "1.6").replace("margin:0 0 0px", "margin:20px 0 0"), l, 0, lm)
         + spacer(g, gm) + locations() + footer()
     )
 
@@ -540,8 +533,8 @@ def e8b():
     return plain(
         ["Your week's over and you didn't get much out of it. We'd rather ask why than pretend otherwise.",
          "Usually it's one of three things.",
-         f"<strong>The times didn't work.</strong> Most of the schedule is early morning and evening. If your free hours "
-         f"are the middle of the day, Daylight Unlimited is {DAYLIGHT} a month for 53 weekday classes between 10 and 4.",
+         f"<strong>The times didn't work.</strong> Most of the schedule is early morning and evening, but each studio "
+         f"runs its own. Check all three before you rule it out.",
          f"<strong>It's across town.</strong> Three studios. Bishop Arts, Uptown, Lower Greenville. One is likely closer "
          f"than the one you tried. Single Studio Unlimited is {SINGLE_STUDIO} a month for one location.",
          "<strong>It wasn't for you.</strong> Completely fair, and you won't hear from us about it again.",
