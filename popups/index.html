@@ -34,7 +34,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Khand:wght@700&family=Montserrat:wght@500;700&display=swap">
-<link rel="stylesheet" href="/popups/css/popups.css?v=1">
+<link rel="stylesheet" href="/popups/css/popups.css?v=2">
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KZWDNT3" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -98,18 +98,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </div></section>
 
 <section class="section light" id="book" tabindex="-1"><div class="wrap narrow">
-  <div class="head"><h2>Book your pop-up</h2><p>Choose a package and pay online. Then send us your logo, photos and offer so we can start promoting you.</p></div>
-  <div class="pick" role="group" aria-label="Choose a package">
-    <button type="button" data-pick="studio" aria-pressed="true">Studio Pop-Up <b>$100</b></button>
-    <button type="button" data-pick="spotlight" aria-pressed="false">Spotlight Pop-Up <b>$250</b></button>
+  <div class="head"><h2>Book your pop-up</h2><p>Choose your studio and date, then pay online. In the list, BA is Bishop Arts and LG is Lower Greenville.</p></div>
+  <div class="embed">
+    <iframe id="sutraWidgetIframe" src="https://app.arketa.co/iframe/oakcliffpilates/privates/by-service/pK1AjFMMZTHrmTtN0pd1" title="Book and pay for your pop-up" width="100%" allowfullscreen allow="payment https://app.arketa.co https://pay.arketa.co; fullscreen"></iframe>
   </div>
-  <div class="embed" aria-live="polite">
-    <div class="hold" data-hold><h3>Hold your date with Isabel</h3>
-      <p>Online booking for this package opens soon. Email Isabel with your brand, the studio you want and a couple of dates that work.</p>
-      <a class="btn black" data-hold-link href="mailto:isabel@oakcliffpilates.com?subject=Studio%20pop-up">Email Isabel</a></div>
-    <iframe data-frame title="Book and pay for your pop-up" allow="payment" hidden></iframe>
-  </div>
-  <p style="margin-top:14px" data-fallback hidden><a class="btn line" target="_blank" rel="noopener" data-fallback-link>Open booking in a full page</a></p>
+  <div class="alt"><p><b>Don't see a date that works?</b> Email Isabel with the studio and days you want.</p>
+    <p class="alt-btns"><a class="btn black" data-hold-link href="mailto:isabel@oakcliffpilates.com?subject=Pop-up%20date%20request">Email Isabel</a><a class="btn line" target="_blank" rel="noopener" href="https://app.arketa.co/oakcliffpilates/privates/by-service/pK1AjFMMZTHrmTtN0pd1">Open booking in a full page</a></p></div>
   <div class="next"><p><b>Already booked?</b> Send your brand details so your emails and posts go out on time.</p><a class="btn gold" href="/popups/details" data-details>Send brand details</a></div>
 </div></section>
 
@@ -140,44 +134,30 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <a href="mailto:isabel@oakcliffpilates.com?subject=Studio%20pop-up">isabel@oakcliffpilates.com</a>
 </div></footer>
 
+<!-- Arketa's own embed script: sizes the booking frame and allows Apple Pay and Google Pay at checkout. -->
+<script src="https://app.arketa.co/scripts/embed.js" defer></script>
 <script>
-// Paste each package's Arketa link here once it exists (the checkout or appointment page URL).
-// While a link is empty, that package shows "Hold your date with Isabel" instead of the booking tool.
-var ARKETA = {
-  studio: '',     // Studio Pop-Up, $100
-  spotlight: ''   // Spotlight Pop-Up, $250
-};
 (function () {
   var NAMES = { studio: 'Studio Pop-Up', spotlight: 'Spotlight Pop-Up' }, PRICE = { studio: 100, spotlight: 250 };
   var $ = function (s) { return document.querySelector(s); };
-  var frame = $('[data-frame]');
+  // Remembers the chosen package for the email to Isabel and the brand details form.
   function pick(t) {
-    document.querySelectorAll('[data-pick]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.pick === t)); });
-    var url = ARKETA[t];
-    $('[data-hold]').hidden = !!url; frame.hidden = !url; $('[data-fallback]').hidden = !url;
-    // Arketa's embeddable pages live under /iframe/, so a normal share link pasted above still works.
-    var embed = url.replace(/^(https:\/\/app\.arketa\.co\/)(?!iframe\/)/, '$1iframe/');
-    if (url) { if (frame.getAttribute('src') !== embed) frame.src = embed; $('[data-fallback-link]').href = url.replace('.co/iframe/', '.co/'); }
-    else {
-      frame.removeAttribute('src');
-      $('[data-hold-link]').href = 'mailto:isabel@oakcliffpilates.com?subject=' + encodeURIComponent(NAMES[t] + ' request') +
-        '&body=' + encodeURIComponent('Brand:\nWebsite or Instagram:\nStudio (Bishop Arts, Uptown or Lower Greenville):\nDates that work:\n');
-    }
     $('[data-details]').href = '/popups/details?package=' + t;
+    $('[data-hold-link]').href = 'mailto:isabel@oakcliffpilates.com?subject=' + encodeURIComponent(NAMES[t] + ' date request') +
+      '&body=' + encodeURIComponent('Brand:\nWebsite or Instagram:\nStudio (Bishop Arts, Uptown or Lower Greenville):\nDates that work:\n');
   }
-  function track(name, t) { if (window.gtag) gtag('event', name, { items: [{ item_name: NAMES[t], price: PRICE[t] }], value: PRICE[t], currency: 'USD' }); }
-  document.querySelectorAll('[data-pick]').forEach(function (b) { b.addEventListener('click', function () { pick(b.dataset.pick); track('popup_select', b.dataset.pick); }); });
   document.querySelectorAll('a[href^="#"]').forEach(function (a) {
     a.addEventListener('click', function (e) {
       e.preventDefault();
-      if (a.dataset.tier) { pick(a.dataset.tier); track('popup_select', a.dataset.tier); }
+      var t = a.dataset.tier;
+      if (t) { pick(t); if (window.gtag) gtag('event', 'popup_select', { items: [{ item_name: NAMES[t], price: PRICE[t] }], value: PRICE[t], currency: 'USD' }); }
       var el = $(a.getAttribute('href'));
       el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
       if (el.tabIndex === -1) el.focus({ preventScroll: true });
     });
   });
-  // ?package=spotlight opens with that package chosen, for links in emails.
-  pick(/[?&]package=spotlight\b/.test(location.search) ? 'spotlight' : 'studio');
+  // ?package=spotlight in a link preselects that package.
+  if (/[?&]package=(studio|spotlight)\b/.test(location.search)) pick(RegExp.$1);
 })();
 </script>
 </body>

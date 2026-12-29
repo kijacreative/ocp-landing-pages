@@ -139,7 +139,7 @@ After editing the script, use Deploy > Manage deployments > Edit > New version s
 
 `/emails/popups/` is the kit for Isabel: the plan, outreach emails and follow-ups with copy buttons, the two booking confirmations and the Arketa descriptions. It's generated: edit `tools/build-popup-emails.py`, then run `python3 tools/build-popup-emails.py`.
 
-**Booking.** Paste each package's Arketa link into `ARKETA` at the bottom of `popups/index.html`. Until then that package shows "Hold your date with Isabel". Arketa only allows embedding from its `/iframe/` URLs, so the page converts a normal share link for the embed.
+**Booking.** `/popups` embeds the Arketa service "Book a Pop-Up at OCP" (`pK1AjFMMZTHrmTtN0pd1`), one booking tool for both packages. Arketa only allows embedding from its `/iframe/` URLs. The 1200x540 Arketa covers in `popups/arketa/` come from `tools/popup-arketa.html`; re-render with `./tools/render-popup-arketa.sh`.
 
 **Brand details.** The form posts to a Google Apps Script that adds a row to the "Studio Pop-Ups" Sheet, saves files in one Drive folder per booking, emails Isabel and sends the brand a copy. Setup steps are at the top of `tools/popup-apps-script.gs`. Its `/exec` URL goes in `POPUP_FORM_ENDPOINT` in `popups/details/index.html`. Until then the live form shows "That didn't go through" with Isabel's email. A second submission from the same email is marked "Update"; use the newest row.
 
