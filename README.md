@@ -6,7 +6,7 @@ Static landing pages served at `lp.oakcliffpilates.com`. Each page lives in its 
 | --- | --- |
 | `/59unlimited` | $59 one week unlimited, Arketa checkout embedded |
 | `/ratelock` | 2027 rate lock, ended Dec 31, 2026: shows a closed message and links to oakcliffpilates.com/pricing |
-| `/upgrade25` | Intro offer clients: $25 off the first month with code UPGRADE25, plus the 2027 rate lock if they join before Dec 31, 2026 |
+| `/upgrade25` | Intro offer clients: $25 off the first month with code UPGRADE25, at 2027 prices |
 | `/blackfriday` | Black Friday Nov 17 to Dec 1, 2026: all five offers with Arketa checkout links, a countdown, and a "That's a wrap" state after the sale (preview with `?ended=1`) |
 | `/smallbusinesssaturday` | Shop Small with OCP: free Small Business Saturday (Nov 28, 2026) feature sign-up for Dallas businesses, with logo and photo upload. Closes 12:00 AM Central, Thu Nov 26 (preview the closed state with `?closed=1`). `/shop-small` redirects here |
 | `/welcome` | First-timer landing page for the New Client Specials (3 classes for $25, 1-Week Unlimited for $59, 10 classes for $145): first-class tips, a class guide, the studios, and UPGRADE25 memberships plus class packs for after the intro |
