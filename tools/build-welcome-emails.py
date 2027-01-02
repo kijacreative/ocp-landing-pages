@@ -39,7 +39,7 @@ header, locations, footer, numbered, vpad, rule = T.header, T.locations, T.foote
 
 # ── Links ────────────────────────────────────────────────────────────────
 NAME = "{{clientFirstName}}"                     # Arketa merge tag
-WELCOME = "https://lp.oakcliffpilates.com/welcome"
+WELCOME = "https://www.oakcliffpilates.com/welcome"
 FIRST_CLASS = f"{WELCOME}#first-class"
 CLASSES = f"{WELCOME}#classes"
 AFTER = f"{WELCOME}#after"                       # UPGRADE25 memberships + class packs
@@ -417,7 +417,7 @@ EMAILS = [
          preheader="Pick an intro offer and book your first reformer class. 1 week unlimited for $59 to start.",
          sms=[dict(when="On new client added, with email 0",
                    text=f"Hi {NAME}, welcome to Oak Cliff Pilates! New clients get 1 week unlimited for $59. Book: "
-                        "lp.oakcliffpilates.com/welcome Reply STOP to opt out")]),
+                        "oakcliffpilates.com/welcome Reply STOP to opt out")]),
     dict(id="e0b", file="00b-guest-pass", phase=0, trigger="Alternative to 00 · new client who came in on a guest pass",
          build=e0b,
          subjects=["Thanks for coming in. Your next week is $59.", "Your friend was right about OCP",
@@ -425,13 +425,13 @@ EMAILS = [
          preheader="Your guest pass didn't use up your intro offer. 1 week unlimited for $59 to keep it going.",
          sms=[dict(when="After the guest pass class, with email 00B",
                    text=f"Hi {NAME}, thanks for coming to OCP as a guest! Your intro offer: 1 week unlimited for $59. "
-                        "lp.oakcliffpilates.com/welcome Reply STOP to opt out")]),
+                        "oakcliffpilates.com/welcome Reply STOP to opt out")]),
     dict(id="e1", file="01-welcome", phase=1, trigger="On purchase of a New Client Special", build=e1,
          subjects=["You're in. Welcome to OCP.", "We're so glad you're here", "Your first class starts here"],
          preheader="Tips for your first class, which class to take first, and the link to book it.",
          sms=[dict(when="On purchase, with email 1",
                    text=f"Hi {NAME}, welcome to Oak Cliff Pilates! Your intro is ready. First-timer tips + booking: "
-                        "lp.oakcliffpilates.com/welcome Reply STOP to opt out"),
+                        "oakcliffpilates.com/welcome Reply STOP to opt out"),
               dict(when="Day before first booked class (optional)",
                    text=f"See you tomorrow, {NAME}! Arrive 10 min early, wear fitted clothes + bring grip socks. "
                         "Tell the desk it's your first class and we'll set you up.")]),
@@ -446,7 +446,7 @@ EMAILS = [
          preheader="Use UPGRADE25 for $25 off any month-to-month membership. Or grab a class pack, no commitment.",
          sms=[dict(when="Purchase + 10 days, with email 3",
                    text=f"{NAME}, make OCP part of your week. Code UPGRADE25 = $25 off your first month of membership. "
-                        "Packs too: lp.oakcliffpilates.com/welcome#after")]),
+                        "Packs too: oakcliffpilates.com/welcome#after")]),
 ]
 
 

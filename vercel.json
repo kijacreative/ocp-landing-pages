@@ -19,6 +19,11 @@
       "permanent": false
     },
     {
+      "source": "/welcome",
+      "destination": "https://www.oakcliffpilates.com/welcome",
+      "permanent": false
+    },
+    {
       "source": "/cliffclub",
       "destination": "https://www.oakcliffpilates.com/events/cliffclub",
       "permanent": false

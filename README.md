@@ -9,7 +9,7 @@ Static landing pages served at `lp.oakcliffpilates.com`. Each page lives in its 
 | `/upgrade25` | Intro offer clients: $25 off the first month with code UPGRADE25, at 2027 prices |
 | `/blackfriday` | Black Friday Nov 17 to Dec 1, 2026: all five offers with Arketa checkout links, a countdown, and a "That's a wrap" state after the sale (preview with `?ended=1`) |
 | `/smallbusinesssaturday` | Shop Small with OCP: free Small Business Saturday (Nov 28, 2026) feature sign-up for Dallas businesses, with logo and photo upload. Closes 12:00 AM Central, Thu Nov 26 (preview the closed state with `?closed=1`). `/shop-small` redirects here |
-| `/welcome` | First-timer landing page for the New Client Specials (1-Week Unlimited for $59, 10 classes for $159): first-class tips, a class guide, the studios, and UPGRADE25 memberships plus class packs for after the intro |
+| `/welcome` | Redirects to the Framer page at https://www.oakcliffpilates.com/welcome. Source page kept here: first-timer landing page for the New Client Specials (1-Week Unlimited for $59, 10 classes for $159): first-class tips, a class guide, the studios, and UPGRADE25 memberships plus class packs for after the intro |
 | `/cliffclub` | Cliff Club invite list sign-up plus every upcoming Cliff Club event, rendered from `cliffclub/events.json` |
 | `/signatures` | Team email signatures (Kiel, Isabel, Charley, Stephanie, Amanda, general OCP) to copy into Gmail, Apple Mail or Outlook. `?p=isabel` opens one person. Not indexed |
 | `/newleadform` | Branded intro offer sign-up form, made to be embedded. Sends leads to the Arketa "New Client Offers" intake form (lead source `introoffer`), then goes to `oakcliffpilates.com/intro-offers`. See "New lead form" below |
