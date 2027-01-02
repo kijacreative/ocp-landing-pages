@@ -3,8 +3,8 @@
 
 Email 00 goes to every new client added in Arketa and sells the intro offers;
 00B replaces it for clients who came in on a member's guest pass.
-Emails 01 to 03 are triggered by the purchase of any New Client Special in Arketa (3 classes for $25,
-1-Week Unlimited for $59, 10 classes for $145). Every email points first timers to
+Emails 01 to 03 are triggered by the purchase of any New Client Special in Arketa
+(1-Week Unlimited for $59, 10 classes for $159). Every email points first timers to
 the /welcome landing page.
 
 Visual source: the updated brand (welcome/css/tokens.css, Khand + Montserrat, gold on
@@ -42,20 +42,22 @@ NAME = "{{clientFirstName}}"                     # Arketa merge tag
 WELCOME = "https://lp.oakcliffpilates.com/welcome"
 FIRST_CLASS = f"{WELCOME}#first-class"
 CLASSES = f"{WELCOME}#classes"
-AFTER = f"{WELCOME}#after"                       # UPGRADE25 memberships + class packs
+AFTER = f"{WELCOME}#after"                       # class packs
+MEMBERSHIP_PAGE = "https://www.oakcliffpilates.com/upgrade25"  # same 3-month rates as these emails
 SCHEDULE = T.SCHEDULE
 CHECKOUT = "https://app.arketa.co/oakcliffpilates/pricing/checkout/"
 CODE = "UPGRADE25"
 
-# ── Offer facts (Arketa catalog, 2026-11-12) ─────────────────────────────
+# ── Offer facts (Arketa catalog, 2027-01-01. Unlimited is the 3-month commitment rate, classes are month to month) ─────────────────────────────
 # name, detail, monthly price, first month with UPGRADE25
-MEMBERSHIPS = [("All-Studio Unlimited", "Every class, all 3 studios", "$209", "$184"),
-               ("Home Studio Unlimited", "Unlimited at one studio", "$189", "$164"),
-               ("12 classes a month", "The Regular", "$189", "$164"),
-               ("8 classes a month", "Perfect Balance", "$159", "$134"),
-               ("4 classes a month", "OCP Lite", "$99", "$74")]
-PACKS = [("5 classes", "$145", "$29 a class"), ("10 classes", "$290", "$29 a class"),
-         ("20 classes", "$560", "$28 a class"), ("40 classes", "$1,080", "$27 a class")]
+MEMBERSHIPS = [("All-Studio Unlimited", "All 3 studios, 3-month commitment", "$229", "$204"),
+               ("Home Studio Unlimited", "One studio, 3-month commitment", "$199", "$174"),
+               ("12 classes a month", "The Regular", "$209", "$184"),
+               ("8 classes a month", "Perfect Balance", "$169", "$144"),
+               ("4 classes a month", "OCP Lite", "$109", "$84")]
+DROP_IN = "$35"
+PACKS = [("5 classes", "$155", "$31 a class"), ("10 classes", "$299", "$29.90 a class"),
+         ("20 classes", "$560", "$28 a class")]
 # Class guide: name, pace (1 easy, 2 steady, 3 high), one line. Mirrors /welcome.
 CLASS_GUIDE = [
     ("OG Reformer", 2, "The foundation. Full body, and every other class builds on it."),
@@ -69,11 +71,9 @@ PACE = {1: "Easy", 2: "Steady", 3: "High"}
 OFFERS = f"{WELCOME}#offers"
 # tag, name, price, detail, link label, checkout. Mirrors the /welcome offer cards.
 INTRO_OFFERS = [
-    ("Most popular", "3 classes", "$25", "Use within 30 days. About $8 a class.", "Get 3 classes for $25",
-     CHECKOUT + "CX8QBVvU6bdj31zrkZbR"),
-    ("Go all in", "1 week unlimited", "$59", "Unlimited classes for 7 days, starting at your first class.", "Get the week for $59",
+    ("Most popular", "1 week unlimited", "$59", "Unlimited classes for 7 days, starting at your first class.", "Get the week for $59",
      CHECKOUT + "08dxQyFUSU4GA782eKIz"),
-    ("Best per class", "10 classes", "$145", "Use within 90 days. $14.50 a class.", "Get 10 classes for $145",
+    ("Best per class", "10 classes", "$159", "Use within 30 days. $15.90 a class.", "Get 10 classes for $159",
      CHECKOUT + "1oNxHZVRsxdC7ZWnwTBl"),
 ]
 
@@ -168,7 +168,7 @@ def pack_table():
 
 
 def perks():
-    items = ["Book 14 days ahead", "A free guest pass every month", "Pause up to twice a year",
+    items = ["Book 14 days ahead", "A free guest pass every month with unlimited plans", "Pause up to twice a year",
              "20% off retail with All-Studio Unlimited, 10% with Home Studio"]
     return "".join(
         f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>'
@@ -185,7 +185,7 @@ def text_link(label, href, color=GOLD, mt=16):
 # ── Emails ───────────────────────────────────────────────────────────────
 
 def offer_rows():
-    """The three New Client Specials, 3 for $25 on top with weight. Each row opens its checkout."""
+    """The New Client Specials, the $59 week on top with weight. Each row opens its checkout."""
     out = []
     for i, (tag, name, price, detail, cta, href) in enumerate(INTRO_OFFERS):
         top = i == 0
@@ -246,7 +246,7 @@ def e0():
     return (
         header("New here")
         + row(eyebrow(f"Hi {NAME}, welcome to OCP.", mb=20)
-              + display(f"Your first class is {gold('$25 away.')}", 44, 11.5, 74, mb=20)
+              + display(f"Your first week is {gold('$59, unlimited.')}", 44, 11.5, 74, mb=20)
               + p("Thanks for joining us. The best way to find out if Oak Cliff Pilates is for you is to come try it, so we "
                   "made it easy: pick an intro offer below and book your first class.", 17, TEXT_LIGHT, 24)
               + button("Choose my intro offer", OFFERS), t, 0, tm)
@@ -255,13 +255,13 @@ def e0():
         + f'<tr><td style="padding:0"><a href="{OFFERS}"><img src="{IMG}/trial-first-class-setup.jpg" width="600" height="375" class="fluid" '
           f'alt="A trainer setting up a client on the reformer" style="display:block;width:600px;height:auto;max-width:100%;border:0"></a></td></tr>\n'
         + row(eyebrow("New client specials", mb=14)
-              + display(f"Three ways {gold('to start')}", 34, 9, 44, ".9", "h2", mb=14, ls="-.01em")
-              + p("One-time offers for your first visit. Every one works at all three studios, on every class.", 15, mb=20, lh="1.6")
+              + display(f"Two ways {gold('to start')}", 34, 9, 44, ".9", "h2", mb=14, ls="-.01em")
+              + p("One-time offers for your first visit. Both work at all three studios, on every class.", 15, mb=20, lh="1.6")
               + offer_rows()
               + p("New clients only, one intro offer per person.", 12, DIM, 0, "1.5").replace("margin:0 0 0px", "margin:4px 0 0"),
               g, 0, gm)
         + row(display("What to expect", 34, 0, 34, ".9", "h2", mb=18, ls="-.01em") + expect
-              + button("Get 3 classes for $25", INTRO_OFFERS[0][5], mt=24)
+              + button("Get the week for $59", INTRO_OFFERS[0][5], mt=24)
               + text_link("Read the first-timer guide", FIRST_CLASS), g, 0, gm)
         + spacer(g, gm) + locations() + footer()
     )
@@ -281,10 +281,10 @@ def e0b():
     return (
         header("Guest pass")
         + row(eyebrow(f"Hi {NAME}, thanks for coming in.", mb=20)
-              + display(f"Your first class was on a friend. {gold('The next three are $25.')}", 44, 11.5, 70, mb=20)
+              + display(f"Your first class was on a friend. {gold('The next week is $59.')}", 44, 11.5, 70, mb=20)
               + p("A member brought you in on their guest pass, which means someone already thinks you'll love it here. "
-                  "Keep it going: as a new client you can still grab an intro offer, starting with 3 classes for $25.", 17, TEXT_LIGHT, 24)
-              + button("Get 3 classes for $25", INTRO_OFFERS[0][5]), t, 0, tm)
+                  "Keep it going: as a new client you can still grab an intro offer, starting with 1 week unlimited for $59.", 17, TEXT_LIGHT, 24)
+              + button("Get the week for $59", INTRO_OFFERS[0][5]), t, 0, tm)
         + spacer(g, gm)
         + f'<tr><td style="padding:0"><a href="{OFFERS}"><img src="{IMG}/trial-lower-greenville.jpg" width="600" height="750" class="fluid" '
           f'alt="Clients on the reformers at Lower Greenville" style="display:block;width:600px;height:auto;max-width:100%;border:0"></a></td></tr>\n'
@@ -369,7 +369,7 @@ def e2():
                     + code_box(dark=False)
                     + p(f"Use code {strong(CODE, BLACK)} at checkout for $25 off the first month of any membership, from "
                         "4 classes a month to All-Studio Unlimited.", 15, BLACK, 0, "1.6").replace("margin:0 0 0px", "margin:18px 0 0")
-                    + button("See memberships", AFTER, "outline", mt=20).replace(f"background:{BLACK};border:1px solid {GOLD}", f"background:{BLACK};border:1px solid {BLACK}"))
+                    + button("See memberships", MEMBERSHIP_PAGE, "outline", mt=20).replace(f"background:{BLACK};border:1px solid {GOLD}", f"background:{BLACK};border:1px solid {BLACK}"))
         + spacer(g, gm) + locations() + footer()
     )
 
@@ -384,10 +384,12 @@ def e3():
               + p("Your intro was the warm-up. A membership is how it turns into a routine, and right now UPGRADE25 takes "
                   "$25 off your first month.", 17, TEXT_LIGHT, 24)
               + code_box()
-              + p("Enter it at checkout. Works on every monthly membership.", 13, DIM, 0, "1.5").replace("margin:0 0 0px", "margin:12px 0 0"),
+              + p("Enter it at checkout. Works on every membership below.", 13, DIM, 0, "1.5").replace("margin:0 0 0px", "margin:12px 0 0"),
               t, 0, tm)
         + row(membership_table()
-              + button("Claim $25 off", AFTER, mt=22), *vpad(28, 8, 40)[:1], 0, vpad(28, 8, 40)[1])
+              + p("Unlimited is billed monthly with a 3-month minimum, then the same rate until you cancel. Class memberships are "
+                  "month to month.", 14, TEXT, 0, "1.6").replace("margin:0 0 0px", "margin:16px 0 0")
+              + button("Claim $25 off", MEMBERSHIP_PAGE, mt=22), *vpad(28, 8, 40)[:1], 0, vpad(28, 8, 40)[1])
         + row(eyebrow("Every membership includes", mb=14) + perks(), *vpad(28, 8, 40)[:1], 0, vpad(28, 8, 40)[1])
         + spacer(g, gm)
         + row(display(f"Not ready {gold('to commit?')}", 34, 9, 44, ".9", "h2", mb=14, ls="-.01em")
@@ -395,7 +397,7 @@ def e3():
                   "The bigger the pack, the less each class costs.", 15, mb=20, lh="1.6")
               + pack_table()
               + button("Buy a class pack", AFTER, "outline", mt=22)
-              + p("Or drop in any time for $30 a class.", 13, DIM, 0, "1.5").replace("margin:0 0 0px", "margin:12px 0 0"),
+              + p(f"Or drop in any time for {DROP_IN} a class.", 13, DIM, 0, "1.5").replace("margin:0 0 0px", "margin:12px 0 0"),
               g, 0, gm, extra=f"border-top:1px solid {RULE_GOLD};")
         + spacer(g, gm)
         + row(rule(RULE_SOFT)
@@ -410,19 +412,19 @@ def e3():
 # the segment limit to 70 characters.
 EMAILS = [
     dict(id="e0", file="00-new-client", phase=0, trigger="On new client added, no purchase yet", build=e0,
-         subjects=["Welcome to OCP. Your first class is $25 away.", "3 classes for $25, just for new clients",
+         subjects=["Welcome to OCP. Your first week is $59.", "1 week unlimited for $59, just for new clients",
                    "Ready for your first class?"],
-         preheader="Pick an intro offer and book your first reformer class. 3 classes for $25 to start.",
+         preheader="Pick an intro offer and book your first reformer class. 1 week unlimited for $59 to start.",
          sms=[dict(when="On new client added, with email 0",
-                   text=f"Hi {NAME}, welcome to Oak Cliff Pilates! New clients get 3 classes for $25. Grab yours + book: "
+                   text=f"Hi {NAME}, welcome to Oak Cliff Pilates! New clients get 1 week unlimited for $59. Book: "
                         "lp.oakcliffpilates.com/welcome Reply STOP to opt out")]),
     dict(id="e0b", file="00b-guest-pass", phase=0, trigger="Alternative to 00 · new client who came in on a guest pass",
          build=e0b,
-         subjects=["Thanks for coming in. The next 3 classes are $25.", "Your friend was right about OCP",
-                   "Come back for 3 classes for $25"],
-         preheader="Your guest pass didn't use up your intro offer. 3 classes for $25 to keep it going.",
+         subjects=["Thanks for coming in. Your next week is $59.", "Your friend was right about OCP",
+                   "Come back for a week unlimited, $59"],
+         preheader="Your guest pass didn't use up your intro offer. 1 week unlimited for $59 to keep it going.",
          sms=[dict(when="After the guest pass class, with email 00B",
-                   text=f"Hi {NAME}, thanks for coming to OCP as a guest! Your intro offer is still yours: 3 classes for $25. "
+                   text=f"Hi {NAME}, thanks for coming to OCP as a guest! Your intro offer: 1 week unlimited for $59. "
                         "lp.oakcliffpilates.com/welcome Reply STOP to opt out")]),
     dict(id="e1", file="01-welcome", phase=1, trigger="On purchase of a New Client Special", build=e1,
          subjects=["You're in. Welcome to OCP.", "We're so glad you're here", "Your first class starts here"],

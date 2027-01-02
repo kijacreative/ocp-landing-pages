@@ -5,15 +5,15 @@
     "phase": 0,
     "trigger": "On new client added, no purchase yet",
     "subjects": [
-      "Welcome to OCP. Your first class is $25 away.",
-      "3 classes for $25, just for new clients",
+      "Welcome to OCP. Your first week is $59.",
+      "1 week unlimited for $59, just for new clients",
       "Ready for your first class?"
     ],
-    "preheader": "Pick an intro offer and book your first reformer class. 3 classes for $25 to start.",
+    "preheader": "Pick an intro offer and book your first reformer class. 1 week unlimited for $59 to start.",
     "sms": [
       {
         "when": "On new client added, with email 0",
-        "text": "Hi {{clientFirstName}}, welcome to Oak Cliff Pilates! New clients get 3 classes for $25. Grab yours + book: lp.oakcliffpilates.com/welcome Reply STOP to opt out"
+        "text": "Hi {{clientFirstName}}, welcome to Oak Cliff Pilates! New clients get 1 week unlimited for $59. Book: lp.oakcliffpilates.com/welcome Reply STOP to opt out"
       }
     ]
   },
@@ -23,15 +23,15 @@
     "phase": 0,
     "trigger": "Alternative to 00 \u00b7 new client who came in on a guest pass",
     "subjects": [
-      "Thanks for coming in. The next 3 classes are $25.",
+      "Thanks for coming in. Your next week is $59.",
       "Your friend was right about OCP",
-      "Come back for 3 classes for $25"
+      "Come back for a week unlimited, $59"
     ],
-    "preheader": "Your guest pass didn't use up your intro offer. 3 classes for $25 to keep it going.",
+    "preheader": "Your guest pass didn't use up your intro offer. 1 week unlimited for $59 to keep it going.",
     "sms": [
       {
         "when": "After the guest pass class, with email 00B",
-        "text": "Hi {{clientFirstName}}, thanks for coming to OCP as a guest! Your intro offer is still yours: 3 classes for $25. lp.oakcliffpilates.com/welcome Reply STOP to opt out"
+        "text": "Hi {{clientFirstName}}, thanks for coming to OCP as a guest! Your intro offer: 1 week unlimited for $59. lp.oakcliffpilates.com/welcome Reply STOP to opt out"
       }
     ]
   },
