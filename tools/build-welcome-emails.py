@@ -168,7 +168,7 @@ def pack_table():
 
 
 def perks():
-    items = ["Book 14 days ahead", "A free guest pass every month", "Pause up to twice a year",
+    items = ["Book 14 days ahead", "A free guest pass every month with unlimited plans", "Pause up to twice a year",
              "20% off retail with All-Studio Unlimited, 10% with Home Studio"]
     return "".join(
         f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>'

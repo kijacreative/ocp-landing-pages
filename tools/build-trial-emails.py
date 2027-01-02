@@ -140,7 +140,7 @@ def header(tag):
     return (f'<tr><td class="px" style="padding:20px {PX_D}px;border-bottom:1px solid {RULE_GOLD}">'
             f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>'
             f'<td style="vertical-align:middle"><a href="{SITE}" style="text-decoration:none">'
-            f'<img src="{IMG}/logo-puck-80.png" width="40" height="40" alt="Oak Cliff Pilates" '
+            f'<img src="{IMG}/ocp-puck-192.png" width="40" height="40" alt="Oak Cliff Pilates" '
             f'style="display:inline-block;vertical-align:middle;border:0;width:40px;height:40px">'
             f'<span style="display:inline-block;vertical-align:middle;padding-left:12px;font-family:{FB};'
             f'font-size:11px;line-height:1;font-weight:600;letter-spacing:.3em;text-transform:uppercase;'
