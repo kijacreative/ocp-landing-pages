@@ -13,7 +13,7 @@
     "sms": [
       {
         "when": "On new client added, with email 0",
-        "text": "Hi {{clientFirstName}}, welcome to Oak Cliff Pilates! New clients get 1 week unlimited for $59. Book: lp.oakcliffpilates.com/welcome Reply STOP to opt out"
+        "text": "Hi {{clientFirstName}}, welcome to Oak Cliff Pilates! New clients get 1 week unlimited for $59. Book: oakcliffpilates.com/welcome Reply STOP to opt out"
       }
     ]
   },
@@ -31,7 +31,7 @@
     "sms": [
       {
         "when": "After the guest pass class, with email 00B",
-        "text": "Hi {{clientFirstName}}, thanks for coming to OCP as a guest! Your intro offer: 1 week unlimited for $59. lp.oakcliffpilates.com/welcome Reply STOP to opt out"
+        "text": "Hi {{clientFirstName}}, thanks for coming to OCP as a guest! Your intro offer: 1 week unlimited for $59. oakcliffpilates.com/welcome Reply STOP to opt out"
       }
     ]
   },
@@ -49,7 +49,7 @@
     "sms": [
       {
         "when": "On purchase, with email 1",
-        "text": "Hi {{clientFirstName}}, welcome to Oak Cliff Pilates! Your intro is ready. First-timer tips + booking: lp.oakcliffpilates.com/welcome Reply STOP to opt out"
+        "text": "Hi {{clientFirstName}}, welcome to Oak Cliff Pilates! Your intro is ready. First-timer tips + booking: oakcliffpilates.com/welcome Reply STOP to opt out"
       },
       {
         "when": "Day before first booked class (optional)",
@@ -89,7 +89,7 @@
     "sms": [
       {
         "when": "Purchase + 10 days, with email 3",
-        "text": "{{clientFirstName}}, make OCP part of your week. Code UPGRADE25 = $25 off your first month of membership. Packs too: lp.oakcliffpilates.com/welcome#after"
+        "text": "{{clientFirstName}}, make OCP part of your week. Code UPGRADE25 = $25 off your first month of membership. Packs too: oakcliffpilates.com/welcome#after"
       }
     ]
   }
