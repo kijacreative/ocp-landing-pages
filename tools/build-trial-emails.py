@@ -17,9 +17,9 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "emails" / "trial"
 IMG = os.environ.get("ASSET_BASE", "https://lp.oakcliffpilates.com/emails/img").rstrip("/")
 
-# ── Offer facts (Arketa catalog, 2027-01-01. Month to month) ─────────────────────────────
-SINGLE_STUDIO = "$229"
-UNLIMITED = "$289"
+# ── Offer facts (Arketa catalog, 2027-01-01. Unlimited is the 3-month commitment rate, classes are month to month) ─────────────────────────────
+SINGLE_STUDIO = "$199"
+UNLIMITED = "$229"
 PACKS = [("12 classes", "$209"), ("8 classes", "$169"), ("4 classes", "$109")]  # monthly memberships
 
 # ── Links ────────────────────────────────────────────────────────────────
@@ -27,8 +27,8 @@ SITE = "https://oakcliffpilates.com"
 # Live WordPress URLs. The rebuilt site's /schedule and /pricing paths aren't live yet.
 SCHEDULE = f"{SITE}/class-schedule/"
 CLASSES = SCHEDULE          # no class-descriptions page on the live site yet
-PRICING = f"{SITE}/reformer-class-pricing/"
-UNLIMITED_URL = "https://app.arketa.co/oakcliffpilates/pricing/checkout/NYH9dctoUSiY9llrTpDz"  # where UPGRADE25 gets entered
+UPGRADE = "https://www.oakcliffpilates.com/upgrade25"  # shows the same 3-month rates as emails 6 to 8B
+UNLIMITED_URL = "https://app.arketa.co/oakcliffpilates/pricing/checkout/Mcyw508AqBelw94RDDYF"  # where UPGRADE25 gets entered
 UNSUBSCRIBE = "[UNSUBSCRIBE_URL]"   # swap for the sending platform's merge tag
 
 # ── Tokens (rgba hairlines pre-blended over black: Outlook drops rgba) ───
@@ -205,7 +205,7 @@ def ladder(big=38, price_big=52, row_name=24, sub=True):
            f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>'
            f'<td valign="bottom"><div style="font-family:{FD};font-size:{big}px;line-height:.85;font-weight:700;'
            f'text-transform:uppercase;color:{CREAM}">Unlimited</div>'
-           f'<div style="font-family:{FB};font-size:14px;line-height:1.4;color:{TEXT};padding-top:6px">All three studios, all hours</div></td>'
+           f'<div style="font-family:{FB};font-size:14px;line-height:1.4;color:{TEXT};padding-top:6px">All three studios, 3-month commitment</div></td>'
            f'<td valign="bottom" align="right" style="white-space:nowrap"><span style="font-family:{FD};font-size:{price_big}px;'
            f'line-height:.85;font-weight:700;color:{GOLD}">{UNLIMITED}</span><span style="font-family:{FB};font-size:13px;'
            f'font-weight:600;color:{TEXT}">/mo</span></td></tr></table></td></tr></table>')
@@ -470,7 +470,7 @@ def e6():
                 + p(copy, 14, mb=0, lh="1.55") + "</td></tr></table></td>")
 
     cards = (f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>'
-             + card("Home Studio Unlimited", SINGLE_STUDIO, "Unlimited at one location. If you went to the same studio "
+             + card("Home Studio Unlimited", SINGLE_STUDIO, "Unlimited at one location, with a 3-month commitment. If you went to the same studio "
                     "every time, this is cheaper for exactly what you already did.", "")
              + "</tr></table>")
     m2, m2m = vpad(36, 10, 56)
@@ -485,7 +485,7 @@ def e6():
         + spacer(m2, m2m)
         + row(display("Not going to be here four times a week?", 28, 7.5, 38, ".9", "h2", mb=18, ls="0")
               + cards
-              + p("No contract. Cancel whenever. [CONFIRM CANCEL POLICY]", 14, mb=10, lh="1.6").replace("margin:0 0 10px", "margin:18px 0 10px")
+              + p("Unlimited is billed monthly with a 3-month minimum. Class memberships are month to month.", 14, mb=10, lh="1.6").replace("margin:0 0 10px", "margin:18px 0 10px")
               + p("Code's good through [DATE].", 14, CREAM, 0, "1.6", 600), t2, 0, t2m, extra=f"border-top:1px solid {RULE_GOLD};")
         + spacer(g, gm) + locations() + footer()
     )
@@ -502,11 +502,11 @@ def e7():
               + button("Today's schedule", SCHEDULE), t, 0, tm)
         + spacer(g, gm)
         + row(rule()
-              + p(f"Then, whenever you're ready: {strong('UPGRADE25')} takes 25 dollars off Unlimited at {UNLIMITED} a month, "
-                  "or a 4, 8 or 12-class membership. Good through [DATE], so tonight isn't actually the deadline for deciding.", mb=16)
+              + p(f"Then, whenever you're ready: {strong('UPGRADE25')} takes 25 dollars off your first month of Unlimited, {UNLIMITED} a month with a 3-month "
+                  "commitment, or a 4, 8 or 12-class membership. Good through [DATE], so tonight isn't actually the deadline for deciding.", mb=16)
                 .replace("margin:0 0 16px", f"margin:{tt}px 0 16px")
               + button("Join with 25 off", UNLIMITED_URL, "outline")
-              + p(f"Home Studio Unlimited at {SINGLE_STUDIO} is there too if you only go to one studio.", 14, DIM, 0, "1.6").replace("margin:0 0 0px", "margin:16px 0 0"), 0, 0)
+              + p(f"Home Studio Unlimited at {SINGLE_STUDIO}, also with a 3-month commitment, is there too if you only go to one studio.", 14, DIM, 0, "1.6").replace("margin:0 0 0px", "margin:16px 0 0"), 0, 0)
         + spacer(g, gm) + footer()
     )
 
@@ -520,11 +520,11 @@ def e8a():
         + row(display("Your week ended two days ago.", 44, 11.5, 74, mb=18)
               + p(f"You got into a rhythm, and {strong('rhythms are the whole thing.')} People who let one lapse here usually "
                   "come back three months later and start from nothing.")
-              + p(f"{strong('UPGRADE25 is good until [DATE].')} 25 dollars off Unlimited at {UNLIMITED} a month, or a 4, 8 or "
-                  "12-class membership.", mb=0), t, 0, tm)
+              + p(f"{strong('UPGRADE25 is good until [DATE].')} 25 dollars off your first month of Unlimited, {UNLIMITED} a month with "
+                  "a 3-month commitment, or a 4, 8 or 12-class membership.", mb=0), t, 0, tm)
         + row(ladder(34, 46, 22, sub=False)
-              + button("Pick up where you left off", PRICING, mt=20)
-              + p(f"Home Studio Unlimited at {SINGLE_STUDIO} is an option if you only go to one studio.", 14, DIM, 0, "1.6").replace("margin:0 0 0px", "margin:20px 0 0"), l, 0, lm)
+              + button("Pick up where you left off", UPGRADE, mt=20)
+              + p(f"Home Studio Unlimited at {SINGLE_STUDIO}, also with a 3-month commitment, is an option if you only go to one studio.", 14, DIM, 0, "1.6").replace("margin:0 0 0px", "margin:20px 0 0"), l, 0, lm)
         + spacer(g, gm) + locations() + footer()
     )
 
@@ -536,11 +536,11 @@ def e8b():
          f"<strong>The times didn't work.</strong> Most of the schedule is early morning and evening, but each studio "
          f"runs its own. Check all three before you rule it out.",
          f"<strong>It's across town.</strong> Three studios. Bishop Arts, Uptown, Lower Greenville. One is likely closer "
-         f"than the one you tried. Home Studio Unlimited is {SINGLE_STUDIO} a month for one location.",
+         f"than the one you tried. Home Studio Unlimited is {SINGLE_STUDIO} a month for one location, with a 3-month commitment.",
          "<strong>It wasn't for you.</strong> Completely fair, and you won't hear from us about it again.",
          "If it's one of the first two, UPGRADE25 is good until [DATE] and works on class memberships as well as "
          "unlimited, so a 4-class month is a low-commitment way back in."],
-        "See the options", PRICING, ["If it's the third, reply and say so. We'll leave you alone."])
+        "See the options", UPGRADE, ["If it's the third, reply and say so. We'll leave you alone."])
 
 
 EMAILS = [
