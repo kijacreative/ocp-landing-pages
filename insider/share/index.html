@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Share your code | Oak Cliff Pilates trainers</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B0B0B">
+<link rel="icon" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Khand:wght@400;500;600;700&family=Montserrat:wght@300;400;600;700;900&display=swap">
+<link rel="stylesheet" href="/insider/css/tokens.css">
+<link rel="stylesheet" href="/insider/css/insider.css?v=1">
+<script src="/insider/trainers.js"></script>
+<script>
+// ?code=AMANDA20 picks the trainer. Only codes listed in trainers.js (live in Arketa) open the offer.
+(function () {
+  var raw = (new URLSearchParams(location.search).get('code') || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 24);
+  var list = window.OCP_INSIDERS || {};
+  var ok = Object.prototype.hasOwnProperty.call(list, raw);
+  window.INSIDER = { code: ok ? raw : '', name: ok ? list[raw] : '', tried: raw };
+  document.documentElement.dataset.state = ok ? 'gift' : 'ask';
+})();
+</script>
+</head>
+<body>
+<header class="top"><div class="wrap top__in">
+  <a class="brand" href="https://www.oakcliffpilates.com"><img src="/img/OCP-Logo-128.png" alt="Oak Cliff Pilates" width="40" height="40"><span>Oak Cliff Pilates</span></a>
+  <a class="btn btn--ghost only-gift" data-preview href="/insider">See what they see</a>
+</div></header>
+<main class="wrap share">
+  <section class="only-ask share__ask">
+    <h1>Share your <span class="foil">20% off</span></h1>
+    <p class="lede">Trainers: enter your code to get your text, email, QR code and card.</p>
+    <form class="ask" data-ask novalidate>
+  <label for="code">Your trainer's code</label>
+  <div class="ask__row"><input id="code" name="code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" aria-describedby="code-err"><button class="btn btn--primary btn--lg" type="submit">Open my kit</button></div>
+  <p class="ask__err" id="code-err" role="alert"></p>
+</form>
+  </section>
+  <section class="only-gift">
+    <h1>Share your gift, <span class="foil" data-name></span></h1>
+    <p class="lede"><strong data-code></strong> gives a client 20% off their first 3 months of any 3-month unlimited plan. Share it one person at a time, with new clients or regulars who aren't on unlimited yet.</p>
+    <div class="share__grid">
+      <div class="panel">
+        <label for="client">Client's first name</label>
+        <input id="client" type="text" autocomplete="off" maxlength="40">
+        <label for="msg">Your message</label>
+        <textarea id="msg" rows="9"></textarea>
+        <div class="share__btns"><a class="btn btn--primary" data-sms href="#">Text it</a><a class="btn btn--primary" data-mail href="#">Email it</a><button class="btn btn--ghost" type="button" data-copy="msg">Copy message</button><button class="btn btn--ghost" type="button" data-copy="link">Copy link</button></div>
+        <p class="quiet" role="status" data-status></p>
+      </div>
+      <div class="panel panel--qr">
+        <h2>Standing next to them?</h2>
+        <p>Have them scan this with their phone camera.</p>
+        <img data-qr alt="QR code that opens your gift page" width="260" height="260">
+      </div>
+      <div class="panel panel--card">
+        <h2>Your card</h2>
+        <p>Save it, then attach it to a text or email.</p>
+        <img data-card alt="Your 20% off card" width="1080" height="1350" loading="lazy">
+        <a class="btn btn--ghost" data-save download>Save image</a>
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+document.querySelectorAll('[data-name]').forEach(function (el) { el.textContent = INSIDER.name; });
+document.querySelectorAll('[data-code]').forEach(function (el) { el.textContent = INSIDER.code; });
+if (INSIDER.code) (function () {
+  var link = 'https://oakcliffpilates.com/insider?code=' + INSIDER.code;
+  var $ = function (s) { return document.querySelector(s); };
+  var client = $('#client'), msg = $('#msg'), status = $('[data-status]'), edited = false;
+  function write() {
+    var n = client.value.trim();
+    msg.value = 'Hey' + (n ? ' ' + n : '') + '! It\'s ' + INSIDER.name + ' from Oak Cliff Pilates. I have a gift for you: 20% off your first 3 months of unlimited classes. I only get to share this with certain clients, and I thought of you.\n\nPick your plan here and the code is already applied:\n' + link;
+    links();
+  }
+  function links() {
+    var body = encodeURIComponent(msg.value);
+    $('[data-sms]').href = 'sms:?&body=' + body;
+    $('[data-mail]').href = 'mailto:?subject=' + encodeURIComponent('A gift from me: 20% off unlimited') + '&body=' + body;
+  }
+  client.addEventListener('input', function () { if (!edited) write(); });
+  msg.addEventListener('input', function () { edited = true; links(); });
+  document.querySelectorAll('[data-copy]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var what = b.dataset.copy;
+      var fail = function () { status.textContent = 'Copy didn\'t work. Select the text and copy it by hand.'; };
+      try { navigator.clipboard.writeText(what === 'link' ? link : msg.value).then(function () { status.textContent = what === 'link' ? 'Link copied.' : 'Message copied.'; }, fail); } catch (e) { fail(); }
+    });
+  });
+  $('[data-qr]').src = '/insider/cards/' + INSIDER.code + '-qr.svg';
+  $('[data-card]').src = '/insider/cards/' + INSIDER.code + '.jpg';
+  $('[data-save]').href = '/insider/cards/' + INSIDER.code + '.jpg';
+  $('[data-preview]').href = '/insider?code=' + INSIDER.code;
+  write();
+})();
+// No code, or one we don't recognize: ask for it, then reload with it in the URL.
+(function () {
+  var form = document.querySelector('[data-ask]'), input = form.code, err = document.getElementById('code-err');
+  function unknown(c) { err.textContent = 'We don\'t recognize ' + c + '. Check the spelling with Kiel.'; input.setAttribute('aria-invalid', 'true'); }
+  if (!INSIDER.code && INSIDER.tried) { input.value = INSIDER.tried; unknown(INSIDER.tried); }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var c = input.value.trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (!c) { err.textContent = 'Enter your code.'; input.focus(); return; }
+    if (!Object.prototype.hasOwnProperty.call(window.OCP_INSIDERS || {}, c)) { unknown(c); input.focus(); return; }
+    var q = new URLSearchParams(location.search); q.set('code', c); location.search = q.toString();
+  });
+})();
+</script>
+</body>
+</html>

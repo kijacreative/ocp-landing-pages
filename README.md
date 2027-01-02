@@ -20,6 +20,8 @@ Static landing pages served at `lp.oakcliffpilates.com`. Each page lives in its 
 | `/snoop` | Snoop on the Stoop, 12 Days of OCP Christmas (Dec 12 to 23, 2026): the tree photo with the Snoop cutout on the title, and 12 day tiles. Fill in each day's studio and time in the `DAYS` object at the bottom of `snoop/index.html`; empty days show "Details soon". Today's tile is marked (preview a day with `?day=16`) |
 | `/popups` | Studio pop-ups for local brands: Studio $100 and Spotlight $250, what's included, fit rules and the Arketa booking embed. `/popup` and `/pop-ups` redirect here. See "Studio pop-ups" below |
 | `/popups/details` | Brand details form for booked pop-ups: business info, date, offer, logo and up to three photos. `?package=studio` or `spotlight` and `?studio=uptown` preselect. Not indexed |
+| `/insider` | Trainer gift page: `?code=AMANDA20` shows the trainer's name and 20% off the first 3 months of the five 3-month commitment plans. Without a live code it asks for one. Not indexed. See "Trainer codes" below |
+| `/insider/share` | The trainers' share kit: prewritten text and email, QR code and card image. `?code=AMANDA20` opens one trainer's. Not indexed |
 | `/review` | Review request: pick your studio (Bishop Arts, Uptown, Lower Greenville) and go to its RevuBlast review link. `?studio=bishop`, `uptown` or `lower-greenville` outlines that studio. `?location=<Arketa location name>` skips the picker and goes straight to that studio's link (used by the review email's 4 and 5 stars) |
 | `/reviews` | Branded Google reviews carousel, made to be embedded. Pulls all three studios' reviews live from the RevuBlast feed, with the overall rating, a studio filter and a Leave a review button. See "Reviews embed" below |
 
@@ -134,6 +136,22 @@ Sign-ups land in the Google Sheet [Cliff Club List Sign-ups](https://docs.google
 4. Copy the web app URL (ends in `/exec`) into `CLIFF_CLUB_LIST_ENDPOINT` at the top of the script in `cliffclub/index.html`, then deploy the site.
 
 After editing the script, use Deploy > Manage deployments > Edit > New version so the same URL keeps working.
+
+### Trainer codes
+
+Each trainer has a code (first name + 20) for 20% off the first 3 months of a 3-month commitment unlimited plan. Share links are `https://oakcliffpilates.com/insider?code=AMANDA20`; Framer redirects `/insider` here and keeps the code.
+
+To turn on a trainer:
+
+1. In Arketa, create the code with the same settings as AMANDA20: 20% off, 3 billing cycles, the five 3-month commitment plans.
+2. Open `https://app.arketa.co/oakcliffpilates/pricing/checkout/Mcyw508AqBelw94RDDYF?ref=THECODE` and check the total says $183.20. Arketa shows "will be applied" even for codes that don't exist, so go by the total.
+3. Set `"live": true` in `tools/insider-trainers.json`, run `python3 tools/build-insider.py` (needs `pip install segno`) and deploy.
+
+That writes the page's code list (`insider/trainers.js`), the card image and QR (`insider/cards/`), the print-ready card (`insider/kit/print/`, 3.5x2 in with 0.125 in bleed) and the email (`emails/insider/`). `insider/kit/trainer-brief.md` is the note to send trainers; `insider/kit/` isn't deployed.
+
+Checkout must open in its own window or tab. Arketa keeps the `?ref=` code in a first-party cookie, so inside an iframe the discount is silently dropped.
+
+Plan prices are typed into `insider/index.html`, `tools/build-insider.py` and the trainer brief. Update all three if rates change.
 
 ### Studio pop-ups
 
