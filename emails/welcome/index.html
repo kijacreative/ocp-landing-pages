@@ -65,7 +65,7 @@ iframe{display:block;border:1px solid var(--soft);background:#0B0B0B}
   <div id="list"></div>
 </div>
 <script>
-fetch('emails.json').then(function (r) { return r.json(); }).then(function (emails) {
+fetch('emails.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (emails) {
   var phases = {
     0: ['Before a purchase', 'Sent when a new client is added in Arketa and hasn\'t bought anything: 00 for most new clients, 00B instead for anyone who came in on a member\'s guest pass. Suppress both if they buy an intro offer the same day.'],
     1: ['First 10 days', 'Day 0 welcome, day 4 keep it up, day 10 UPGRADE25. Stop the series once a membership is bought.']
@@ -104,7 +104,7 @@ fetch('emails.json').then(function (r) { return r.json(); }).then(function (emai
 document.addEventListener('click', function (ev) {
   var b = ev.target.closest('[data-copy]');
   if (!b) return;
-  fetch(b.dataset.copy).then(function (r) { if (!r.ok) throw r.status; return r.text(); })
+  fetch(b.dataset.copy, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw r.status; return r.text(); })
     .then(function (t) { return navigator.clipboard.writeText(t); })
     .then(function () { b.textContent = 'Copied'; }, function () { b.textContent = 'Copy failed, use Download'; })
     .then(function () { setTimeout(function () { b.textContent = 'Copy HTML'; }, 2000); });

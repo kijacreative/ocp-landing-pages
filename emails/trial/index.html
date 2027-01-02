@@ -62,7 +62,7 @@ iframe{display:block;border:1px solid var(--soft);background:#0B0B0B}
   <div id="list"></div>
 </div>
 <script>
-fetch('emails.json').then(function (r) { return r.json(); }).then(function (emails) {
+fetch('emails.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (emails) {
   var phases = {
     1: ['Phase 1 · Pre-visit', 'Clock not started. All three suppress the moment a first class is attended.'],
     2: ['Phase 2 · Trial running', '7 days from first visit. UPGRADE25 runs five days past the trial end.']
@@ -100,7 +100,7 @@ fetch('emails.json').then(function (r) { return r.json(); }).then(function (emai
 document.addEventListener('click', function (ev) {
   var b = ev.target.closest('[data-copy]');
   if (!b) return;
-  fetch(b.dataset.copy).then(function (r) { if (!r.ok) throw r.status; return r.text(); })
+  fetch(b.dataset.copy, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw r.status; return r.text(); })
     .then(function (t) { return navigator.clipboard.writeText(t); })
     .then(function () { b.textContent = 'Copied'; }, function () { b.textContent = 'Copy failed, use Download'; })
     .then(function () { setTimeout(function () { b.textContent = 'Copy HTML'; }, 2000); });

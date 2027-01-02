@@ -107,7 +107,7 @@ function render() {
   });
 }
 var esc = function (s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; };
-fetch('emails.json').then(function (r) { return r.json(); }).then(function (m) {
+fetch('emails.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (m) {
   manifest = m;
   var list = document.getElementById('list');
   return Promise.all(m.emails.map(function (e) {
@@ -132,7 +132,7 @@ fetch('emails.json').then(function (r) { return r.json(); }).then(function (m) {
 document.addEventListener('click', function (ev) {
   var b = ev.target.closest('[data-copy]');
   if (!b) return;
-  fetch(b.dataset.copy).then(function (r) { if (!r.ok) throw r.status; return r.text(); })
+  fetch(b.dataset.copy, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw r.status; return r.text(); })
     .then(function (t) { return navigator.clipboard.writeText(t); })
     .then(function () { b.textContent = 'Copied'; }, function () { b.textContent = 'Copy failed, use Download'; })
     .then(function () { setTimeout(function () { b.textContent = 'Copy HTML'; }, 2000); });
