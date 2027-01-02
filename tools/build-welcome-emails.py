@@ -42,19 +42,19 @@ NAME = "{{clientFirstName}}"                     # Arketa merge tag
 WELCOME = "https://lp.oakcliffpilates.com/welcome"
 FIRST_CLASS = f"{WELCOME}#first-class"
 CLASSES = f"{WELCOME}#classes"
-AFTER = f"{WELCOME}#after"                       # UPGRADE25 memberships + class packs
+AFTER = f"{WELCOME}#after"                       # class packs
+MEMBERSHIP_PAGE = "https://www.oakcliffpilates.com/upgrade25"  # same 3-month rates as these emails
 SCHEDULE = T.SCHEDULE
 CHECKOUT = "https://app.arketa.co/oakcliffpilates/pricing/checkout/"
 CODE = "UPGRADE25"
 
-# ── Offer facts (Arketa catalog, 2027-01-01. Memberships are month to month) ─────────────────────────────
+# ── Offer facts (Arketa catalog, 2027-01-01. Unlimited is the 3-month commitment rate, classes are month to month) ─────────────────────────────
 # name, detail, monthly price, first month with UPGRADE25
-MEMBERSHIPS = [("All-Studio Unlimited", "Every class, all 3 studios", "$289", "$264"),
-               ("Home Studio Unlimited", "Unlimited at one studio", "$229", "$204"),
+MEMBERSHIPS = [("All-Studio Unlimited", "All 3 studios, 3-month commitment", "$229", "$204"),
+               ("Home Studio Unlimited", "One studio, 3-month commitment", "$199", "$174"),
                ("12 classes a month", "The Regular", "$209", "$184"),
                ("8 classes a month", "Perfect Balance", "$169", "$144"),
                ("4 classes a month", "OCP Lite", "$109", "$84")]
-COMMIT = ("$229", "$199")                         # 3-month commitment: All-Studio, Home Studio
 DROP_IN = "$35"
 PACKS = [("5 classes", "$155", "$31 a class"), ("10 classes", "$299", "$29.90 a class"),
          ("20 classes", "$560", "$28 a class")]
@@ -367,9 +367,9 @@ def e2():
         + gold_band(eyebrow("Ready to get started?", BLACK, 12).replace("font-weight:600", "font-weight:700")
                     + display("Save $25 on your first month.", 40, 10, 56, ".9", "h2", BLACK, 18)
                     + code_box(dark=False)
-                    + p(f"Use code {strong(CODE, BLACK)} at checkout for $25 off the first month of any month-to-month membership, from "
+                    + p(f"Use code {strong(CODE, BLACK)} at checkout for $25 off the first month of any membership, from "
                         "4 classes a month to All-Studio Unlimited.", 15, BLACK, 0, "1.6").replace("margin:0 0 0px", "margin:18px 0 0")
-                    + button("See memberships", AFTER, "outline", mt=20).replace(f"background:{BLACK};border:1px solid {GOLD}", f"background:{BLACK};border:1px solid {BLACK}"))
+                    + button("See memberships", MEMBERSHIP_PAGE, "outline", mt=20).replace(f"background:{BLACK};border:1px solid {GOLD}", f"background:{BLACK};border:1px solid {BLACK}"))
         + spacer(g, gm) + locations() + footer()
     )
 
@@ -384,12 +384,12 @@ def e3():
               + p("Your intro was the warm-up. A membership is how it turns into a routine, and right now UPGRADE25 takes "
                   "$25 off your first month.", 17, TEXT_LIGHT, 24)
               + code_box()
-              + p("Enter it at checkout. Works on every month-to-month membership.", 13, DIM, 0, "1.5").replace("margin:0 0 0px", "margin:12px 0 0"),
+              + p("Enter it at checkout. Works on every membership below.", 13, DIM, 0, "1.5").replace("margin:0 0 0px", "margin:12px 0 0"),
               t, 0, tm)
         + row(membership_table()
-              + p(f"Happy to commit for 3 months? All-Studio Unlimited is {strong(COMMIT[0])} a month and Home Studio Unlimited is "
-                  f"{strong(COMMIT[1])}.", 14, TEXT, 0, "1.6").replace("margin:0 0 0px", "margin:16px 0 0")
-              + button("Claim $25 off", AFTER, mt=22), *vpad(28, 8, 40)[:1], 0, vpad(28, 8, 40)[1])
+              + p("Unlimited is billed monthly with a 3-month minimum, then the same rate until you cancel. Class memberships are "
+                  "month to month.", 14, TEXT, 0, "1.6").replace("margin:0 0 0px", "margin:16px 0 0")
+              + button("Claim $25 off", MEMBERSHIP_PAGE, mt=22), *vpad(28, 8, 40)[:1], 0, vpad(28, 8, 40)[1])
         + row(eyebrow("Every membership includes", mb=14) + perks(), *vpad(28, 8, 40)[:1], 0, vpad(28, 8, 40)[1])
         + spacer(g, gm)
         + row(display(f"Not ready {gold('to commit?')}", 34, 9, 44, ".9", "h2", mb=14, ls="-.01em")
@@ -443,7 +443,7 @@ EMAILS = [
                         "Ready to commit? UPGRADE25 = $25 off a membership.")]),
     dict(id="e3", file="03-upgrade25", phase=1, trigger="Purchase + 10 days, no membership", build=e3,
          subjects=["$25 off your first month", "Make OCP part of your week", "UPGRADE25 is waiting for you"],
-         preheader="Use UPGRADE25 for $25 off any month-to-month membership. Or grab a class pack, no commitment.",
+         preheader="Use UPGRADE25 for $25 off any membership. Or grab a class pack, no commitment.",
          sms=[dict(when="Purchase + 10 days, with email 3",
                    text=f"{NAME}, make OCP part of your week. Code UPGRADE25 = $25 off your first month of membership. "
                         "Packs too: lp.oakcliffpilates.com/welcome#after")]),
