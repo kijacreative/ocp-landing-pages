@@ -1,0 +1,80 @@
+[
+  {
+    "id": "launch",
+    "file": "00-launch",
+    "name": "Launch (one send)",
+    "audience": "Arketa segment: Leads (never purchased)",
+    "when": "Campaign launch day, Tue or Wed, 10am Central",
+    "subjects": [
+      "Same you. Louder year.",
+      "$59. One week. Every class.",
+      "Your first week is $59"
+    ],
+    "preheader": "One week of unlimited reformer Pilates for $59. All three studios."
+  },
+  {
+    "id": "offers",
+    "file": "01-your-offers",
+    "name": "Your offers",
+    "audience": "Everyone who submits the form",
+    "when": "Instantly",
+    "subjects": [
+      "Your OCP offers, {{clientFirstName}}",
+      "Here's your way in",
+      "$59 or $159. Your call."
+    ],
+    "preheader": "One week unlimited for $59, or 10 classes for $159. Tap to grab yours."
+  },
+  {
+    "id": "first-timer",
+    "file": "02-first-timer",
+    "name": "First time? Good.",
+    "audience": "Form leads who haven't bought",
+    "when": "Day 1, 10am",
+    "subjects": [
+      "First time? Good.",
+      "No, you don't have to be flexible",
+      "What actually happens in class one"
+    ],
+    "preheader": "What to wear, where to go and what happens when you walk in."
+  },
+  {
+    "id": "which",
+    "file": "03-which-one",
+    "name": "Which one's you?",
+    "audience": "Form leads who haven't bought",
+    "when": "Day 3, 10am",
+    "subjects": [
+      "$59 or $159?",
+      "Do the math",
+      "Which one's you?"
+    ],
+    "preheader": "Three classes in a week and the $59 is already under $20 each."
+  },
+  {
+    "id": "amanda",
+    "file": "04-from-amanda",
+    "name": "A note from Amanda",
+    "audience": "Form leads who haven't bought",
+    "when": "Day 6, 5pm",
+    "subjects": [
+      "It started in a park",
+      "From Amanda at OCP",
+      "Come say hi"
+    ],
+    "preheader": "Free mat classes, a speaker in the grass, and whoever showed up."
+  },
+  {
+    "id": "last",
+    "file": "05-still-want-in",
+    "name": "Still want in?",
+    "audience": "Form leads who haven't bought",
+    "when": "Day 10, 10am (last email in the series)",
+    "subjects": [
+      "Still want in?",
+      "Last one from us about this",
+      "Pick a day"
+    ],
+    "preheader": "Your week doesn't start until you walk in. So there's no bad time to grab it."
+  }
+]
