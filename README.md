@@ -144,7 +144,7 @@ Each trainer has a code (first name + 20) for 20% off the first 3 months of a 3-
 To turn on a trainer:
 
 1. In Arketa, create the code with the same settings as AMANDA20: 20% off, 3 billing cycles, the five 3-month commitment plans.
-2. Open `https://app.arketa.co/oakcliffpilates/pricing/checkout/Mcyw508AqBelw94RDDYF?ref=THECODE` and check the total says $183.20. Arketa shows "will be applied" even for codes that don't exist, so go by the total.
+2. Open `https://app.arketa.co/oakcliffpilates/pricing/checkout/Mcyw508AqBelw94RDDYF?ref=THECODE` and check the total says $183.20. The terms under it must say "for 3 cycles"; if they say "until canceled", the code is set to discount forever. Arketa shows "will be applied" even for codes that don't exist, so go by the total.
 3. Set `"live": true` in `tools/insider-trainers.json`, run `python3 tools/build-insider.py` (needs `pip install segno`) and deploy.
 
 That writes the page's code list (`insider/trainers.js`), the card image and QR (`insider/cards/`), the print-ready card (`insider/kit/print/`, 3.5x2 in with 0.125 in bleed) and the email (`emails/insider/`). `insider/kit/trainer-brief.md` is the note to send trainers; `insider/kit/` isn't deployed.
