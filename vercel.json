@@ -24,6 +24,11 @@
       "permanent": false
     },
     {
+      "source": "/upgrade25",
+      "destination": "https://www.oakcliffpilates.com/upgrade25",
+      "permanent": false
+    },
+    {
       "source": "/cliffclub",
       "destination": "https://www.oakcliffpilates.com/events/cliffclub",
       "permanent": false
