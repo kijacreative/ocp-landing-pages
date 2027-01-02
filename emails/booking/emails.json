@@ -1,5 +1,5 @@
 {
-  "ratelock": true,
+  "ratelock": false,
   "emails": [
     {
       "id": "confirmation",

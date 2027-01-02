@@ -37,6 +37,7 @@ h1{margin:14px 0 16px;font:700 clamp(48px,8vw,96px)/.86 Khand,sans-serif;letter-
 .subj{padding:8px 0;border-top:1px solid var(--soft);font-weight:600}
 .pre{color:#C9C2B6;font-size:14px}
 .links{display:flex;gap:16px;flex-wrap:wrap;font-weight:600;font-size:13px}
+.links button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
 .frame{display:flex;flex-direction:column;gap:10px}
 iframe{display:block;border:1px solid var(--soft);background:#0B0B0B}
 .f600{width:600px}
@@ -54,7 +55,7 @@ iframe{display:block;border:1px solid var(--soft);background:#0B0B0B}
       <li><code>[DATE]</code> is when UPGRADE25 expires (trial end + 5 days) and <code>[DAY]</code> is the trial's last day, in emails 6–8B. Swap them for the sending platform's merge fields.</li>
       <li><code>[UNSUBSCRIBE_URL]</code> goes in every footer. Swap it for the platform's unsubscribe tag.</li>
       <li><code>[CONFIRM CANCEL POLICY]</code> in email 6 follows "No contract. Cancel whenever." Confirm that's true for monthly memberships, then delete the bracket.</li>
-      <li>Single Studio Unlimited ($159) isn't in the Arketa catalog yet. Emails 6, 7, 8A and 8B sell it.</li>
+      <li>Prices match Arketa as of January 1, 2027, month to month: All-Studio Unlimited $289, Home Studio Unlimited $229, and 12, 8 or 4 classes at $209, $169 and $109.</li>
       <li>The UPGRADE25 promo code has to exist in Arketa before email 6 sends.</li>
     </ul>
   </div>
@@ -82,7 +83,7 @@ fetch('emails.json').then(function (r) { return r.json(); }).then(function (emai
           '<div class="num"><b>' + num + '</b><span>' + esc(e.trigger) + '</span></div>' +
           '<div><div class="label">Subject lines</div>' + e.subjects.map(function (s) { return '<div class="subj">' + esc(s) + '</div>'; }).join('') + '</div>' +
           (e.preheader ? '<div><div class="label">Preheader</div><div class="pre">' + esc(e.preheader) + '</div></div>' : '') +
-          '<div class="links"><a href="' + src + '" target="_blank" rel="noopener">Open email</a><a href="' + src + '" download>Download HTML</a></div>' +
+          '<div class="links"><button type="button" data-copy="' + src + '">Copy HTML</button><a href="' + src + '" target="_blank" rel="noopener">Open email</a><a href="' + src + '" download>Download HTML</a></div>' +
         '</div>' +
         '<div class="frame frames"><div class="label">Desktop · 600</div><iframe class="f600" src="' + src + '" title="Email ' + num + ' desktop" loading="lazy"></iframe></div>' +
         '<div class="frame frames"><div class="label">Mobile · 375</div><iframe class="f375" src="' + src + '" title="Email ' + num + ' mobile" loading="lazy"></iframe></div>' +
@@ -94,6 +95,15 @@ fetch('emails.json').then(function (r) { return r.json(); }).then(function (emai
       try { f.style.height = f.contentDocument.documentElement.scrollHeight + 'px'; } catch (err) { f.style.height = '1400px'; }
     });
   });
+});
+// Copy an email's raw HTML, ready to paste into Arketa.
+document.addEventListener('click', function (ev) {
+  var b = ev.target.closest('[data-copy]');
+  if (!b) return;
+  fetch(b.dataset.copy).then(function (r) { if (!r.ok) throw r.status; return r.text(); })
+    .then(function (t) { return navigator.clipboard.writeText(t); })
+    .then(function () { b.textContent = 'Copied'; }, function () { b.textContent = 'Copy failed, use Download'; })
+    .then(function () { setTimeout(function () { b.textContent = 'Copy HTML'; }, 2000); });
 });
 </script>
 </body>

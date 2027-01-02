@@ -17,10 +17,10 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "emails" / "trial"
 IMG = os.environ.get("ASSET_BASE", "https://lp.oakcliffpilates.com/emails/img").rstrip("/")
 
-# ── Offer facts (Arketa catalog, 2026-10-01) ─────────────────────────────
-SINGLE_STUDIO = "$159"
-UNLIMITED = "$209"
-PACKS = [("12 classes", "$189"), ("8 classes", "$159"), ("4 classes", "$99")]  # monthly memberships
+# ── Offer facts (Arketa catalog, 2027-01-01. Month to month) ─────────────────────────────
+SINGLE_STUDIO = "$229"
+UNLIMITED = "$289"
+PACKS = [("12 classes", "$209"), ("8 classes", "$169"), ("4 classes", "$109")]  # monthly memberships
 
 # ── Links ────────────────────────────────────────────────────────────────
 SITE = "https://oakcliffpilates.com"
@@ -470,7 +470,7 @@ def e6():
                 + p(copy, 14, mb=0, lh="1.55") + "</td></tr></table></td>")
 
     cards = (f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>'
-             + card("Single Studio Unlimited", SINGLE_STUDIO, "Unlimited at one location. If you went to the same studio "
+             + card("Home Studio Unlimited", SINGLE_STUDIO, "Unlimited at one location. If you went to the same studio "
                     "every time, this is cheaper for exactly what you already did.", "")
              + "</tr></table>")
     m2, m2m = vpad(36, 10, 56)
@@ -506,7 +506,7 @@ def e7():
                   "or a 4, 8 or 12-class membership. Good through [DATE], so tonight isn't actually the deadline for deciding.", mb=16)
                 .replace("margin:0 0 16px", f"margin:{tt}px 0 16px")
               + button("Join with 25 off", UNLIMITED_URL, "outline")
-              + p(f"Single Studio Unlimited at {SINGLE_STUDIO} is there too if you only go to one studio.", 14, DIM, 0, "1.6").replace("margin:0 0 0px", "margin:16px 0 0"), 0, 0)
+              + p(f"Home Studio Unlimited at {SINGLE_STUDIO} is there too if you only go to one studio.", 14, DIM, 0, "1.6").replace("margin:0 0 0px", "margin:16px 0 0"), 0, 0)
         + spacer(g, gm) + footer()
     )
 
@@ -524,7 +524,7 @@ def e8a():
                   "12-class membership.", mb=0), t, 0, tm)
         + row(ladder(34, 46, 22, sub=False)
               + button("Pick up where you left off", PRICING, mt=20)
-              + p(f"Single Studio Unlimited at {SINGLE_STUDIO} is an option if you only go to one studio.", 14, DIM, 0, "1.6").replace("margin:0 0 0px", "margin:20px 0 0"), l, 0, lm)
+              + p(f"Home Studio Unlimited at {SINGLE_STUDIO} is an option if you only go to one studio.", 14, DIM, 0, "1.6").replace("margin:0 0 0px", "margin:20px 0 0"), l, 0, lm)
         + spacer(g, gm) + locations() + footer()
     )
 
@@ -536,7 +536,7 @@ def e8b():
          f"<strong>The times didn't work.</strong> Most of the schedule is early morning and evening, but each studio "
          f"runs its own. Check all three before you rule it out.",
          f"<strong>It's across town.</strong> Three studios. Bishop Arts, Uptown, Lower Greenville. One is likely closer "
-         f"than the one you tried. Single Studio Unlimited is {SINGLE_STUDIO} a month for one location.",
+         f"than the one you tried. Home Studio Unlimited is {SINGLE_STUDIO} a month for one location.",
          "<strong>It wasn't for you.</strong> Completely fair, and you won't hear from us about it again.",
          "If it's one of the first two, UPGRADE25 is good until [DATE] and works on class memberships as well as "
          "unlimited, so a 4-class month is a low-commitment way back in."],
